@@ -1,4 +1,5 @@
 "use client";
+import { startMotion } from './motion.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const observers = new Map();
@@ -17,7 +18,7 @@ function useInView(ref, {threshold, once = true}, onEnter) {
           observer.unobserve(entry.target);
           handlers.delete(entry.target);
         }
-        handler.callback(index++);
+        handler.callback(index++, entry);
       }
     }, {threshold});
     observers.set(threshold, observer);
@@ -64,23 +65,19 @@ function CountUp(stats) {
   }, {once: true});
 }
 
-function Reveal(item) {
-  item.classList.add('reveal-pending');
-  useInView(item, {threshold: 0, once: true}, index => {
-    item.style.setProperty('--delay', Math.min(index * 90, 450) + 'ms');
-    item.classList.replace('reveal-pending', 'reveal-visible');
-  });
+function Reveal(item, enter) {
+  useInView(item, {threshold: 0, once: true}, (index, entry) => enter(entry, index));
 }
 
+startMotion(Reveal);
 if (!reduced.matches && 'IntersectionObserver' in window) {
   document.querySelectorAll('.hero-txt .highlight').forEach(Highlight);
   document.querySelectorAll('.a-stats .stats').forEach(CountUp);
-  document.querySelectorAll('#about .tl-row').forEach(Reveal);
 
   reduced.addEventListener('change', () => {
     for (const observer of observers.values()) observer.disconnect();
-    for (const node of document.querySelectorAll('.is-waiting, .reveal-pending')) {
-      node.classList.remove('is-waiting', 'reveal-pending');
+    for (const node of document.querySelectorAll('.is-waiting')) {
+      node.classList.remove('is-waiting');
     }
   }, {once: true});
 }

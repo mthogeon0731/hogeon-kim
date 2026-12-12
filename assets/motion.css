@@ -14,18 +14,21 @@
 
   /* First view: keep the portrait in place as the introduction settles in. */
   .motion-ready .hero-txt h1 { animation: rise .65s var(--settle) .06s backwards; }
-  .motion-ready :is(.a-about, .a-sogang, .a-cv) { animation: rise .56s var(--settle) backwards; }
-  .motion-ready .a-sogang { animation-delay: .06s; }
-  .motion-ready .a-cv { animation-delay: .12s; }
   @media (min-width: 1101px) {
+    .motion-ready :is(.a-about, .a-sogang, .a-cv) { animation: rise .56s var(--settle) backwards; }
+    .motion-ready .a-sogang { animation-delay: .06s; }
+    .motion-ready .a-cv { animation-delay: .12s; }
     .motion-ready .img-card { animation: rise .62s var(--settle) .16s backwards; }
+  }
+  @media (max-width: 1100px) {
+    .motion-ready .a-about:not([data-enter]) { animation: rise .5s var(--settle) backwards; }
   }
   .bento > .card:focus-within { animation-delay: 0s; animation-duration: 0s; }
 
   @keyframes enter {
-    from { opacity: .22; transform: translateY(var(--lift, 20px)); }
+    from { opacity: var(--enter-opacity, .22); transform: translateY(var(--lift, 20px)); }
   }
-  [data-enter="show"] { animation: enter .46s var(--settle) var(--lag, 0s) backwards; }
+  [data-enter="show"] { animation: enter .36s var(--settle) var(--lag, 0s) backwards; }
   [data-enter="done"] { animation: none; }
   [data-enter]:focus-within { animation-duration: 0s; animation-delay: 0s; }
   .links, .three > .card, .pill.label { --lift: 12px; }
@@ -52,21 +55,37 @@
   .term[data-enter="show"] tr:nth-child(4) { animation-delay: .16s; }
 
   /* These effects follow the scroll position in either direction. */
+  header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--brass));
+    transform-origin: left;
+    transform: scaleX(var(--read, 0));
+    pointer-events: none;
+  }
+  @media (max-width: 700px) {
+    header::after { bottom: -60px; }
+    header[data-at-top]::after { opacity: 0; }
+  }
+  @supports not ((animation-timeline: view()) and (animation-range: cover 5% cover 45%)) {
+    .phones img:first-child { --shift: 78%; --turn: 7deg; }
+    .phones img:last-child { --shift: -78%; --turn: -7deg; }
+    .phones img:nth-child(2) { z-index: 1; --raised: -22px; }
+    @media (max-width: 700px) {
+      .phones img:nth-child(2) { --raised: -14px; }
+    }
+    .phones img {
+      transform: translate(calc(var(--shift, 0%) * var(--fold, 0)),
+          calc(var(--raised, 0px) + 16% * var(--fold, 0)))
+        rotate(calc(var(--turn, 0deg) * var(--fold, 0))) scale(calc(1 - .1 * var(--fold, 0)));
+    }
+  }
   @supports (animation-timeline: view()) and (animation-range: cover 5% cover 45%) {
     header::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--brass));
-      transform-origin: left;
-      pointer-events: none;
       animation: draw auto linear both;
       animation-timeline: scroll(root block);
-    }
-    @media (max-width: 700px) {
-      header::after { bottom: -60px; }
-      header[data-at-top]::after { opacity: 0; }
     }
 
     .panel.photo { view-timeline: --photo block 0px; }

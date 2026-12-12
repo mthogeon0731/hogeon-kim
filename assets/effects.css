@@ -29,11 +29,10 @@
   .highlight.is-waiting { background-size: 0% 40%; }
   .highlight.is-drawing { transition: background-size 1s ease-out .3s; }
 
-  .reveal-pending:not(:focus-within) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  .reveal-visible:not(:focus-within) {
-    transition: opacity .5s ease-out var(--delay), transform .5s ease-out var(--delay);
+  /* Never hide a row to wait for an observer or a long stagger. */
+  .tl-row[data-enter="show"] {
+    --lift: 8px;
+    --enter-opacity: .62;
+    animation-duration: .26s;
   }
 }

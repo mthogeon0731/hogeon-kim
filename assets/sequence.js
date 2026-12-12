@@ -1,27 +1,38 @@
 "use client";
 
-// Keep the original markup as the no-script and failed-image fallback.
+// Nine angles per sheet, interleaved so the first two cover the entire rotation.
+const sheetOrder = [0, 9, 5, 2, 7, 4, 1, 8, 3, 6];
+const columns = 3;
+
+function loadImage(src) {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = src;
+  return image.decode().then(() => image);
+}
+
 export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt }) {
   if (!panel || panel.hasAttribute('data-no-frames') || !('IntersectionObserver' in window)) return;
   const url = i => framesPath + '/' + String(i + 1).padStart(pad, '0') + '.' + ext;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function mount() {
-    const lifecycle = new AbortController();
-    const { signal } = lifecycle;
-    const images = [];
+    const still = motion.matches;
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     if (!context) return () => {};
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', alt);
-    const still = motion.matches;
     const track = document.createElement('div');
     const stage = document.createElement('div');
     track.className = 'sequence-track';
     stage.className = 'sequence-stage';
-    let wanted = 0, drawn = -1, raf = 0, start = 0, distance = 1;
-    let resize;
+    const previews = [];
+    const initial = still ? Math.floor(frameCount / 2) : 0;
+    let active = false, disposed = false, loading = false;
+    let start = 0, distance = 1, target = initial, drawn = -1, raf = 0;
+    let original, detail, detailIndex = -1, detailTimer, releaseTimer;
+    let nextSheet = 0, fetching = false, nativeSize = 0;
 
     function reserve() {
       if (track.isConnected) return;
@@ -30,55 +41,73 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       stage.append(panel);
     }
 
-    function restore() {
-      lifecycle.abort();
-      near.disconnect();
-      resize?.disconnect();
-      cancelAnimationFrame(raf);
-      if (track.isConnected) track.replaceWith(panel);
-      canvas.remove();
-      panel.classList.remove('sequence-live', 'sequence-still');
+    function schedule() {
+      if (active && original && !raf) raf = requestAnimationFrame(draw);
     }
 
     function draw() {
       raf = 0;
-      let index = wanted;
-      // A slow connection or a missing intermediate frame must never blank the canvas.
-      for (let d = 1; !images[index] && d < frameCount; d++) {
-        index = images[wanted - d] ? wanted - d : wanted + d;
+      if (!nativeSize || !canvas.isConnected) return;
+      let i = target;
+      // Use the closest decoded angle while the remaining sheets arrive.
+      if (i !== initial && i !== detailIndex && !previews[i]) {
+        i = initial;
+        for (let d = 1; d < frameCount; d++) {
+          if (previews[target - d]) { i = target - d; break; }
+          if (previews[target + d]) { i = target + d; break; }
+        }
       }
-      const image = images[index];
-      if (!image || drawn === index) return;
-      const { width, height } = canvas;
-      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
-      const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
-      context.clearRect(0, 0, width, height);
-      context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
-      drawn = index;
+      const full = i === initial ? original : i === detailIndex ? detail : null;
+      const key = full ? i + frameCount : i;
+      if (drawn === key) return;
+      // Let the compositor scale the small moving image. Use the high-DPI
+      // buffer only for the static first frame or a settled, sharp angle.
+      const size = full ? nativeSize : Math.min(nativeSize, previews[i].side);
+      if (size !== canvas.width || size !== canvas.height) {
+        canvas.width = canvas.height = size;
+      } else {
+        context.clearRect(0, 0, size, size);
+      }
+      if (full) {
+        context.drawImage(full, 0, 0, size, size);
+      } else {
+        const { image, x, y, side } = previews[i];
+        context.drawImage(image, x, y, side, side, 0, 0, size, size);
+      }
+      drawn = key;
       if (!panel.classList.contains('sequence-live')) panel.classList.add('sequence-live');
     }
 
-    function schedule() {
-      if (!raf) raf = requestAnimationFrame(draw);
+    // Only decode a large still after motion has stopped. Stale requests cannot paint.
+    function settle() {
+      const i = target;
+      if (!active || i === initial || i === detailIndex) return;
+      loadImage(url(i)).then(image => {
+        if (!active || target !== i) return;
+        detail = image;
+        detailIndex = i;
+        schedule();
+      }, () => {}); // The preview stays visible if the full-size image is unavailable.
     }
 
     function onScroll() {
-      const progress = Math.max(0, Math.min(1, (scrollY - start) / distance));
-      const next = Math.min(frameCount - 1, Math.floor(progress * frameCount));
-      if (next === wanted) return;
-      wanted = next;
+      const p = Math.max(0, Math.min(1, (scrollY - start) / distance));
+      const next = Math.min(frameCount - 1, Math.floor(p * frameCount));
+      if (next === target) return;
+      target = next;
       schedule();
+      clearTimeout(detailTimer);
+      detailTimer = setTimeout(settle, 150);
     }
 
     function measure() {
-      const rect = canvas.getBoundingClientRect();
-      // A square source never needs more pixels than its native resolution.
-      const side = Math.min(rect.width, rect.height);
-      const size = Math.min(images[still ? wanted : 0].naturalWidth, Math.round(side * devicePixelRatio));
-      const width = size, height = size;
-      if (width !== canvas.width || height !== canvas.height) {
-        canvas.width = width;
-        canvas.height = height;
+      // Size the square itself, not a stretched canvas inside a cropped photo.
+      const edge = Math.min(panel.clientWidth, panel.clientHeight);
+      if (!edge) return;
+      const size = Math.min(original.naturalWidth, Math.round(edge * devicePixelRatio));
+      if (size !== nativeSize || canvas.style.width !== edge + 'px') {
+        canvas.style.width = canvas.style.height = edge + 'px';
+        nativeSize = size;
         drawn = -1;
       }
       if (!still) {
@@ -89,56 +118,83 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       schedule();
     }
 
-    const pending = new Set(Array.from({ length: frameCount - 1 }, (_, i) => i + 1));
-    function loadNext() {
-      if (signal.aborted || !pending.size) return;
-      // When the visitor jumps ahead, the next free slot loads that angle first.
-      const i = pending.has(wanted) ? wanted : pending.values().next().value;
-      pending.delete(i);
-      load(i);
-    }
-
-    function load(i) {
-      const image = new Image();
-      image.decoding = 'async';
-      image.src = url(i);
-      image.decode().then(() => {
-        if (signal.aborted) return;
-        images[i] = image;
-        if (still || i === 0) {
-          if (still) {
-            panel.classList.add('sequence-still');
-            wanted = i;
-          } else {
-            reserve();
-            window.addEventListener('scroll', onScroll, { passive: true, signal });
-          }
-          panel.append(canvas);
-          measure();
-          window.addEventListener('resize', measure, { signal });
-          resize = new ResizeObserver(measure);
-          resize.observe(canvas);
-          if (!still) resize.observe(document.body);
-          if (!still) for (let slot = 0; slot < 3; slot++) loadNext();
-        } else {
-          if (Math.abs(wanted - i) < Math.abs(wanted - drawn)) schedule();
-          loadNext();
+    function preload() {
+      if (!active || fetching || nextSheet === sheetOrder.length) return;
+      const sheet = sheetOrder[nextSheet++];
+      fetching = true;
+      loadImage(framesPath + '/preview-' + sheet + '.webp').then(image => {
+        if (disposed) return;
+        const side = image.naturalWidth / columns;
+        for (let cell = 0; cell < columns * columns; cell++) {
+          const i = cell * sheetOrder.length + sheet;
+          if (i < frameCount) previews[i] = {
+            image, side, x: (cell % columns) * side, y: Math.floor(cell / columns) * side
+          };
         }
-      }, () => {
-        if (signal.aborted) return;
-        if (still || i === 0) restore();
-        else loadNext();
+        schedule();
+      }, () => {}).finally(() => {
+        fetching = false;
+        preload();
       });
     }
 
-    // Only reserve height for the exact first file verified by the static build.
-    // An override (e.g. a new path) keeps the static layout until its image loads.
+    const resize = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+    function activate() {
+      if (still) panel.classList.add('sequence-still');
+      else reserve();
+      if (!canvas.isConnected) panel.append(canvas);
+      measure();
+      resize?.observe(panel);
+      if (!still) {
+        resize?.observe(document.body);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        preload();
+      }
+      window.addEventListener('resize', measure);
+    }
+
+    function pause() {
+      active = false;
+      resize?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      cancelAnimationFrame(raf);
+      raf = 0;
+      clearTimeout(detailTimer);
+      // Keep quick reversals instant, then drop decoded frames away from SYNC.
+      releaseTimer = setTimeout(() => {
+        previews.length = 0;
+        nextSheet = 0;
+        detail = null;
+        detailIndex = -1;
+      }, 1800);
+    }
+
+    function restore() {
+      disposed = true;
+      near.disconnect();
+      pause();
+      clearTimeout(releaseTimer);
+      if (track.isConnected) track.replaceWith(panel);
+      canvas.remove();
+      panel.classList.remove('sequence-live', 'sequence-still');
+    }
+
     if (!still && panel.dataset.frames === url(0)) reserve();
     const near = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      near.disconnect();
-      load(still ? Math.floor(frameCount / 2) : 0);
-    }, { rootMargin: '100% 0px' });
+      const visible = entries[entries.length - 1].isIntersecting;
+      if (visible === active || disposed) return;
+      if (!visible) return pause();
+      clearTimeout(releaseTimer);
+      active = true;
+      if (original) return activate();
+      if (loading) return;
+      loading = true;
+      loadImage(url(initial)).then(image => {
+        original = image;
+        if (active) activate();
+      }, restore);
+    }, { rootMargin: '130% 0px' });
     near.observe(track.isConnected ? track : panel);
     return restore;
   }

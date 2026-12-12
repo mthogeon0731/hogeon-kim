@@ -9,6 +9,12 @@ let pageEnd;
 let atTop = false;
 let activeIndex;
 
+// Browsers without CSS scroll timelines still get the progress line and phone spread.
+const nativeTimelines = CSS.supports('animation-timeline: view()') &&
+  CSS.supports('animation-range: cover 5% cover 45%');
+const phoneGroups = nativeTimelines ? [] : Array.from(document.querySelectorAll('.phones'));
+let ranges = [];
+
 // Measure only when the layout changes. The sliding tabs aren't a stable reference.
 function measureSections() {
   const root = document.documentElement;
@@ -17,11 +23,24 @@ function measureSections() {
   const y = window.scrollY;
   sectionStarts = sections.map(section => y + section.getBoundingClientRect().top - marker);
   pageEnd = root.scrollHeight - innerHeight - 2;
+  ranges = phoneGroups.map(group => {
+    const box = group.getBoundingClientRect();
+    return { group, start: box.top + y - innerHeight, distance: (box.height + innerHeight) * .45 };
+  });
   updateHeader();
 }
 
 function updateHeader() {
   const y = Math.max(0, window.scrollY);
+  if (!nativeTimelines) {
+    header.style.setProperty('--read', Math.min(1, y / Math.max(1, pageEnd + 2)));
+    for (const range of ranges) {
+      const progress = Math.max(0, Math.min(1, (y - range.start) / range.distance));
+      if (progress === range.last) continue;
+      range.last = progress;
+      range.group.style.setProperty('--fold', (1 - progress) ** 2);
+    }
+  }
   // A short dead zone keeps trackpad bounce from toggling the tabs.
   const hideTabs = y < (atTop ? 44 : 10);
   if (hideTabs !== atTop) {

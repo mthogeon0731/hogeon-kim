@@ -19,6 +19,8 @@ if ($LASTEXITCODE) { throw '테스트 이미지 확인 필요' }
 if ($LASTEXITCODE) { throw '전체 렌더 실패' }
 uv run --with pillow python scripts\blender\check_sequence.py public\sequences\sync --count 90
 if ($LASTEXITCODE) { throw '전체 프레임 검사 실패' }
+node scripts\blender\pack_previews.mjs
+if ($LASTEXITCODE) { throw '스크롤 미리보기 생성 실패 (FFmpeg 및 libwebp 확인)' }
 npm run lint
 npm run build
 ```

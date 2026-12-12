@@ -18,7 +18,7 @@ for (const page of ['index.html', 'en/index.html']) {
     if (!existsSync(target)) {
       cpSync(source, target, {
         recursive: true,
-        filter: path => path === source || /[\\/]\d{4}\.webp$/.test(path)
+        filter: path => path === source || /[\\/](?:\d{4}|preview-\d+)\.webp$/.test(path)
       });
     }
     return attr + ` data-frames="/sequences/${slug}/0001.webp"`;

@@ -1,5 +1,5 @@
 // Content stays visible by default, including when a jump skips entire sections.
-(() => {
+export function startMotion(Reveal) {
   if (!('IntersectionObserver' in window)) return;
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -7,7 +7,7 @@
   // Photo and phone panels already have their own scroll-linked transforms.
   const pending = new Set(document.querySelectorAll([
     '.bento > .card:not(.a-stats)', '.pill.label', '.work-info > .card', '.work-info > .links',
-    '.term', '.mini', '.story', '.dark .intro', '.scard',
+    '.term', '.mini', '.story', '#about .tl-row', '.dark .intro', '.scard',
     '.contact .cta', '.three > .card'
   ].join(',')));
   const active = new Set();
@@ -20,7 +20,7 @@
   function trackSpeed({timeStamp}) {
     const y = window.scrollY;
     const elapsed = Math.min(80, Math.max(8, timeStamp - lastTime));
-    if (Math.abs(y - lastY) > 2.4 * elapsed) {
+    if (Math.abs(y - lastY) > 1.65 * elapsed) {
       skipUntil = timeStamp + 140;
       finishReveals();
     }
@@ -35,21 +35,21 @@
     stopWhenDone();
   }
 
+  function enter(entry, index = 0) {
+    const { target, isIntersecting, boundingClientRect, rootBounds } = entry;
+    if (!isIntersecting && boundingClientRect.bottom > 0) return;
+    observer.unobserve(target);
+    pending.delete(target);
+    if (initial || !isIntersecting || !rootBounds || entry.time < skipUntil ||
+        boundingClientRect.top < rootBounds.height * .7 || target.matches(':focus-within')) return;
+    if (index) target.style.setProperty('--lag', Math.min(index * 30, 60) + 'ms');
+    target.dataset.enter = 'show';
+    active.add(target);
+  }
+
   const observer = new IntersectionObserver(entries => {
     if (!motion.matches) return;
-    for (const entry of entries) {
-      const {target, isIntersecting, boundingClientRect, rootBounds} = entry;
-      if (!isIntersecting && boundingClientRect.bottom > 0) continue;
-
-      // Each block gets at most one entrance. Going back up never replays it.
-      observer.unobserve(target);
-      pending.delete(target);
-      if (initial || !isIntersecting || !rootBounds || entry.time < skipUntil ||
-          boundingClientRect.top < rootBounds.height * .7 || target.matches(':focus-within')) continue;
-
-      target.dataset.enter = 'show';
-      active.add(target);
-    }
+    for (const entry of entries) enter(entry);
     initial = false;
     stopWhenDone();
   }, {rootMargin:'0px 0px 12px'});
@@ -74,8 +74,11 @@
     initial = true;
     lastY = window.scrollY;
     window.addEventListener('scroll', trackSpeed, {passive:true});
-    pending.forEach(item => observer.observe(item));
+    for (const item of pending) {
+      if (item.matches('.tl-row')) Reveal(item, enter);
+      else observer.observe(item);
+    }
   }
   motion.addEventListener('change', syncMotion);
   syncMotion();
-})();
+}
