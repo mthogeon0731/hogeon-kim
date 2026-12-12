@@ -47,7 +47,7 @@ img{display:block;max-width:100%}
     "skills apps  lab    lab"
     "skills osc   lab    lab"
     "skills osc   yehs   yehs"
-    "social stats stats  stats";
+    "stats  stats social social";
 }
 .a-hero{grid-area:hero;display:flex;flex-direction:column}
 .a-about{grid-area:about;display:flex;flex-direction:column}
@@ -237,13 +237,14 @@ section{padding:100px 0 0}
       "apps   lab    lab"
       "osc    lab    lab"
       "skills yehs   yehs"
-      "skills social social"
-      "stats  stats  stats";
+      "stats  stats  stats"
+      "social social social";
   }
   .a-lab{min-height:max(300px,40vw)}
   .work,.two{grid-template-columns:1fr}
   .story{position:static}
   .panel{min-height:420px}
+  .panel:not(.photo){padding-top:92px}
 }
 @media (max-width:700px){
   .wrap{padding:0 14px}
@@ -265,8 +266,11 @@ section{padding:100px 0 0}
   .tl-row{grid-template-columns:1fr;gap:2px}
   .phones{gap:10px}
   .phones img{width:31%;border-radius:16px}
-  .panel{min-height:0;padding:56px 12px 40px}
-  .panel .badge{left:12px;top:12px;font-size:12px}
+  .panel{min-height:0}
+  .panel:not(.photo){flex-direction:column;gap:18px;padding:12px 12px 32px}
+  .panel .badge{position:static;align-self:flex-start;line-height:1.4;text-wrap:balance}
+  .phones{margin-top:14px}
+  .phones img:nth-child(2){transform:translateY(-14px)}
   .term{font-size:11px}
   .term-body{padding:14px 12px}
   .term th,.term td{padding-left:8px}

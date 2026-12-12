@@ -1,0 +1,117 @@
+/* The page remains readable without script, on paper and with reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(.2,.75,.22,1);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(var(--lift, 16px)); }
+  }
+  @keyframes draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* First view: keep the portrait in place as the introduction settles in. */
+  .hero-txt h1 { animation: rise .65s var(--settle) .06s backwards; }
+  .a-about, .a-sogang, .a-cv { animation: rise .56s var(--settle) backwards; }
+  .a-sogang { animation-delay: .06s; }
+  .a-cv { animation-delay: .12s; }
+  @media (min-width: 1101px) {
+    .img-card { animation: rise .62s var(--settle) .16s backwards; }
+  }
+  .bento > .card:focus-within { animation-delay: 0s; animation-duration: 0s; }
+
+  [data-enter="waiting"]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(var(--lift, 28px)) scale(var(--start-scale, 1));
+  }
+  [data-enter="show"]:not(:focus-within) {
+    transition: opacity .42s ease-out var(--lag, 0s),
+                transform .65s var(--settle) var(--lag, 0s);
+  }
+  .bento > .card, .mini, .scard { --start-scale: .977; }
+  .panel { --start-scale: .965; --lift: 36px; }
+  .tl-row, .links, .three > .card, .pill.label { --lift: 16px; }
+
+  /* Only stagger neighbours when they actually share a row. */
+  @media (min-width: 701px) {
+    .scard:nth-child(even), .mini:nth-child(2), .three > :nth-child(2) { --lag: .07s; }
+    .mini:nth-child(3), .three > :nth-child(3) { --lag: .14s; }
+  }
+  @media (min-width: 1101px) {
+    .panel, .a-social { --lag: .055s; }
+  }
+
+  .pill.label[data-enter="show"]::before {
+    transform-origin: left;
+    animation: draw .6s var(--settle) .08s backwards;
+  }
+  .a-stats[data-enter="show"] .v,
+  .term[data-enter="show"] tr,
+  .img-card[data-enter="show"] .cap {
+    animation: rise .52s var(--settle) .12s backwards;
+  }
+  .a-stats[data-enter="show"] .stat:nth-child(2) .v,
+  .term[data-enter="show"] tr:nth-child(2) { animation-delay: .19s; }
+  .a-stats[data-enter="show"] .stat:nth-child(3) .v,
+  .term[data-enter="show"] tr:nth-child(3) { animation-delay: .26s; }
+  .term[data-enter="show"] tr:nth-child(4) { animation-delay: .33s; }
+
+  /* These effects follow the scroll position in either direction. */
+  @supports (animation-timeline: view()) and (animation-range: cover 5% cover 45%) {
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--brass));
+      transform-origin: left;
+      pointer-events: none;
+      animation: draw auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    @media (max-width: 700px) {
+      header::after { bottom: -60px; }
+      header[data-at-top]::after { opacity: 0; }
+    }
+
+    .panel.photo { view-timeline: --photo block 0px; }
+    .panel.photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      animation: frame-photo auto linear both;
+      animation-timeline: --photo;
+      animation-range: cover 0% cover 58%;
+    }
+    @keyframes frame-photo {
+      from { transform: scale(1.12); }
+      to { transform: scale(1); }
+    }
+
+    /* Clip to the panel without making it the phones' scroll container. */
+    .panel:not(.photo) { overflow: clip; }
+    .phones { view-timeline: --phones block 0px; }
+    .phones img {
+      animation: fan-out auto cubic-bezier(.32,.1,.25,1) both;
+      animation-timeline: --phones;
+      animation-range: cover 7% cover 45%;
+    }
+    .phones img:first-child { --offset: 78%; --tilt: 7deg; }
+    .phones img:last-child { --offset: -78%; --tilt: -7deg; }
+    .phones img:nth-child(2) {
+      z-index: 1;
+      animation-range: cover 0% cover 40%;
+    }
+    @keyframes fan-out {
+      from {
+        translate: var(--offset, 0%) 16%;
+        rotate: var(--tilt, 0deg);
+        scale: .9;
+      }
+      to { translate: 0 0; rotate: 0deg; scale: 1; }
+    }
+  }
+}
