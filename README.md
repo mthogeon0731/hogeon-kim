@@ -23,7 +23,6 @@ Both language pages share CSS and JavaScript and run without a build step. Fonts
 두 언어의 CV 카드가 같은 영문 PDF를 사용합니다. 공개 Git 기록에는 PDF를 저장하지 않습니다.
 처음 배포하거나 CV를 갱신할 때 Google Drive의 `포트폴리오/Hogeon_Kim_Comprehensive_Resume.pdf`를
 `assets/Hogeon-Kim-CV.pdf`로 저장한 뒤 이 폴더에서 배포하세요. 원본과 자동으로 동기화되지 않습니다.
-페이지 수가 바뀌면 두 HTML 파일의 `cv-format`도 수정하세요.
 
 The CV is a public download on the deployed site. For a new checkout or an update, place the current
 English PDF at `assets/Hogeon-Kim-CV.pdf` before deploying. The file stays out of Git history.

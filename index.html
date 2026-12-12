@@ -66,13 +66,13 @@
 
   <a class="card a-cv" href="assets/Hogeon-Kim-CV.pdf" download="Hogeon-Kim-CV.pdf" type="application/pdf">
     <span class="cv-title" lang="en">CV</span>
-    <span class="cv-format">영문 PDF · 3쪽</span>
     <span class="cv-action">다운로드
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16m-7-7 7 7 7-7"/></svg>
     </span>
   </a>
 
   <a class="card img-card a-lab" href="#sync">
+    <img class="sync-graph" src="assets/sync-graph.png" width="1206" height="2622" alt="시간대와 활동을 연결한 그래프">
     <div class="cap"><img src="assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>하루에 숨은 행복을 찾아 주는 캘린더</div><span class="card-arrow" aria-hidden="true">↘</span></div>
   </a>
 
@@ -142,7 +142,14 @@
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="assets/sync-loop.webp" alt="SYNC 로고" style="object-fit:contain;padding:6px"><div><h3>SYNC</h3><p>하루에 숨어 있는 행복을 찾아 주는 AI 캘린더</p></div></div>
-        <div class="w-desc">하루 기록을 모아 어떤 순간에 자주 웃었는지 알려 줍니다. 못 끝낸 일은 평소 집중이 잘되는 시간으로 옮겨 줍니다.</div>
+        <div class="w-desc">
+          캘린더는 일정을 적어 두기만 할 뿐, 그날 제가 어떤 순간에 웃었는지는 기억하지 못합니다. SYNC는 기록한 하루를 오래 기억해 두었다가, 제가 언제 가장 저다웠고 언제 행복했는지 알려 주는 캘린더입니다. 지금 사는 하루를 살고 싶은 하루와 맞춰 가는 게 목표입니다. 군 복무 중에 Colab으로 처음 짜 본 코드가 여기까지 왔습니다.
+          <ul>
+            <li>하루가 끝나면 무엇이 좋았는지 돌아보게 합니다. 그 기록이 쌓일수록 SYNC는 저를 더 잘 알게 됩니다.</li>
+            <li>어제 못 끝낸 일은 제가 평소 일이 잘 풀리던 시간으로 슬쩍 옮겨 줍니다.</li>
+            <li>한 사람의 하루를 통째로 맡는 앱이라, 남의 기록이 보이는 일이 절대 없도록 조회할 때마다 주인을 확인합니다. 자동 테스트 239개를 돌려 지킵니다.</li>
+          </ul>
+        </div>
         <div class="w-meta"><div><span>상태</span>웹 프로토타입</div><div><span>스택</span>Next.js · FastAPI · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
@@ -153,11 +160,18 @@
     <div class="panel photo" style="background-image:url(assets/sync-happy.webp)" role="img" aria-label="하루 기록과 주간 행복도를 띄운 SYNC 앱 화면"></div>
   </div>
 
-  <div class="work work-research">
+  <div class="work">
     <div class="work-info">
       <div class="card">
-        <div class="w-title"><img src="assets/apps/bolab.png" alt="BO Lab 아이콘"><div><h3>바르기 쉬운 방열 소재</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
-        <div class="w-desc">현미경 사진에서 입자가 얼마나 고르게 퍼졌는지 측정했습니다. 이 값을 모델에 넣자 열전도도 예측 오차(교차검증 RMSE)가 0.142에서 0.052로 줄었습니다.</div>
+        <div class="w-title"><img src="assets/apps/bolab.png" alt="BO Lab 아이콘"><div><h3>베이지안 최적화를 이용한 TIM 배합비 탐색</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
+        <div class="w-desc">
+          열이 잘 빠지는 소재를 만들려고 알루미나를 많이 넣으면, 반죽처럼 되직해져서 바를 수가 없었습니다. 해 볼 수 있는 실험 횟수도 정해져 있었고요. 그래서 물리 공식이 먼저 답을 짐작하게 하고, 모델은 그 짐작이 빗나간 만큼만 배우게 했습니다. 현미경 사진에서 알갱이가 얼마나 고르게 퍼졌는지도 숫자로 읽어 같이 넣었습니다.
+          <ul>
+            <li>이 숫자를 넣자 열전도도 예측이 눈에 띄게 잘 맞기 시작했습니다. 오차가 0.142에서 0.052로 줄었습니다(교차검증 RMSE).</li>
+            <li>여덟 번째 라운드에 나온 배합은 처음에 가장 좋았던 배합과 열전도도는 비슷하면서(1.218 W/m·K) 점도는 절반쯤이었습니다(63.6 Pa·s).</li>
+                      </ul>
+          <p class="lim">솔직히 말하면 이 실험은 한 차례만 돌려 봤습니다. 섞기 전 추천 단계에서는 오차가 21% 줄었지만 통계적으로 의미 있는 차이는 아니었습니다(p = 0.23). 그래서 실험 횟수를 줄였다고는 말하지 않습니다.</p>
+        </div>
         <div class="w-meta"><div><span>기간</span>2026.06 – 12</div><div><span>수상</span>캡스톤디자인 금상 (3인 팀)</div></div>
       </div>
       <div class="links">
@@ -172,15 +186,24 @@
     </div>
   </div>
 
-  <div class="work work-study">
+  <div class="work">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="assets/logos/pytorch.svg" alt="" style="object-fit:contain;padding:14px"><div><h3>머신러닝 스터디</h3><p>분자 구조로 녹는점 예측하기</p></div></div>
-        <div class="w-desc">분자 19,945개로 모델 7개를 비교했습니다. 두 모델을 결합해 무작위 분할에서 평균 절대 오차를 27.50 K에서 24.75 K로 낮췄습니다.</div>
+        <div class="w-desc">
+          분자 구조만 보고 녹는점을 맞힐 수 있을까. 스터디에서 우리 팀이 맡은 문제였습니다. 녹는점은 측정값이 들쭉날쭉해서 맞히기 까다로운 물성입니다. 모델 일곱 개를 하나씩 공부하며 34쪽짜리 노트를 만들었고, 모델이 어디서 틀리는지까지 들여다봤습니다.
+          <ul>
+            <li>분자를 숫자로 바꾸는 방법 두 가지, 모델 여섯 개, 데이터를 나누는 방법 두 가지를 모두 조합해 비교하고 그래프 신경망(GIN)과도 견줘 봤습니다.</li>
+            <li>SHAP으로 모델이 무엇을 보고 판단하는지 살폈고, 크게 틀린 분자와 온도 구간을 따로 골라 원인을 찾았습니다.</li>
+            <li>AI에게는 구조 규칙을 제안하게만 하고 계산은 RDKit 코드로 짰더니 오차가 의미 있게 줄었습니다. AI에게 녹는점을 바로 맞히게 했을 때는 오히려 더 나빴습니다.</li>
+          </ul>
+          <p class="lim">목표로 잡았던 10 K에는 한참 못 미쳤습니다. 아주 높거나 아주 낮은 녹는점일수록 예측이 평균 쪽으로 끌려가는 문제가 아직 남아 있습니다. 스터디 자료가 함께 들어 있어 코드는 공개하지 않았습니다.</p>
+        </div>
         <div class="w-meta"><div><span>기간</span>2026.11</div><div><span>도구</span>RDKit · XGBoost · PyTorch(GIN) · SHAP</div></div>
       </div>
     </div>
     <div class="panel p-ml">
+      <span class="badge">ML STUDY · 분자 녹는점 예측</span>
       <div class="term">
         <div class="term-bar"><i></i><i></i><i></i></div>
         <div class="term-body">
@@ -193,17 +216,24 @@
             <tr><td>+ AI가 제안한 구조 규칙</td><td>26.51</td><td>34.92</td></tr>
             <tr class="best"><td>가중 앙상블 (GBDT + GIN)</td><td>24.75</td><td>33.65</td></tr>
           </table>
-          <p class="foot">테스트 분자 1,995개 기준. 두 방법 모두 기준선보다 오차가 작았습니다(부트스트랩 95% 구간).</p>
+          <p class="foot">세 줄 모두 test 1,995개 기준입니다. 아래 두 모델은 두 분할 모두에서 기준선보다 오차가 작았습니다(부트스트랩 95% 구간).</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="work work-app">
+  <div class="work">
     <div class="work-info">
       <div class="card">
-        <div class="w-title"><img src="assets/apps/clockout.png" alt="퇴근 아이콘"><div><h3>퇴근 (CLOCK OUT.exe)</h3><p>전 세계가 함께 누르는 퇴근 버튼</p></div></div>
-        <div class="w-desc">확성기로 남긴 한마디가 모두의 화면에 5분간 뜹니다. 실명과 혐오 표현은 게시 전에 걸러내도록 설계했습니다.</div>
+        <div class="w-title"><img src="assets/apps/clockout.png" alt="퇴근 아이콘"><div><h3>퇴근 (CLOCK OUT.exe)</h3><p>퇴근하고 싶은 마음을 전 세계가 함께 누릅니다</p></div></div>
+        <div class="w-desc">
+          누구나 한 번쯤 속으로 “퇴근하고 싶다”를 외치잖아요. 그 마음을 전 세계 사람이 버튼 하나로 같이 누르는 앱입니다. 확성기를 쓰면 한 사람이 쓴 한 줄이 모두의 화면에 5분 동안 뜹니다.
+          <ul>
+            <li>상사 흉 정도는 웃고 넘기되, 누군가의 실명이나 혐오 표현은 한 줄도 새어 나가면 안 됐습니다. 값싼 검사부터 차례로 돌리고 마지막에만 AI에게 물어봅니다.</li>
+            <li>클릭이 한꺼번에 몰려도 숫자가 빠지지 않게, 모아서 보내고 서버에서 한 번에 더합니다.</li>
+            <li>관리자 권한을 잘못 짰던 걸 직접 찾아 고쳤고, 그 과정을 숨기지 않고 글로 남겼습니다.</li>
+          </ul>
+        </div>
         <div class="w-meta"><div><span>출시</span>2026.05 App Store</div><div><span>스택</span>React Native · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
@@ -211,16 +241,23 @@
         <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드와 설계 글</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="panel p-coral"><span class="badge">퇴근 · 실시간 카운터</span>
+    <div class="panel p-coral"><span class="badge">퇴근 · 전 세계가 함께 누르는 카운터</span>
       <div class="phones"><img src="assets/shots/clock-2.jpg" alt="퇴근 화면 1" loading="lazy"><img src="assets/shots/clock-1.jpg" alt="퇴근 화면 2" loading="lazy"><img src="assets/shots/clock-3.jpg" alt="퇴근 화면 3" loading="lazy"></div>
     </div>
   </div>
 
-  <div class="work work-app">
+  <div class="work">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="assets/apps/podo.png" alt="PODO 아이콘"><div><h3>PODO</h3><p>우리 언제 만날까</p></div></div>
-        <div class="w-desc">친구들이 시간을 입력하면 가장 많이 겹치는 시간대 세 개를 추천합니다. 확정한 약속은 캘린더에 바로 담을 수 있습니다.</div>
+        <div class="w-desc">
+          “다들 언제 돼?” 하고 물으면 “주말 아무 때나요”만 돌아오다가 약속이 흐지부지되곤 했습니다. 그게 아쉬워서 초대부터 날짜 확정, 그날의 추억까지 한곳에서 끝나는 앱을 만들었습니다.
+          <ul>
+            <li>모두가 되는 시간을 이어 붙여 가장 많이 겹치는 세 구간을 보여 줍니다.</li>
+            <li>후보 날짜는 셋까지만 받고, 같은 사람이 두 번 투표하지 못하게 데이터베이스가 직접 막습니다.</li>
+            <li>출시 뒤에도 차단과 신고, 캘린더 연동, 푸시 알림을 차례로 붙였습니다.</li>
+          </ul>
+        </div>
         <div class="w-meta"><div><span>출시</span>2026.05 App Store</div><div><span>스택</span>React Native · Expo · Supabase</div></div>
       </div>
       <div class="links">
@@ -234,9 +271,9 @@
   </div>
 
   <div class="trio">
-    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>연구실 홈페이지를 블록으로 조립하는 도구를 이틀 만에 만들었습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>수업마다 한두 시간 걸리던 출결 정리, 이제 학번만 입력하면 끝입니다.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective 서강대 사이트</h4>다음 행사까지 남은 시간을 확인하고 일정을 캘린더에 바로 담을 수 있습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>코딩을 몰라도 블록을 끌어다 놓기만 하면 연구실 홈페이지가 되는 도구입니다. 창업경진대회 마감에 맞춰 이틀 동안 몰입해서 만든 시제품입니다.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>조교로 일하며 수업이 끝날 때마다 한두 시간씩 붙잡던 출결 정리를, 학번만 넣으면 끝나는 일로 바꿨습니다. 다음 조교가 헤매지 않게 설명서도 길게 남겼습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="assets/logos/openai.svg" alt="">OSC 서강 캠퍼스 사이트</h4>프레임워크 없이 손으로 짠 캠퍼스 사이트입니다. 행사까지 남은 시간을 세고, 일정을 캘린더에 바로 담을 수 있게 했습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
@@ -254,12 +291,12 @@
 
     <div class="card">
       <div class="card-h">Activities<span>최근 순</span></div>
-      <div class="tl-row"><p class="d">2026.12.08</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective Campus Showcase 2026 운영<span class="k">커뮤니티</span></h4><p>학생 프로젝트 세 팀의 발표와 오프라인 부스를 꾸렸습니다.</p></div></div>
-      <div class="tl-row"><p class="d">2026.12.04</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective Final Workshop “Codex × Blender: 서강대 굿즈 만들기”<span class="k">워크숍</span></h4></div></div>
+      <div class="tl-row"><p class="d">2026.12.08</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Campus Showcase 2026 운영<span class="k">커뮤니티</span></h4><p>학생 프로젝트 세 팀의 발표와 오프라인 부스를 꾸렸습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.12.04</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Final Workshop “Codex × Blender: 서강대 굿즈 만들기”<span class="k">워크숍</span></h4></div></div>
       <div class="tl-row gold"><p class="d">2026.12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대학교 캡스톤디자인 경진대회 금상<span class="k">수상</span></h4><p>3인 팀. 열계면소재 배합 추천 연구와 BO Lab 앱.</p></div></div>
       <div class="tl-row"><p class="d">2026.11</p><div><h4><img src="assets/logos/pytorch.svg" alt="">머신러닝 스터디 · 분자 녹는점 예측<span class="k">스터디</span></h4><p>분자 구조로 녹는점을 예측하는 모델을 비교하고, 틀리는 이유를 분석해 발표했습니다.</p></div></div>
-      <div class="tl-row"><p class="d">2026.11.02</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective Workshop 02 · Game Making Lab<span class="k">워크숍</span></h4><p>참가자 32명이 직접 게임을 만들었습니다.</p></div></div>
-      <div class="tl-row"><p class="d">2026.10.14</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective Workshop 01 · 나를 소개하는 사이트 만들기<span class="k">워크숍</span></h4><p>참가자 26명이 ChatGPT Sites로 자기소개 사이트를 만들었습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.11.02</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Workshop 02 · Game Making Lab<span class="k">워크숍</span></h4><p>참가자 32명이 직접 게임을 만들었습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.10.14</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Workshop 01 · 나를 소개하는 사이트 만들기<span class="k">워크숍</span></h4><p>참가자 26명이 ChatGPT Sites로 자기소개 사이트를 만들었습니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective 서강대 Campus Lead<span class="k">커뮤니티</span></h4><p>국내 첫 기수 16명 중 한 명입니다. 학생들이 직접 만들고 발표하는 워크숍과 연합 세션을 엽니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대 글쓰기센터 출결 조교<span class="k">근로</span></h4><p>손으로 하던 출결·설문 대조를 프로그램으로 바꿨습니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Electronic &amp; Ionic Materials Engineering Lab 학부연구생<span class="k">연구</span></h4><p>Prof. Moon Sung Kang. 알루미나/PDMS 열계면소재 연구, ASTM D5470 원리의 열저항 측정 지그 설계·제작, 추천 코드와 분석 담당.</p></div></div>
@@ -308,7 +345,7 @@
     </div></div>
     <div class="card"><div class="card-h">이 사이트</div><div class="card-b">
       <p class="fine">연구 이야기든 만들고 싶은 앱 이야기든 다 좋습니다. 메일이 제일 빨리 닿습니다.</p>
-      <p class="fine end">배경과 휴대폰 이미지는 Blender로, SYNC 카드의 추상화는 AI로 만들었습니다. 로고는 각 소유자의 상표입니다.<br>© 2026 Hogeon Kim</p>
+      <p class="fine end">배경 그림과 휴대폰 사진은 Blender로 렌더링했습니다. 로고는 각 소유자의 상표입니다.<br>© 2026 Hogeon Kim</p>
     </div></div>
   </div>
 </footer>

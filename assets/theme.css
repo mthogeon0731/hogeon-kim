@@ -117,8 +117,7 @@ html[lang="en"] .hero-txt h1 {
 }
 
 .a-lab {
-  background-color: #cfdee3;
-  background-position: center 28%;
+  background-color: #f6f7f9;
 }
 
 .btn {
@@ -198,6 +197,18 @@ html[lang="en"] .hero-txt h1 {
 
 .w-title h3,.mini h4,.scard h3 {
   letter-spacing: -.035em;
+}
+
+.w-desc li::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  top: .75em;
+  background: #8a7448;
+}
+
+.w-desc .lim {
+  border-top-style: solid;
 }
 
 .panel:not(.photo) {
@@ -290,6 +301,9 @@ html[lang="en"] .hero-txt h1 {
   .panel.photo {
     min-height: 0;
     aspect-ratio: 4/3;
+  }
+  .two,.work {
+    grid-template-columns: minmax(0,1fr);
   }
   .stat {
     padding: 16px 9px;
