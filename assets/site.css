@@ -99,7 +99,7 @@ img{display:block;max-width:100%}
 .a-osc .btn:hover{background:#262626}
 
 .img-card{width:100%;container-type:inline-size;background-size:cover;background-position:center;display:flex;align-items:flex-end}
-.a-lab{background-image:url(sync-rhythm.webp);min-height:340px}
+.a-lab{background-image:url(sync-glass.webp);min-height:340px}
 .a-apps{background-image:url(apps.webp);background-position:center 40%;min-height:clamp(248px,20vw,312px)}
 .cap{margin:16px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.45}
 .cap b{display:block;font-weight:650;font-size:15.5px}
