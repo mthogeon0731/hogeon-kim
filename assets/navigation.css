@@ -4,8 +4,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgb(255 255 255 / 94%);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
   box-shadow: 0 1px 0 rgb(20 43 64 / 10%);
   transition: box-shadow .25s ease;
 }
@@ -86,7 +85,7 @@ header .section-nav a {
   color: var(--ink-2);
   font-weight: 550;
   letter-spacing: -.01em;
-  transition: color .18s ease, background-color .18s ease, opacity .24s ease, transform .32s var(--ease);
+  transition: color .18s ease, background-color .18s ease;
 }
 
 header .section-nav [aria-current] {
@@ -104,27 +103,18 @@ header .section-nav a:not([aria-current]):hover {
 
 /* Wait for the initial scroll position before animating the tabs. */
 header[data-ready] .section-nav {
-  transition: opacity .24s ease, transform .34s var(--ease);
+  transition: opacity .22s ease, transform .28s var(--ease);
 }
 
 header[data-at-top] .section-nav:not(:focus-within) {
-  transform: translateY(-9px);
+  transform: translateY(-6px);
   opacity: 0;
   pointer-events: none;
-}
-
-header[data-at-top] .section-nav:not(:focus-within) a {
-  opacity: 0;
-  transform: translateY(-5px);
 }
 
 header[data-ready][data-at-top] .section-nav:not(:focus-within) {
   transition-duration: .16s, .22s;
 }
-
-header:not([data-at-top]) .section-nav a:nth-child(2) { transition-delay: 0s, 0s, 30ms, 30ms; }
-header:not([data-at-top]) .section-nav a:nth-child(3) { transition-delay: 0s, 0s, 60ms, 60ms; }
-header:not([data-at-top]) .section-nav a:nth-child(4) { transition-delay: 0s, 0s, 90ms, 90ms; }
 
 header[data-ready] .section-nav:focus-within,
 header .section-nav a:focus-visible {
@@ -146,15 +136,15 @@ header .section-nav a:focus-visible {
     position: absolute;
     inset: 100% 0 auto;
     height: 60px;
-    background: rgb(255 255 255 / 96%);
+    background: var(--bg);
     box-shadow: 0 1px 0 rgb(20 43 64 / 9%);
-    transition: opacity .2s ease, transform .28s var(--ease);
+    transition: opacity .22s ease, transform .28s var(--ease);
   }
 
   header[data-at-top] .wrap:not(:focus-within)::before {
     pointer-events: none;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
 
   @supports selector(:has(*)) {
