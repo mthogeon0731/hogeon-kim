@@ -155,9 +155,10 @@ section{padding:100px 0 0}
 .w-meta span{display:block;color:var(--ink-3);font-size:13px}
 .links{display:flex;flex-direction:column;gap:10px}
 .panel{border-radius:var(--r);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:48px 32px;min-height:560px;overflow:hidden;position:relative}
-.panel.photo{padding:0;background-size:cover;background-position:center}
+.panel.photo{padding:0}
+.panel.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phones{display:flex;gap:22px;align-items:center;justify-content:center;width:100%}
-.phones img{width:min(210px,26%);aspect-ratio:420/909;border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);background:#fff}
+.phones img{width:min(210px,26%);aspect-ratio:420/909;border-radius:26px;box-shadow:0 22px 36px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);background:#fff}
 .phones img:nth-child(2){transform:translateY(-22px)}
 .p-lav{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#1e3fae 0%,#0b1430 55%,#05070d 100%);background-size:44px 44px,44px 44px,auto;border-color:#141b2e}
 .p-coral{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#0f6b5f 0%,#06231f 55%,#030a09 100%);background-size:44px 44px,44px 44px,auto;border-color:#0f2421}

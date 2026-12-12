@@ -22,41 +22,37 @@
   }
   .bento > .card:focus-within { animation-delay: 0s; animation-duration: 0s; }
 
-  [data-enter="waiting"]:not(:focus-within) {
-    opacity: 0;
-    transform: translateY(var(--lift, 28px)) scale(var(--start-scale, 1));
+  @keyframes enter {
+    from { opacity: .22; transform: translateY(var(--lift, 20px)); }
   }
-  [data-enter="show"]:not(:focus-within) {
-    transition: opacity .42s ease-out var(--lag, 0s),
-                transform .65s var(--settle) var(--lag, 0s);
-  }
-  .bento > .card, .mini, .scard { --start-scale: .977; }
-  .panel { --start-scale: .965; --lift: 36px; }
-  .tl-row, .links, .three > .card, .pill.label { --lift: 16px; }
+  [data-enter="show"] { animation: enter .46s var(--settle) var(--lag, 0s) backwards; }
+  [data-enter="done"] { animation: none; }
+  [data-enter]:focus-within { animation-duration: 0s; animation-delay: 0s; }
+  .tl-row, .links, .three > .card, .pill.label { --lift: 12px; }
 
   /* Only stagger neighbours when they actually share a row. */
   @media (min-width: 701px) {
-    .scard:nth-child(even), .mini:nth-child(2), .three > :nth-child(2) { --lag: .07s; }
-    .mini:nth-child(3), .three > :nth-child(3) { --lag: .14s; }
+    .scard:nth-child(even), .mini:nth-child(2), .three > :nth-child(2) { --lag: .05s; }
+    .mini:nth-child(3), .three > :nth-child(3) { --lag: .1s; }
   }
   @media (min-width: 1101px) {
-    .panel, .a-social { --lag: .055s; }
+    .a-social { --lag: .05s; }
   }
 
   .pill.label[data-enter="show"]::before {
     transform-origin: left;
-    animation: draw .6s var(--settle) .08s backwards;
+    animation: draw .38s var(--settle) .06s backwards;
   }
   .a-stats[data-enter="show"] .v,
   .term[data-enter="show"] tr,
   .img-card[data-enter="show"] .cap {
-    animation: rise .52s var(--settle) .12s backwards;
+    animation: rise .29s var(--settle) .04s backwards;
   }
   .a-stats[data-enter="show"] .stat:nth-child(2) .v,
-  .term[data-enter="show"] tr:nth-child(2) { animation-delay: .19s; }
+  .term[data-enter="show"] tr:nth-child(2) { animation-delay: .08s; }
   .a-stats[data-enter="show"] .stat:nth-child(3) .v,
-  .term[data-enter="show"] tr:nth-child(3) { animation-delay: .26s; }
-  .term[data-enter="show"] tr:nth-child(4) { animation-delay: .33s; }
+  .term[data-enter="show"] tr:nth-child(3) { animation-delay: .12s; }
+  .term[data-enter="show"] tr:nth-child(4) { animation-delay: .16s; }
 
   /* These effects follow the scroll position in either direction. */
   @supports (animation-timeline: view()) and (animation-range: cover 5% cover 45%) {
@@ -77,12 +73,8 @@
     }
 
     .panel.photo { view-timeline: --photo block 0px; }
-    .panel.photo::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: inherit;
-      animation: frame-photo auto linear both;
+    .panel.photo img {
+      animation: frame-photo auto linear backwards;
       animation-timeline: --photo;
       animation-range: cover 0% cover 58%;
     }
@@ -95,7 +87,7 @@
     .panel:not(.photo) { overflow: clip; }
     .phones { view-timeline: --phones block 0px; }
     .phones img {
-      animation: fan-out auto cubic-bezier(.32,.1,.25,1) both;
+      animation: fan-out auto cubic-bezier(.32,.1,.25,1) backwards;
       animation-timeline: --phones;
       animation-range: cover 7% cover 45%;
     }
@@ -106,12 +98,7 @@
       animation-range: cover 0% cover 40%;
     }
     @keyframes fan-out {
-      from {
-        translate: var(--offset, 0%) 16%;
-        rotate: var(--tilt, 0deg);
-        scale: .9;
-      }
-      to { translate: 0 0; rotate: 0deg; scale: 1; }
+      from { transform: translate(var(--offset, 0%), 16%) rotate(var(--tilt, 0deg)) scale(.9); }
     }
   }
 }
