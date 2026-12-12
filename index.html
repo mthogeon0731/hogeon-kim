@@ -19,8 +19,12 @@
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/navigation.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/effects.css">
+<link rel="stylesheet" href="assets/sequence.css">
 <script defer src="assets/navigation.js"></script>
 <script defer src="assets/motion.js"></script>
+<script type="module" src="assets/effects.js"></script>
+<script type="module" src="assets/sequence.js"></script>
 </head>
 <body>
 
@@ -46,7 +50,7 @@
     <div class="hero-top"><img class="avatar" src="assets/me-avatar.jpg" alt="김호건 사진"></div>
     <div class="hero-txt">
       <p class="who"><b>김호건</b>Hogeon Kim</p>
-      <h1>오늘의 행복은 <span>내일의 행운입니다.</span></h1>
+      <h1>오늘의 행복은 <span><mark class="highlight">내일의 행운</mark>입니다.</span></h1>
     </div>
   </div>
 
@@ -122,9 +126,9 @@
 
   <div class="card a-stats">
     <div class="stats">
-      <div class="stat"><div class="v">3</div><div class="l">App Store 출시 앱</div></div>
-      <div class="stat"><div class="v">2</div><div class="l">받은 금상. 2026 캡스톤디자인과 2023 서울국제발명전시회</div></div>
-      <div class="stat"><div class="v">200+</div><div class="l">워크숍에서 함께 만들어 본 사람</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="3"><span aria-hidden="true"><span class="count">3</span></span></div><div class="l">App Store 출시 앱</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="2"><span aria-hidden="true"><span class="count">2</span></span></div><div class="l">받은 금상. 2026 캡스톤디자인과 2023 서울국제발명전시회</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="200+"><span aria-hidden="true"><span class="count">200</span>+</span></div><div class="l">워크숍에서 함께 만들어 본 사람</div></div>
     </div>
   </div>
 
@@ -159,7 +163,7 @@
         <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">소개 사이트</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="panel photo"><img src="assets/sync-happy.webp" alt="하루 기록과 주간 행복도를 띄운 SYNC 앱 화면" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
+    <div class="panel photo" data-sequence="sync"><img src="assets/sync-happy.webp" alt="하루 기록과 주간 행복도를 띄운 SYNC 앱 화면" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
   </div>
 
   <div class="work">

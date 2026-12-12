@@ -1,0 +1,9 @@
+{
+  "name": "hogeon-kim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

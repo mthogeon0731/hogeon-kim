@@ -1,3 +1,8 @@
 .vercel
 .env*
 /assets/Hogeon-Kim-CV.pdf
+/dist/
+/tmp/
+*.blend
+*.blend[0-9]*
+__pycache__/

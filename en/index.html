@@ -19,8 +19,12 @@
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/motion.css">
+<link rel="stylesheet" href="../assets/effects.css">
+<link rel="stylesheet" href="../assets/sequence.css">
 <script defer src="../assets/navigation.js"></script>
 <script defer src="../assets/motion.js"></script>
+<script type="module" src="../assets/effects.js"></script>
+<script type="module" src="../assets/sequence.js"></script>
 </head>
 <body>
 
@@ -46,7 +50,7 @@
     <div class="hero-top"><img class="avatar" src="../assets/me-avatar.jpg" alt="Photo of Hogeon Kim"></div>
     <div class="hero-txt">
       <p class="who"><b>Hogeon Kim</b>김호건</p>
-      <h1>Today’s happiness is tomorrow’s luck.</h1>
+      <h1>Today’s happiness is <mark class="highlight">tomorrow’s luck</mark>.</h1>
     </div>
   </div>
 
@@ -122,9 +126,9 @@
 
   <div class="card a-stats">
     <div class="stats">
-      <div class="stat"><div class="v">3</div><div class="l">apps released on the App Store</div></div>
-      <div class="stat"><div class="v">2</div><div class="l">gold awards: 2026 Capstone Design and the 2023 Seoul International Invention Fair</div></div>
-      <div class="stat"><div class="v">200+</div><div class="l">people who built something with me at workshops</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="3"><span aria-hidden="true"><span class="count">3</span></span></div><div class="l">apps released on the App Store</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="2"><span aria-hidden="true"><span class="count">2</span></span></div><div class="l">gold awards: 2026 Capstone Design and the 2023 Seoul International Invention Fair</div></div>
+      <div class="stat"><div class="v" role="group" aria-label="200+"><span aria-hidden="true"><span class="count">200</span>+</span></div><div class="l">people who built something with me at workshops</div></div>
     </div>
   </div>
 
@@ -159,7 +163,7 @@
         <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">Intro site</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="panel photo"><img src="../assets/sync-happy.webp" alt="SYNC app showing a day’s log and a weekly happiness score" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
+    <div class="panel photo" data-sequence="sync"><img src="../assets/sync-happy.webp" alt="SYNC app showing a day’s log and a weekly happiness score" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
   </div>
 
   <div class="work">

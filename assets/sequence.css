@@ -1,0 +1,48 @@
+/* Only the enhanced panel gets scroll space. The original grid stays intact. */
+.sequence-track {
+  height: 250vh;
+  min-width: 0;
+}
+.sequence-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  padding-block: 88px 16px;
+}
+.sequence-stage .panel[data-sequence] {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: auto;
+}
+.panel.sequence-live {
+  background: radial-gradient(ellipse at 50% 42%, #446a70, #142b38 82%);
+  border-color: #142b38;
+}
+.sequence-stage canvas, .sequence-still canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.panel.sequence-live > img, .panel.sequence-live .phones {
+  visibility: hidden;
+  animation: none;
+}
+@media (min-width: 1101px) {
+  .work-info:has(+ .sequence-track) {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+}
+@media (max-width: 700px) {
+  .sequence-stage { padding-block: 132px 12px; }
+  .sequence-stage .panel[data-sequence] { height: min(100%, 110vw); }
+}

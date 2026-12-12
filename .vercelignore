@@ -3,3 +3,7 @@
 README.md
 design
 assets/Hogeon-Kim-CV.pdf
+dist/
+tmp/
+scripts/blender/
+*.blend*

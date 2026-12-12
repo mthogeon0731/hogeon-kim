@@ -1,0 +1,39 @@
+/* The static page, print and reduced motion all use the completed treatment. */
+.highlight {
+  --ink-band: rgba(250,204,21,.35);
+  color: inherit;
+  background: linear-gradient(var(--ink-band),var(--ink-band)) 0 85% / 100% 40% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-color-scheme: dark) {
+  .highlight { --ink-band: rgba(250,204,21,.28); }
+}
+
+/* Size the column from the final value, including the stationary plus sign. */
+.stat .v {
+  display: grid;
+  grid-template-columns: max-content;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.stat .v::before, .stat .v > span { grid-area: 1 / 1; }
+.stat .v::before { content: attr(aria-label); visibility: hidden; }
+@media print {
+  .stat .v::before { visibility: visible; }
+  .stat .v > span { visibility: hidden; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .highlight.is-waiting { background-size: 0% 40%; }
+  .highlight.is-drawing { transition: background-size 1s ease-out .3s; }
+
+  .reveal-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal-visible:not(:focus-within) {
+    transition: opacity .5s ease-out var(--delay), transform .5s ease-out var(--delay);
+  }
+}

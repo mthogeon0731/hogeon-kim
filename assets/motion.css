@@ -13,12 +13,12 @@
   }
 
   /* First view: keep the portrait in place as the introduction settles in. */
-  .hero-txt h1 { animation: rise .65s var(--settle) .06s backwards; }
-  .a-about, .a-sogang, .a-cv { animation: rise .56s var(--settle) backwards; }
-  .a-sogang { animation-delay: .06s; }
-  .a-cv { animation-delay: .12s; }
+  .motion-ready .hero-txt h1 { animation: rise .65s var(--settle) .06s backwards; }
+  .motion-ready :is(.a-about, .a-sogang, .a-cv) { animation: rise .56s var(--settle) backwards; }
+  .motion-ready .a-sogang { animation-delay: .06s; }
+  .motion-ready .a-cv { animation-delay: .12s; }
   @media (min-width: 1101px) {
-    .img-card { animation: rise .62s var(--settle) .16s backwards; }
+    .motion-ready .img-card { animation: rise .62s var(--settle) .16s backwards; }
   }
   .bento > .card:focus-within { animation-delay: 0s; animation-duration: 0s; }
 
@@ -28,7 +28,7 @@
   [data-enter="show"] { animation: enter .46s var(--settle) var(--lag, 0s) backwards; }
   [data-enter="done"] { animation: none; }
   [data-enter]:focus-within { animation-duration: 0s; animation-delay: 0s; }
-  .tl-row, .links, .three > .card, .pill.label { --lift: 12px; }
+  .links, .three > .card, .pill.label { --lift: 12px; }
 
   /* Only stagger neighbours when they actually share a row. */
   @media (min-width: 701px) {
@@ -43,14 +43,11 @@
     transform-origin: left;
     animation: draw .38s var(--settle) .06s backwards;
   }
-  .a-stats[data-enter="show"] .v,
   .term[data-enter="show"] tr,
   .img-card[data-enter="show"] .cap {
     animation: rise .29s var(--settle) .04s backwards;
   }
-  .a-stats[data-enter="show"] .stat:nth-child(2) .v,
   .term[data-enter="show"] tr:nth-child(2) { animation-delay: .08s; }
-  .a-stats[data-enter="show"] .stat:nth-child(3) .v,
   .term[data-enter="show"] tr:nth-child(3) { animation-delay: .12s; }
   .term[data-enter="show"] tr:nth-child(4) { animation-delay: .16s; }
 

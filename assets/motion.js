@@ -3,10 +3,11 @@
   if (!('IntersectionObserver' in window)) return;
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (motion.matches) document.documentElement.classList.add('motion-ready');
   // Photo and phone panels already have their own scroll-linked transforms.
   const pending = new Set(document.querySelectorAll([
-    '.bento > .card', '.pill.label', '.work-info > .card', '.work-info > .links',
-    '.term', '.mini', '.story', '.tl-row', '.dark .intro', '.scard',
+    '.bento > .card:not(.a-stats)', '.pill.label', '.work-info > .card', '.work-info > .links',
+    '.term', '.mini', '.story', '.dark .intro', '.scard',
     '.contact .cta', '.three > .card'
   ].join(',')));
   const active = new Set();
@@ -65,6 +66,7 @@
   });
 
   function syncMotion() {
+    if (!motion.matches) document.documentElement.classList.remove('motion-ready');
     observer.disconnect();
     window.removeEventListener('scroll', trackSpeed);
     finishReveals();
