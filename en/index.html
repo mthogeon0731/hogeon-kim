@@ -60,21 +60,17 @@
     <img class="em" src="../assets/logos/sogang-emblem.png" alt="Sogang University emblem">
     <div>
       <img class="logo" src="../assets/logos/sogang-logotype.svg" alt="Sogang University">
-      <p>Undergraduate in<br>Chemical &amp; Biomolecular Engineering</p>
+      <p>Chemical &amp; Biomolecular Engineering<br>Undergraduate</p>
     </div>
   </div>
 
-  <div class="card a-osc">
-    <div class="big"><img src="../assets/logos/openai.svg" alt="OpenAI logo">OSC</div>
-    <p><b>OpenAI Student Collective</b><br>Sogang Campus Lead · Korea’s first cohort</p>
-    <a class="btn" href="#about">See what we did<span class="ar" aria-hidden="true">↓</span></a>
-  </div>
-
-  <div class="card a-yehs">
-    <div class="big">YEHS</div>
-    <p><b>Young Engineers Honor Society</b><br>National Academy of Engineering of Korea · joined 2022, active full member</p>
-    <span class="since">MEMBER SINCE 2022</span>
-  </div>
+  <a class="card a-cv" href="../assets/Hogeon-Kim-CV.pdf" download="Hogeon-Kim-CV.pdf" type="application/pdf">
+    <span class="cv-title" lang="en">CV</span>
+    <span class="cv-format">PDF · 3 pages</span>
+    <span class="cv-action">Download
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16m-7-7 7 7 7-7"/></svg>
+    </span>
+  </a>
 
   <a class="card img-card a-lab" href="#sync">
     <div class="cap"><img src="../assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>A calendar that finds the happiness hidden in your day</div><span class="card-arrow" aria-hidden="true">↘</span></div>
@@ -87,6 +83,18 @@
       <span class="card-arrow" aria-hidden="true">↗</span>
     </div>
   </a>
+
+  <div class="card a-osc">
+    <div class="big"><img src="../assets/logos/openai.svg" alt="OpenAI logo">OSC</div>
+    <p><b>OpenAI Student Collective</b><br>Sogang Campus Lead · Korea’s first cohort</p>
+    <a class="btn" href="#about">See what we did<span class="ar" aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="card a-yehs">
+    <div class="big">YEHS</div>
+    <p><b>Young Engineers Honor Society</b><br>National Academy of Engineering of Korea · joined 2022, active full member</p>
+    <span class="since">MEMBER SINCE 2022</span>
+  </div>
 
   <div class="card a-skills">
     <div class="card-h">Skills</div>
@@ -133,15 +141,8 @@
   <div class="work" id="sync">
     <div class="work-info">
       <div class="card">
-        <div class="w-title"><img src="../assets/sync-loop.webp" alt="SYNC logo" style="object-fit:contain;padding:6px"><div><h3>SYNC</h3><p>An AI calendar that finds the happiness hidden in your day</p></div></div>
-        <div class="w-desc">
-          Calendars keep track of my plans, but they never remember the moment I laughed that day. SYNC holds on to the days I record, then shows me when I was most myself and when I was happy. The goal is to bring the day I’m living a little closer to the day I want to live. It all started with code I first wrote in Colab during my military service.
-          <ul>
-            <li>When the day is over, it asks what went well. The more those notes pile up, the better SYNC knows me.</li>
-            <li>Whatever I didn’t finish yesterday, it quietly moves to the hours when things usually go well for me.</li>
-            <li>It holds a person’s whole day, so no one should ever see someone else’s. Every lookup checks who the record belongs to, and 239 automated tests keep it that way.</li>
-          </ul>
-        </div>
+        <div class="w-title"><img src="../assets/sync-loop.webp" alt="SYNC logo" style="object-fit:contain;padding:6px"><div><h3>SYNC</h3><p>An AI calendar for happier days</p></div></div>
+        <div class="w-desc">SYNC learns what makes you happy from your daily notes and moves unfinished tasks to the hours when you focus best.</div>
         <div class="w-meta"><div><span>Status</span>Web prototype</div><div><span>Stack</span>Next.js · FastAPI · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
@@ -152,18 +153,11 @@
     <div class="panel photo" style="background-image:url(../assets/sync-happy.webp)" role="img" aria-label="SYNC app showing a day’s log and a weekly happiness score"></div>
   </div>
 
-  <div class="work">
+  <div class="work work-research">
     <div class="work-info">
       <div class="card">
-        <div class="w-title"><img src="../assets/apps/bolab.png" alt="BO Lab icon"><div><h3>In search of a material that spreads easily and still lets heat out</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
-        <div class="w-desc">
-          To get heat out of a material, you pack it with alumina, and then it turns stiff like dough and won’t spread. We could only afford so many experiments, too. So I let physics equations make the first guess and had the model learn only how far that guess was off. I also measured how evenly the particles were spread in microscope photos, turned that into a number, and fed it in.
-          <ul>
-            <li>Once that number went in, the thermal conductivity predictions started landing much closer. The error dropped from 0.142 to 0.052 (cross-validated RMSE).</li>
-            <li>The recipe from the eighth round came close to the best early recipe on thermal conductivity (1.218 W/m·K) at about half the viscosity (63.6 Pa·s).</li>
-                      </ul>
-          <p class="lim">To be honest, we only ran this once. Before mixing, the error fell by 21%, but that difference wasn’t statistically significant (p = 0.23). So I don’t claim it saved any experiments.</p>
-        </div>
+        <div class="w-title"><img src="../assets/apps/bolab.png" alt="BO Lab icon"><div><h3>A heat-conducting paste that spreads easily</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
+        <div class="w-desc">I measured how evenly particles spread in microscope images. Adding that measurement cut the model’s cross-validated RMSE for thermal conductivity from 0.142 to 0.052.</div>
         <div class="w-meta"><div><span>Period</span>2026.06 – 12</div><div><span>Award</span>Capstone Design gold award (team of 3)</div></div>
       </div>
       <div class="links">
@@ -173,29 +167,20 @@
       </div>
     </div>
     <div class="panel p-lav">
-      <span class="badge">BO Lab · lab notes and next-run suggestions</span>
+      <span class="badge">BO Lab · Experiment log</span>
       <div class="phones"><img src="../assets/shots/bo-1.jpg" alt="BO Lab screen 1" loading="lazy"><img src="../assets/shots/bo-3.jpg" alt="BO Lab screen 2" loading="lazy"><img src="../assets/shots/bo-2.jpg" alt="BO Lab screen 3" loading="lazy"></div>
     </div>
   </div>
 
-  <div class="work">
+  <div class="work work-study">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="../assets/logos/pytorch.svg" alt="" style="object-fit:contain;padding:14px"><div><h3>Machine learning study</h3><p>Predicting melting points from molecular structure</p></div></div>
-        <div class="w-desc">
-          Can you tell a molecule’s melting point just from its structure? That was the problem my team was given in a study group. Melting point data is noisy, which makes it a tricky property to predict. I studied seven models one by one, wrote a 34-page set of notes, and dug into exactly where each model went wrong.
-          <ul>
-            <li>I tried every combination of two ways to turn molecules into numbers, six models, and two ways to split the data, then compared them with a graph neural network (GIN).</li>
-            <li>I used SHAP to see what the models were paying attention to, and pulled out the molecules and temperature ranges they badly missed to figure out why.</li>
-            <li>When I had AI only suggest structural rules and wrote the actual calculations in RDKit, the error dropped meaningfully. Asking AI to guess the melting point directly made things worse.</li>
-          </ul>
-          <p class="lim">I fell well short of the 10 K target we’d set. Predictions for very high or very low melting points still drift toward the average. The code stays private because it includes the study group’s materials.</p>
-        </div>
+        <div class="w-desc">I compared seven models on 19,945 molecules. Combining two models cut mean absolute error from 27.50 K to 24.75 K on the random split.</div>
         <div class="w-meta"><div><span>Period</span>2026.11</div><div><span>Tools</span>RDKit · XGBoost · PyTorch(GIN) · SHAP</div></div>
       </div>
     </div>
     <div class="panel p-ml">
-      <span class="badge">ML STUDY · melting point prediction</span>
       <div class="term">
         <div class="term-bar"><i></i><i></i><i></i></div>
         <div class="term-body">
@@ -208,24 +193,17 @@
             <tr><td>+ structural rules suggested by AI</td><td>26.51</td><td>34.92</td></tr>
             <tr class="best"><td>Weighted ensemble (GBDT + GIN)</td><td>24.75</td><td>33.65</td></tr>
           </table>
-          <p class="foot">All three rows use the same 1,995 test molecules. Both models below beat the baseline on both splits (bootstrap 95% interval).</p>
+          <p class="foot">Both models beat the baseline on both splits (1,995 test molecules, 95% bootstrap intervals).</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="work">
+  <div class="work work-app">
     <div class="work-info">
       <div class="card">
-        <div class="w-title"><img src="../assets/apps/clockout.png" alt="CLOCK OUT icon"><div><h3>CLOCK OUT.exe (퇴근)</h3><p>Everyone who wants to go home, pressing one button together</p></div></div>
-        <div class="w-desc">
-          We’ve all silently screamed “I want to go home” at least once. This app lets people all over the world press one button for that feeling, together. With the megaphone, one person’s line shows up on everyone’s screen for five minutes.
-          <ul>
-            <li>Grumbling about the boss is fine, but not a single real name or hateful line can slip through. Cheap checks run first, one after another, and AI only gets asked at the very end.</li>
-            <li>Even when clicks pour in all at once, none of them get lost. The phone batches them up and the server adds them in one go.</li>
-            <li>I found and fixed a mistake I’d made in admin permissions, and wrote the whole thing up instead of hiding it.</li>
-          </ul>
-        </div>
+        <div class="w-title"><img src="../assets/apps/clockout.png" alt="CLOCK OUT icon"><div><h3>CLOCK OUT.exe (퇴근)</h3><p>A shared button for everyone ready to clock out</p></div></div>
+        <div class="w-desc">The megaphone puts your message on everyone’s screen for five minutes. I built filters to catch real names and hate speech before messages go live.</div>
         <div class="w-meta"><div><span>Launched</span>2026.05 App Store</div><div><span>Stack</span>React Native · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
@@ -233,23 +211,16 @@
         <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code and design notes</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="panel p-coral"><span class="badge">CLOCK OUT · one counter the whole world presses</span>
+    <div class="panel p-coral"><span class="badge">CLOCK OUT · Live counter</span>
       <div class="phones"><img src="../assets/shots/clock-2.jpg" alt="CLOCK OUT screen 1" loading="lazy"><img src="../assets/shots/clock-1.jpg" alt="CLOCK OUT screen 2" loading="lazy"><img src="../assets/shots/clock-3.jpg" alt="CLOCK OUT screen 3" loading="lazy"></div>
     </div>
   </div>
 
-  <div class="work">
+  <div class="work work-app">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="../assets/apps/podo.png" alt="PODO icon"><div><h3>PODO</h3><p>So, when are we meeting?</p></div></div>
-        <div class="w-desc">
-          Ask “When’s everyone free?” and all you get back is “Any time on the weekend,” until the plan quietly dies. That always bugged me, so I made an app where everything happens in one place, from the invite to picking the date to the memories from that day.
-          <ul>
-            <li>It stitches together everyone’s free time and shows the three windows where the most people overlap.</li>
-            <li>You can propose up to three dates, and the database itself stops anyone from voting twice.</li>
-            <li>After launch I kept adding to it: blocking and reporting, calendar sync, push notifications.</li>
-          </ul>
-        </div>
+        <div class="w-desc">PODO finds the three times that work for the most friends. Pick one and add it to your calendar.</div>
         <div class="w-meta"><div><span>Launched</span>2026.05 App Store</div><div><span>Stack</span>React Native · Expo · Supabase</div></div>
       </div>
       <div class="links">
@@ -257,15 +228,15 @@
         <a class="lnk" href="https://github.com/mthogeon0731/PODO" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="panel p-grape"><span class="badge">PODO · from invite to a date everyone agrees on</span>
+    <div class="panel p-grape"><span class="badge">PODO · Group scheduling</span>
       <div class="phones"><img src="../assets/shots/podo-2.jpg" alt="PODO screen 1" loading="lazy"><img src="../assets/shots/podo-1.jpg" alt="PODO screen 2" loading="lazy"><img src="../assets/shots/podo-3.jpg" alt="PODO screen 3" loading="lazy"></div>
     </div>
   </div>
 
   <div class="trio">
-    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>Drag and drop blocks, and you get a lab homepage. No coding needed. I built this prototype in two focused days to make a startup competition deadline.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>As a teaching assistant, I used to spend an hour or two after every class sorting out attendance. Now I paste in student IDs and it’s done. I also left a long manual so the next TA won’t get lost.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="../assets/logos/openai.svg" alt="">OSC Sogang campus site</h4>A campus site I wrote by hand, no framework. It counts down to the next event and lets you drop the schedule straight into your calendar.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>In two days, I built a drag-and-drop tool for creating lab websites.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>Attendance used to take me an hour or two after class. Now I just paste in student IDs.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="../assets/logos/openai.svg" alt="">OSC Sogang campus site</h4>Students can see the countdown to the next event and add it to their calendars.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 

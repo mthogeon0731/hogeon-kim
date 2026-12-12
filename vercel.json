@@ -1,0 +1,11 @@
+{
+  "headers": [
+    {
+      "source": "/assets/Hogeon-Kim-CV.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment; filename=\"Hogeon-Kim-CV.pdf\"" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ]
+}
