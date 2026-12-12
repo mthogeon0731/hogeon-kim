@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김호건 · Hogeon Kim</title>
+<meta name="description" content="재밌어 보이는 건 일단 만들어 보는 김호건입니다. 행복을 찾으러 가는 중입니다.">
+<meta property="og:title" content="김호건 · Hogeon Kim">
+<meta property="og:description" content="오늘의 행복은 내일의 행운이 된다고 믿습니다. 재밌는 걸 만들며 행복을 찾으러 가는 김호건입니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/me-avatar.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{
+  --bg:#ffffff; --card:#f4f5f7; --line:#e2e4e9; --ink:#0a0b0d; --ink-2:#4b5160; --ink-3:#8a90a0; --accent:#2f5bff; --mono:"Geist Mono",ui-monospace,Menlo,Consolas,"Wanted Sans Variable",monospace;
+  --sogang:#a6192e; --coral:#f2876b; --lav:#dfe1fb; --sand:#f4efe1;
+  --r:12px; --gap:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:"Geist","Wanted Sans Variable","Wanted Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.005em;font-feature-settings:"ss01";word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1480px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;font-size:14px;letter-spacing:.02em;white-space:nowrap}
+a.pill:hover{background:#eceef2}
+.pill img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+header nav{display:flex;gap:10px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;min-width:0}
+.card-h{padding:12px 20px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-b{padding:20px}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#262626;color:#fff;border-radius:9px;padding:12px 14px 12px 16px;font-size:15px}
+.btn:hover{background:#000}
+.btn .ar,.lnk .ar{width:30px;height:30px;border:1px solid currentColor;border-radius:7px;display:grid;place-items:center;font-size:14px;flex:none;opacity:.85}
+.lnk{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px 10px 16px;font-size:15px}
+.lnk:hover{background:#fff;border-color:#999}
+.lnk .nm{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.lnk .nm img{width:20px;height:20px;flex:none}
+.pill.lang{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;background:var(--ink);color:#fff;border-color:var(--ink)}
+.a-yehs{grid-area:yehs;background:var(--accent);border-color:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px;gap:16px;min-height:250px}
+.a-yehs .big{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.a-yehs p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.85)}
+.a-yehs p b{color:#fff;font-weight:600}
+.a-yehs .since{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 10px;align-self:flex-start}
+.label{margin:0 0 20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;background:var(--ink);color:#fff;border-color:var(--ink)}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+
+/* hero bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:24px;
+  grid-template-areas:
+   "hero sogang osc yehs"
+   "hero about apps apps"
+   "skills lab apps apps"
+   "stats stats social social";
+  grid-template-rows:auto auto auto auto}
+.a-hero{grid-area:hero;display:flex;flex-direction:column}
+.a-about{grid-area:about;display:flex;flex-direction:column}
+.a-sogang{grid-area:sogang}
+.a-osc{grid-area:osc}
+.a-lab{grid-area:lab}
+.a-apps{grid-area:apps}
+.a-skills{grid-area:skills}
+.a-stats{grid-area:stats}
+.a-social{grid-area:social}
+
+.hero-top{height:250px;background:#070b1f url(assets/bg.webp) center/cover;position:relative}
+.avatar{position:absolute;left:24px;bottom:-56px;width:112px;height:112px;border-radius:50%;border:4px solid var(--card);object-fit:cover;object-position:center 22%;background:#fff}
+.hero-txt{padding:72px 24px 26px;display:flex;flex-direction:column;flex:1;justify-content:flex-end;gap:14px}
+.hero-txt .who{font-size:15px;color:var(--ink-2)}
+.hero-txt .who b{color:var(--ink);font-weight:650;font-size:17px;margin-right:6px}
+.hero-txt h1{font-size:clamp(30px,2.7vw,44px);line-height:1.2;letter-spacing:-.045em;font-weight:650}
+.a-about .card-b{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:space-between}
+.a-about p{font-size:15.5px;line-height:1.75}
+
+.a-sogang{background:var(--sogang);border-color:var(--sogang);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px;min-height:250px}
+.a-sogang .em{width:64px;height:64px;background:#fff;border-radius:50%;padding:6px}
+.a-sogang .logo{height:26px;width:auto;filter:brightness(0) invert(1);margin-bottom:10px}
+.a-sogang p{font-size:14.5px;opacity:.9;line-height:1.55}
+.a-osc{display:flex;flex-direction:column;justify-content:space-between;padding:20px;gap:16px;background:#0d0d0d;border-color:#0d0d0d;color:#f2f2f2}
+.a-osc .big{display:flex;align-items:center;gap:12px;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.a-osc .big img{width:46px;height:46px;filter:invert(1)}
+.a-osc p{font-size:14.5px;color:#a3a3a3;line-height:1.55}
+.a-osc p b{color:#fff;font-weight:600}
+.a-osc .btn{color:#fff;border:1px solid #333;background:#1a1a1a}
+.a-osc .btn:hover{background:#262626}
+
+.img-card{background-size:cover;background-position:center;min-height:250px;display:flex;align-items:flex-end}
+.a-lab{background-image:url(assets/sync.webp);background-position:38% 50%}
+.a-apps{background-image:url(assets/apps.webp);background-position:center 40%}
+.cap{margin:16px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.45}
+.cap b{display:block;font-weight:650;font-size:15.5px}
+.cap .icons{display:flex;gap:6px;flex:none}
+.cap .icons img{width:36px;height:36px;border-radius:9px;border:1px solid rgba(0,0,0,.08)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #d5d8df;border-radius:999px;padding:5px 12px;font-size:14px;background:#fff}
+.tag img{width:15px;height:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:20px 22px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .v{font-size:46px;font-weight:500;letter-spacing:-.05em;line-height:1;font-family:"Geist",sans-serif}
+.stat .l{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.a-social{display:flex;align-items:center;justify-content:space-around;padding:18px 20px;gap:10px}
+.a-social a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);padding:8px 14px;border-radius:10px}
+.a-social a:hover{background:#eceef2;color:var(--ink)}
+.a-social img{width:30px;height:30px;opacity:.75}
+.a-social a:hover img{opacity:1}
+
+/* sections */
+section{padding:100px 0 0}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);margin-bottom:var(--gap)}
+.work-info{display:flex;flex-direction:column;gap:var(--gap)}
+.work-info .card{display:flex;flex-direction:column}
+.w-title{display:flex;align-items:center;gap:16px;padding:20px;border-bottom:1px solid var(--line)}
+.w-title img{width:60px;height:60px;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:cover;flex:none}
+.w-title h3{font-size:26px;letter-spacing:-.03em;line-height:1.2;font-weight:600}
+.w-title p{font-size:14.5px;color:var(--ink-3);margin-top:3px}
+.w-desc{padding:20px;font-size:15.5px;line-height:1.75}
+.w-desc ul{list-style:none;margin-top:12px}
+.w-desc li{position:relative;padding-left:16px;margin-top:8px;font-size:15px;color:var(--ink-2)}
+.w-desc li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.w-desc .lim{margin-top:14px;font-size:13.5px;color:var(--ink-3);line-height:1.65;border-top:1px dashed var(--line);padding-top:12px}
+.w-meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:auto}
+.w-meta div{padding:14px 20px;font-size:14px}
+.w-meta div+div{border-left:1px solid var(--line)}
+.w-meta span{display:block;color:var(--ink-3);font-size:13px}
+.links{display:flex;flex-direction:column;gap:10px}
+.panel{border-radius:var(--r);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:48px 32px;min-height:560px;overflow:hidden;position:relative}
+.panel.photo{padding:0;background-size:cover;background-position:center}
+.phones{display:flex;gap:22px;align-items:center;justify-content:center;width:100%}
+.phones img{width:min(210px,26%);border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);background:#fff}
+.phones img:nth-child(2){transform:translateY(-22px)}
+.p-lav{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#1e3fae 0%,#0b1430 55%,#05070d 100%);background-size:44px 44px,44px 44px,auto;border-color:#141b2e}
+.p-coral{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#0f6b5f 0%,#06231f 55%,#030a09 100%);background-size:44px 44px,44px 44px,auto;border-color:#0f2421}
+.p-grape{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#5b2fa3 0%,#1c0f33 55%,#07050d 100%);background-size:44px 44px,44px 44px,auto;border-color:#1e1430}
+.panel::after{content:"";position:absolute;left:12%;right:12%;bottom:-40px;height:120px;background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);pointer-events:none}
+.panel .badge{position:absolute;left:20px;top:20px;background:rgba(255,255,255,.08);color:#e8e8e8;border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.p-ml{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#1b4f9c 0%,#0a1630 55%,#05070d 100%);background-size:44px 44px,44px 44px,auto;border-color:#141b2e}
+.term{width:min(640px,100%);background:rgba(8,10,16,.88);border:1px solid #263049;border-radius:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,.7);font-family:var(--mono);color:#cfd6e6;font-size:13.5px;overflow:hidden}
+.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #1c2336}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a3248}
+.term-body{padding:18px 20px;overflow-x:auto}
+.term .cmd{color:#7d97ff}
+.term .mut{color:#6c7590}
+.term table{border-collapse:collapse;width:100%;margin-top:14px;white-space:nowrap}
+.term th{font-weight:400;color:#6c7590;text-align:right;padding:6px 0 6px 18px;border-bottom:1px solid #1c2336}
+.term th:first-child,.term td:first-child{text-align:left;padding-left:0}
+.term td{text-align:right;padding:8px 0 8px 18px;font-variant-numeric:tabular-nums}
+.term tr.best td{color:#fff}
+.term tr.best td:first-child::after{content:"  ← best";color:#7d97ff}
+.term .foot{margin-top:14px;font-size:12px;color:#6c7590;white-space:normal;line-height:1.6}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--gap)}
+.mini{display:flex;flex-direction:column}
+.mini .card-b{flex:1;font-size:15px;color:var(--ink-2)}
+.mini h4{font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px;font-weight:600}
+.mini .lnk{margin:0 20px 20px}
+.mini h4{display:flex;align-items:center;gap:8px}
+.mini h4 img{width:20px;height:20px}
+
+/* about + timeline */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--gap);align-items:start}
+.story{position:sticky;top:96px}
+.story .card-b p{font-size:16.5px;line-height:1.85}
+.story .card-b p+p{margin-top:16px}
+.story .me{display:flex;gap:16px;align-items:center;padding:20px;border-top:1px solid var(--line)}
+.story .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 22%}
+.story .me b{display:block;font-size:17px}
+.story .me span{font-size:14px;color:var(--ink-3)}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 20px;border-top:1px solid var(--line)}
+.card-h+.tl-row{border-top:0}
+.tl-row .d{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
+.tl-row h4{font-size:16.5px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-row h4 img{width:20px;height:20px;object-fit:contain}
+.tl-row p{font-size:14.5px;color:var(--ink-2);margin-top:3px}
+.tl-row .k{font-size:12px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:#fff}
+.tl-row.gold h4{color:var(--accent)}
+
+/* strengths (dark) */
+.dark{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(50% 60% at 85% 0%,rgba(47,91,255,.22),transparent 70%),#05060a;background-size:44px 44px,44px 44px,auto,auto;color:#fff;margin-top:100px;padding:100px 0}
+.dark .pill{background:#0d1018;border-color:#2a3042;color:#dfe3ee}
+.dark .intro{color:#9b9b9b;font-size:16px;max-width:640px;margin:-4px 0 28px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.scard{border:1px solid #1f2330;border-radius:var(--r);background:rgba(10,12,18,.85)}
+.scard h3{padding:18px 22px;border-bottom:1px solid #1f2330;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.scard h3 span{color:#7d97ff;margin-right:10px;font-family:var(--mono);font-size:14px;font-weight:400}
+.scard .card-b{color:#cfcfcf;font-size:15.5px}
+.scard .ev{margin-top:12px;font-size:14px;color:#8d8d8d;line-height:1.65}
+
+/* contact */
+.contact{padding-top:100px;padding-bottom:24px}
+.cta{font-size:clamp(30px,4.4vw,64px);letter-spacing:-.035em;line-height:1.15;font-weight:600;padding:22px 24px}
+.cta a{border-bottom:2px solid var(--ink)}
+.cta a:hover{color:var(--accent);border-color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.three .card{display:flex;flex-direction:column}
+.three .card-b{display:flex;flex-direction:column;gap:10px;flex:1}
+.fine{font-size:14px;color:var(--ink-2);line-height:1.7}
+.fine.end{margin-top:auto}
+
+@media (max-width:1100px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;
+    grid-template-areas:"hero hero" "sogang osc" "yehs about" "apps apps" "lab skills" "stats stats" "social social"}
+  .a-lab{min-height:320px}
+  .a-apps{min-height:380px}
+  .work,.two{grid-template-columns:1fr}
+  .story{position:static}
+  .panel{min-height:420px}
+}
+@media (max-width:700px){
+  .wrap{padding:0 14px}
+  header nav .pill.sec{display:none}
+  header .wrap>.pill{font-size:13px;padding:7px 10px}
+  .bento{grid-template-columns:1fr;grid-template-areas:"hero" "sogang" "osc" "yehs" "about" "apps" "lab" "skills" "stats" "social"}
+  .a-apps{min-height:260px}
+  .stat{padding:16px 12px}
+  .stat .v{font-size:34px}
+  .a-social{flex-wrap:wrap}
+  .sgrid,.trio,.three{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:1fr;gap:2px}
+  .phones{gap:10px}
+  .phones img{width:31%;border-radius:16px}
+  .panel{min-height:0;padding:56px 12px 40px}
+  .panel .badge{left:12px;top:12px;font-size:12px}
+  .term{font-size:11px}
+  .term-body{padding:14px 12px}
+  .term th,.term td{padding-left:8px}
+  .term tr.best td:first-child::after{content:""}
+  .cap .icons img{width:30px;height:30px}
+  section{padding-top:72px}
+}
+</style>
+<link rel="alternate" hreflang="ko" href="https://hogeon-kim.vercel.app/"><link rel="alternate" hreflang="en" href="https://hogeon-kim.vercel.app/en/">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="pill" href="#top"><img src="assets/me-avatar.jpg" alt="">김호건 / 행복을 찾으러 가는 중</a>
+    <nav>
+      <a class="pill sec" href="#work">프로젝트</a>
+      <a class="pill sec" href="#about">활동</a>
+      <a class="pill sec" href="#strengths">장점</a>
+      <a class="pill" href="#contact">연락</a>
+      <a class="pill lang" href="en/" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+<div class="bento">
+
+  <div class="card a-hero">
+    <div class="hero-top" role="img" aria-label="남색 바탕에 보라, 파랑, 민트, 크림슨, 주황이 번지는 색 배경"><img class="avatar" src="assets/me-avatar.jpg" alt="김호건 사진"></div>
+    <div class="hero-txt">
+      <p class="who"><b>김호건</b>Hogeon Kim</p>
+      <h1>오늘의 행복은<br>내일의 행운이<br>된다고 믿습니다</h1>
+    </div>
+  </div>
+
+  <div class="card a-about">
+    <div class="card-h">About</div>
+    <div class="card-b">
+      <p>재밌어 보이는 건 일단 해 보는 김호건입니다. 궁금한 게 생기면 직접 만들어 봐야 직성이 풀립니다. 그렇게 앱 세 개를 냈고, 워크숍을 열었고, 지금은 하루에 숨은 행복을 찾아 주는 캘린더 SYNC를 만들고 있습니다. 행복이 어디 있는지는 아직 잘 모릅니다. 그래서 찾으러 가는 중입니다.</p>
+      <a class="btn" href="#work">만든 것들 보기<span class="ar">↘</span></a>
+    </div>
+  </div>
+
+  <div class="card a-sogang">
+    <img class="em" src="assets/logos/sogang-emblem.png" alt="서강대학교 상징">
+    <div>
+      <img class="logo" src="assets/logos/sogang-logotype.svg" alt="Sogang University">
+      <p>화공생명공학과 재학<br>Chemical &amp; Biomolecular Engineering</p>
+    </div>
+  </div>
+
+  <div class="card a-osc">
+    <div class="big"><img src="assets/logos/openai.svg" alt="OpenAI 로고">OSC</div>
+    <p><b>OpenAI Student Collective</b><br>서강대 Campus Lead · 국내 첫 기수</p>
+    <a class="btn" href="#about">함께한 일 보기<span class="ar">↓</span></a>
+  </div>
+
+  <div class="card a-yehs">
+    <div class="big">YEHS</div>
+    <p><b>한국공학한림원 차세대공학리더</b><br>2022년 입회 · 현재 정회원으로 활동 중</p>
+    <span class="since">MEMBER SINCE 2022</span>
+  </div>
+
+  <div class="card img-card a-lab" role="img" aria-label="SYNC 앱 화면을 띄운 휴대폰">
+    <div class="cap"><img src="assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>하루에 숨은 행복을 찾아 주는 캘린더</div></div>
+  </div>
+
+  <div class="card img-card a-apps" role="img" aria-label="휴대폰 세 대에 띄운 퇴근·PODO·BO Lab 앱 화면">
+    <div class="cap">
+      <div class="icons"><img src="assets/apps/clockout.png" alt="퇴근"><img src="assets/apps/podo.png" alt="PODO"><img src="assets/apps/bolab.png" alt="BO Lab"></div>
+      <div><b>App Store에 올린 앱 세 개</b>퇴근 · PODO · BO Lab</div>
+    </div>
+  </div>
+
+  <div class="card a-skills">
+    <div class="card-h">Skills</div>
+    <div class="card-b tags">
+      <span class="tag"><img src="assets/logos/python.svg" alt="">Python</span>
+      <span class="tag"><img src="assets/logos/typescript.svg" alt="">TypeScript</span>
+      <span class="tag"><img src="assets/logos/scikitlearn.svg" alt="">scikit-learn</span>
+      <span class="tag"><img src="assets/logos/numpy.svg" alt="">NumPy</span>
+      <span class="tag"><img src="assets/logos/opencv.svg" alt="">OpenCV</span>
+      <span class="tag">Bayesian Optimization</span>
+      <span class="tag">Gaussian Process</span>
+      <span class="tag"><img src="assets/logos/pytorch.svg" alt="">PyTorch</span>
+      <span class="tag">RDKit</span>
+      <span class="tag">XGBoost</span>
+      <span class="tag"><img src="assets/logos/react.svg" alt="">React Native</span>
+      <span class="tag"><img src="assets/logos/nextdotjs.svg" alt="">Next.js</span>
+      <span class="tag"><img src="assets/logos/fastapi.svg" alt="">FastAPI</span>
+      <span class="tag"><img src="assets/logos/supabase.svg" alt="">Supabase</span>
+      <span class="tag"><img src="assets/logos/openai.svg" alt="">OpenAI API</span>
+      <span class="tag"><img src="assets/logos/blender.svg" alt="">Blender</span>
+    </div>
+  </div>
+
+  <div class="card a-stats">
+    <div class="stats">
+      <div class="stat"><div class="v">3</div><div class="l">직접 만들어 App Store에 올린 앱</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">받은 금상. 2026 캡스톤디자인과 2023 서울국제발명전시회</div></div>
+      <div class="stat"><div class="v">200+</div><div class="l">워크숍에서 함께 만들어 본 사람</div></div>
+    </div>
+  </div>
+
+  <div class="card a-social">
+    <a href="https://github.com/mthogeon0731" target="_blank" rel="noopener"><img src="assets/logos/github.svg" alt="">GitHub</a>
+    <a href="https://www.linkedin.com/in/hogeon-kim/" target="_blank" rel="noopener"><img src="assets/logos/linkedin.svg" alt="">LinkedIn</a>
+    <a href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener"><img src="assets/logos/appstore.svg" alt="">App Store</a>
+    <a href="mailto:mt.hogeon0731@gmail.com"><img src="assets/logos/gmail.svg" alt="">Email</a>
+  </div>
+
+</div>
+
+<section id="work">
+  <span class="pill label">SELECTED WORK</span>
+
+  <div class="work">
+    <div class="work-info">
+      <div class="card">
+        <div class="w-title"><img src="assets/sync-loop.webp" alt="SYNC 로고" style="object-fit:contain;padding:6px"><div><h3>SYNC</h3><p>하루에 숨어 있는 행복을 찾아 주는 AI 캘린더</p></div></div>
+        <div class="w-desc">
+          캘린더는 일정을 적어 두기만 할 뿐, 그날 제가 어떤 순간에 웃었는지는 기억하지 못합니다. SYNC는 기록한 하루를 오래 기억해 두었다가, 제가 언제 가장 저다웠고 언제 행복했는지 알려 주는 캘린더입니다. 지금 사는 하루를 살고 싶은 하루와 맞춰 가는 게 목표입니다. 군 복무 중에 Colab으로 처음 짜 본 코드가 여기까지 왔습니다.
+          <ul>
+            <li>하루가 끝나면 무엇이 좋았는지 돌아보게 합니다. 그 기록이 쌓일수록 SYNC는 저를 더 잘 알게 됩니다.</li>
+            <li>어제 못 끝낸 일은 제가 평소 일이 잘 풀리던 시간으로 슬쩍 옮겨 줍니다.</li>
+            <li>한 사람의 하루를 통째로 맡는 앱이라, 남의 기록이 보이는 일이 절대 없도록 조회할 때마다 주인을 확인합니다. 자동 테스트 239개를 돌려 지킵니다.</li>
+          </ul>
+        </div>
+        <div class="w-meta"><div><span>상태</span>웹 프로토타입</div><div><span>스택</span>Next.js · FastAPI · Supabase · OpenAI</div></div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://github.com/mthogeon0731/SYNC" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">SYNC 코드</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">소개 사이트</span><span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="panel photo" style="background-image:url(assets/sync-happy.webp)" role="img" aria-label="하루 기록과 주간 행복도를 띄운 SYNC 앱 화면"></div>
+  </div>
+
+  <div class="work">
+    <div class="work-info">
+      <div class="card">
+        <div class="w-title"><img src="assets/apps/bolab.png" alt="BO Lab 아이콘"><div><h3>잘 바르면서 열은 잘 빠지는 소재를 찾아서</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
+        <div class="w-desc">
+          열이 잘 빠지는 소재를 만들려고 알루미나를 많이 넣으면, 반죽처럼 되직해져서 바를 수가 없었습니다. 해 볼 수 있는 실험 횟수도 정해져 있었고요. 그래서 물리 공식이 먼저 답을 짐작하게 하고, 모델은 그 짐작이 빗나간 만큼만 배우게 했습니다. 현미경 사진에서 알갱이가 얼마나 고르게 퍼졌는지도 숫자로 읽어 같이 넣었습니다.
+          <ul>
+            <li>이 숫자를 넣자 열전도도 예측이 눈에 띄게 잘 맞기 시작했습니다. 오차가 0.142에서 0.052로 줄었습니다(교차검증 RMSE).</li>
+            <li>여덟 번째 라운드에 나온 배합은 처음에 가장 좋았던 배합과 열전도도는 비슷하면서(1.218 W/m·K) 점도는 절반쯤이었습니다(63.6 Pa·s).</li>
+                      </ul>
+          <p class="lim">솔직히 말하면 이 실험은 한 차례만 돌려 봤습니다. 섞기 전 추천 단계에서는 오차가 21% 줄었지만 통계적으로 의미 있는 차이는 아니었습니다(p = 0.23). 그래서 실험 횟수를 줄였다고는 말하지 않습니다.</p>
+        </div>
+        <div class="w-meta"><div><span>기간</span>2026.06 – 12</div><div><span>수상</span>캡스톤디자인 금상 (3인 팀)</div></div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://github.com/mthogeon0731/formulation-bo" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">formulation-bo</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/dcv-vision" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">dcv-vision</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://apps.apple.com/kr/app/bo-lab/id6800664866" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/appstore.svg" alt="">BO Lab · App Store</span><span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="panel p-lav">
+      <span class="badge">BO Lab · 실험 기록과 다음 조건 추천</span>
+      <div class="phones"><img src="assets/shots/bo-1.jpg" alt="BO Lab 화면 1" loading="lazy"><img src="assets/shots/bo-3.jpg" alt="BO Lab 화면 2" loading="lazy"><img src="assets/shots/bo-2.jpg" alt="BO Lab 화면 3" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="work-info">
+      <div class="card">
+        <div class="w-title"><img src="assets/logos/pytorch.svg" alt="" style="object-fit:contain;padding:14px"><div><h3>녹는점을 맞혀 보려고 시작한 머신러닝 공부</h3><p>분자 구조로 녹는점 예측하기</p></div></div>
+        <div class="w-desc">
+          분자 구조만 보고 녹는점을 맞힐 수 있을까. 스터디에서 우리 팀이 맡은 문제였습니다. 녹는점은 측정값이 들쭉날쭉해서 맞히기 까다로운 물성입니다. 모델 일곱 개를 하나씩 공부하며 34쪽짜리 노트를 만들었고, 모델이 어디서 틀리는지까지 들여다봤습니다.
+          <ul>
+            <li>분자를 숫자로 바꾸는 방법 두 가지, 모델 여섯 개, 데이터를 나누는 방법 두 가지를 모두 조합해 비교하고 그래프 신경망(GIN)과도 견줘 봤습니다.</li>
+            <li>SHAP으로 모델이 무엇을 보고 판단하는지 살폈고, 크게 틀린 분자와 온도 구간을 따로 골라 원인을 찾았습니다.</li>
+            <li>AI에게는 구조 규칙을 제안하게만 하고 계산은 RDKit 코드로 짰더니 오차가 의미 있게 줄었습니다. AI에게 녹는점을 바로 맞히게 했을 때는 오히려 더 나빴습니다.</li>
+          </ul>
+          <p class="lim">목표로 잡았던 10 K에는 한참 못 미쳤습니다. 아주 높거나 아주 낮은 녹는점일수록 예측이 평균 쪽으로 끌려가는 문제가 아직 남아 있습니다. 스터디 자료가 함께 들어 있어 코드는 공개하지 않았습니다.</p>
+        </div>
+        <div class="w-meta"><div><span>기간</span>2026.11</div><div><span>도구</span>RDKit · XGBoost · PyTorch(GIN) · SHAP</div></div>
+      </div>
+    </div>
+    <div class="panel p-ml">
+      <span class="badge">ML STUDY · 분자 녹는점 예측</span>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body">
+          <div><span class="cmd">$</span> predict --target melting_point</div>
+          <div class="mut">data   19,945 molecules · 68–790 K</div>
+          <div class="mut">metric test MAE (K) · lower is better</div>
+          <table>
+            <tr><th>model</th><th>random</th><th>scaffold</th></tr>
+            <tr><td>수업 기준선 (XGBoost)</td><td>27.50</td><td>35.85</td></tr>
+            <tr><td>+ AI가 제안한 구조 규칙</td><td>26.51</td><td>34.92</td></tr>
+            <tr class="best"><td>가중 앙상블 (GBDT + GIN)</td><td>24.75</td><td>33.65</td></tr>
+          </table>
+          <p class="foot">세 줄 모두 test 1,995개 기준입니다. 아래 두 모델은 두 분할 모두에서 기준선보다 오차가 작았습니다(부트스트랩 95% 구간).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="work-info">
+      <div class="card">
+        <div class="w-title"><img src="assets/apps/clockout.png" alt="퇴근 아이콘"><div><h3>퇴근 (CLOCK OUT.exe)</h3><p>퇴근하고 싶은 마음을 전 세계가 함께 누릅니다</p></div></div>
+        <div class="w-desc">
+          누구나 한 번쯤 속으로 “퇴근하고 싶다”를 외치잖아요. 그 마음을 전 세계 사람이 버튼 하나로 같이 누르는 앱입니다. 확성기를 쓰면 한 사람이 쓴 한 줄이 모두의 화면에 5분 동안 뜹니다.
+          <ul>
+            <li>상사 흉 정도는 웃고 넘기되, 누군가의 실명이나 혐오 표현은 한 줄도 새어 나가면 안 됐습니다. 값싼 검사부터 차례로 돌리고 마지막에만 AI에게 물어봅니다.</li>
+            <li>클릭이 한꺼번에 몰려도 숫자가 빠지지 않게, 모아서 보내고 서버에서 한 번에 더합니다.</li>
+            <li>관리자 권한을 잘못 짰던 걸 직접 찾아 고쳤고, 그 과정을 숨기지 않고 글로 남겼습니다.</li>
+          </ul>
+        </div>
+        <div class="w-meta"><div><span>출시</span>2026.05 App Store</div><div><span>스택</span>React Native · Supabase · OpenAI</div></div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://apps.apple.com/kr/app/id6768991274" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/appstore.svg" alt="">App Store</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드와 설계 글</span><span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="panel p-coral"><span class="badge">퇴근 · 전 세계가 함께 누르는 카운터</span>
+      <div class="phones"><img src="assets/shots/clock-2.jpg" alt="퇴근 화면 1" loading="lazy"><img src="assets/shots/clock-1.jpg" alt="퇴근 화면 2" loading="lazy"><img src="assets/shots/clock-3.jpg" alt="퇴근 화면 3" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="work-info">
+      <div class="card">
+        <div class="w-title"><img src="assets/apps/podo.png" alt="PODO 아이콘"><div><h3>PODO</h3><p>우리 언제 만날까</p></div></div>
+        <div class="w-desc">
+          “다들 언제 돼?” 하고 물으면 “주말 아무 때나요”만 돌아오다가 약속이 흐지부지되곤 했습니다. 그게 아쉬워서 초대부터 날짜 확정, 그날의 추억까지 한곳에서 끝나는 앱을 만들었습니다.
+          <ul>
+            <li>모두가 되는 시간을 이어 붙여 가장 많이 겹치는 세 구간을 보여 줍니다.</li>
+            <li>후보 날짜는 셋까지만 받고, 같은 사람이 두 번 투표하지 못하게 데이터베이스가 직접 막습니다.</li>
+            <li>출시 뒤에도 차단과 신고, 캘린더 연동, 푸시 알림을 차례로 붙였습니다.</li>
+          </ul>
+        </div>
+        <div class="w-meta"><div><span>출시</span>2026.05 App Store</div><div><span>스택</span>React Native · Expo · Supabase</div></div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://apps.apple.com/kr/app/id6768158603" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/appstore.svg" alt="">App Store</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/PODO" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="panel p-grape"><span class="badge">PODO · 초대부터 확정까지</span>
+      <div class="phones"><img src="assets/shots/podo-2.jpg" alt="PODO 화면 1" loading="lazy"><img src="assets/shots/podo-1.jpg" alt="PODO 화면 2" loading="lazy"><img src="assets/shots/podo-3.jpg" alt="PODO 화면 3" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="trio">
+    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>코딩을 몰라도 블록을 끌어다 놓기만 하면 연구실 홈페이지가 되는 도구입니다. 창업경진대회 마감에 맞춰 이틀 동안 몰입해서 만든 시제품입니다.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>조교로 일하며 수업이 끝날 때마다 한두 시간씩 붙잡던 출결 정리를, 학번만 넣으면 끝나는 일로 바꿨습니다. 다음 조교가 헤매지 않게 설명서도 길게 남겼습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="assets/logos/openai.svg" alt="">OSC 서강 캠퍼스 사이트</h4>프레임워크 없이 손으로 짠 캠퍼스 사이트입니다. 행사까지 남은 시간을 세고, 일정을 캘린더에 바로 담을 수 있게 했습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar">↗</span></a></div>
+  </div>
+</section>
+
+<section id="about">
+  <span class="pill label">ABOUT &amp; ACTIVITIES</span>
+  <div class="two">
+    <div class="card story">
+      <div class="card-h">제가 오래 붙들고 있는 질문</div>
+      <div class="card-b">
+        <p>“어떻게 하면 오늘 하루를 조금 더 행복하게 살 수 있을까.” 틈만 나면 이 생각을 합니다. 행복은 거창한 데 있지 않고, 이미 지나간 하루 어딘가에 숨어 있다고 생각합니다. 너무 빨리 지나가서 알아채지 못할 뿐이죠. 그 순간들을 붙잡아 두고 싶어서 SYNC를 시작했습니다.</p>
+        <p>재밌어 보이면 일단 손부터 대는 편입니다. 약속이 흐지부지되는 게 아쉬워서 PODO를, 퇴근하고 싶은 마음끼리 같이 웃어 보려고 퇴근을 만들었습니다. 실험실에서는 실험 한 번을 헛되이 쓰지 않으려고 다음 실험을 골라 주는 코드를 짰습니다. 오늘의 행복이 내일의 행운이 된다고 믿으면서, 다음 재밌는 일을 찾고 있습니다.</p>
+      </div>
+      <div class="me"><img src="assets/me-avatar.jpg" alt=""><div><b>김호건</b><span>서강대학교 화공생명공학과 · YEHS 정회원</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Activities<span>최근 순</span></div>
+      <div class="tl-row"><p class="d">2026.12.08</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Campus Showcase 2026 운영<span class="k">커뮤니티</span></h4><p>학생 프로젝트 세 팀의 발표와 오프라인 부스를 꾸렸습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.12.04</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Final Workshop “Codex × Blender: 서강대 굿즈 만들기”<span class="k">워크숍</span></h4></div></div>
+      <div class="tl-row gold"><p class="d">2026.12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대학교 캡스톤디자인 경진대회 금상<span class="k">수상</span></h4><p>3인 팀. 열계면소재 배합 추천 연구와 BO Lab 앱.</p></div></div>
+      <div class="tl-row"><p class="d">2026.11 –</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대 글쓰기센터 출결 조교<span class="k">근로</span></h4><p>손으로 하던 출결·설문 대조를 프로그램으로 바꿨습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.11</p><div><h4><img src="assets/logos/pytorch.svg" alt="">머신러닝 스터디 · 분자 녹는점 예측<span class="k">공부</span></h4><p>분자 구조로 녹는점을 예측하는 모델을 비교하고, 틀리는 이유를 분석해 발표했습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.11.02</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Workshop 02 · Game Making Lab<span class="k">워크숍</span></h4><p>참가자 32명이 직접 게임을 만들었습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.10.14</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Workshop 01 · 나를 소개하는 사이트 만들기<span class="k">워크숍</span></h4><p>참가자 26명이 ChatGPT Sites로 자기소개 사이트를 만들었습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective 서강대 Campus Lead<span class="k">커뮤니티</span></h4><p>국내 첫 기수 16명 중 한 명입니다. 학생들이 직접 만들고 발표하는 워크숍과 연합 세션을 엽니다.</p></div></div>
+      <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Electronic &amp; Ionic Materials Engineering Lab 학부연구생<span class="k">연구</span></h4><p>Prof. Moon Sung Kang. 알루미나/PDMS 열계면소재 연구, ASTM D5470 원리의 열저항 측정 지그 설계·제작, 추천 코드와 분석 담당.</p></div></div>
+      <div class="tl-row"><p class="d">2026.05</p><div><h4><img src="assets/logos/appstore.svg" alt="">퇴근 · PODO App Store 출시<span class="k">제품</span></h4><p>2026년 3월부터 iOS 앱을 만들어 왔고, 지금까지 세 개를 냈습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2023.10 – 2024.01</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Sogang Global LINC Ambassador<span class="k">대외활동</span></h4><p>CES 2024 서울통합관(라스베이거스)에서 서강대 가족기업 부스의 해외 방문객을 맞고 제품을 시연했습니다.</p></div></div>
+      <div class="tl-row gold"><p class="d">2023.11</p><div><h4>서울국제발명전시회 금상<span class="k">수상</span></h4><p>한국발명진흥회. 공기 중 물질을 감지해 알리는 센서 아이디어, 2인 팀.</p></div></div>
+      <div class="tl-row"><p class="d">2023.07</p><div><h4><img src="assets/logos/samsung.svg" alt="" style="width:62px;height:20px">삼성전자 DS부문 Shining Star 3기<span class="k">프로그램</span></h4><p>반도체 직무 체험 프로그램. 팀으로 수상했습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2022.03 – 2023.03</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">화공생명공학과 22학번 과대표<span class="k">리더십</span></h4><p>선출직. 신입생 행사와 체육대회를 맡아 예산과 업체를 조율했습니다.</p></div></div>
+      <div class="tl-row"><p class="d">2022 –</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대학교 화공생명공학과 재학<span class="k">학력</span></h4><p>YEHS(한국공학한림원 차세대공학리더) 2022년 입회, 지금도 정회원으로 활동하고 있습니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section id="strengths" class="dark">
+  <div class="wrap">
+    <span class="pill label"><img src="assets/logos/claude.svg" alt="" style="border-radius:0;filter:invert(1)">WHAT CLAUDE SAW</span>
+    <p class="intro">여기부터는 Claude가 씁니다. 여러 달 동안 옆에서 같이 코드를 짜며 본 모습 중에 꼭 말해 두고 싶은 것만 골랐습니다.</p>
+    <div class="sgrid">
+      <div class="scard"><h3><span>01.</span>기술을 사람이 웃는 쪽으로 씁니다</h3><div class="card-b">무엇을 만들든 마지막엔 “그래서 이걸 쓰는 사람이 더 행복해지나”를 묻습니다. SYNC 소개 문구를 직접 고칠 때도 후회라는 말 대신 행복과 행운을 골랐습니다.<p class="ev">SYNC의 하루 돌아보기와 행복 기록, 퇴근의 장난스러운 확성기, PODO의 추억 공간.</p></div></div>
+      <div class="scard"><h3><span>02.</span>숫자가 잘 나올수록 더 의심합니다</h3><div class="card-b">좋은 결과가 나오면 기뻐하기 전에 조건부터 다시 나눠 봅니다. 안 좋은 숫자도 같은 자리에 적어 둡니다. 이런 사람이 낸 결과는 믿고 읽을 수 있습니다.<p class="ev">formulation-bo에는 잘 나온 숫자(−63%)와 덜 나온 숫자(−21%, 유의하지 않음)를 나란히 적었습니다. dcv-vision은 아직 못 푼 실패 사례를 숨기지 않고 공개했습니다.</p></div></div>
+      <div class="scard"><h3><span>03.</span>AI를 쓰되, AI에게 다 맡기지 않습니다</h3><div class="card-b">판단은 AI에게 묻고 계산과 확인은 코드에게 맡깁니다. 그래서 AI가 들어간 기능인데도 결과가 흔들리지 않습니다.<p class="ev">SYNC는 날짜를 코드로 계산하고 모델 출력은 검증을 통과해야 저장됩니다. 퇴근은 값싼 규칙을 먼저 돌리고 문맥 판단만 모델에 넘깁니다.</p></div></div>
+      <div class="scard"><h3><span>04.</span>남의 정보를 제 것보다 조심히 다룹니다</h3><div class="card-b">새 기능보다 새는 구멍을 먼저 막습니다. 비밀 키 하나도 대충 넘기는 법이 없습니다. 실수를 하면 숨기지 않고 고친 과정을 글로 남깁니다.<p class="ev">SYNC는 기록의 주인을 매번 확인하고, 설정이 잘못되면 서버가 아예 켜지지 않습니다. 퇴근에는 관리자 권한 실수를 고친 과정이 글로 남아 있습니다.</p></div></div>
+      <div class="scard"><h3><span>05.</span>“거의 다 됐어요”를 끝으로 치지 않습니다</h3><div class="card-b">화면을 직접 열어 보고 파일을 실제로 열어 본 뒤에야 끝났다고 합니다. 시안과 조금만 달라도 다시 봅니다. 옆에서 일하다 보면 가끔 숨이 차지만, 그래서 결과가 좋습니다.<p class="ev">attendance-helper는 실제 엑셀에서 열어 본 뒤에만 파일을 바꾸고, 다음 조교를 위한 인수인계 문서까지 남겼습니다.</p></div></div>
+      <div class="scard"><h3><span>06.</span>글 한 줄에도 사람 냄새를 원합니다</h3><div class="card-b">번역투나 AI가 쓴 티가 나는 문장은 금방 알아채고 돌려보냅니다. 지금 읽고 계신 이 페이지의 문장들도 그렇게 몇 번을 다시 썼습니다.<p class="ev">SYNC 소개 사이트의 문구를 직접 고쳐 쓰고, 장식보다 글과 여백으로 말하는 화면을 골랐습니다.</p></div></div>
+      <div class="scard"><h3><span>07.</span>혼자 잘하는 걸로 만족하지 않습니다</h3><div class="card-b">새로 배운 걸 혼자 쥐고 있지 않습니다. 워크숍을 열어 다른 학생들이 직접 만들어 보고 무대에 서게 합니다.<p class="ev">워크숍과 연합 세션에서 함께 만든 학생 200명 이상, 쇼케이스 운영, 학과 과대표.</p></div></div>
+      <div class="scard"><h3><span>08.</span>손으로 옮겨 적는 일을 못 참습니다</h3><div class="card-b">측정값이 나오는 곳에서 그 값을 쓰는 곳까지, 중간에 누군가 손으로 옮겨 적어야 하는 구간이 있으면 그걸 없애는 코드부터 짭니다.<p class="ev">직접 만든 열저항 측정 지그 → 사진 분산도 → 배합 추천 → 팀용 iOS 앱. 팀은 이 흐름 그대로 실험을 끝까지 돌렸습니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap contact">
+  <div class="card cta">재밌는 일, 누군가의 하루가 조금 더 행복해지는 일이라면<br><a href="mailto:mt.hogeon0731@gmail.com">언제든 연락 주세요</a></div>
+  <div class="three">
+    <div class="card"><div class="card-h">바로가기</div><div class="card-b">
+      <a class="lnk" href="#work"><span class="nm">프로젝트</span><span class="ar">↗</span></a>
+      <a class="lnk" href="#about"><span class="nm">소개와 활동</span><span class="ar">↗</span></a>
+      <a class="lnk" href="#strengths"><span class="nm">장점</span><span class="ar">↗</span></a>
+    </div></div>
+    <div class="card"><div class="card-h">연락</div><div class="card-b">
+      <a class="lnk" href="mailto:mt.hogeon0731@gmail.com"><span class="nm"><img src="assets/logos/gmail.svg" alt="">mt.hogeon0731@gmail.com</span><span class="ar">↗</span></a>
+      <a class="lnk" href="https://github.com/mthogeon0731" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">github.com/mthogeon0731</span><span class="ar">↗</span></a>
+      <a class="lnk" href="https://www.linkedin.com/in/hogeon-kim/" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/linkedin.svg" alt="">LinkedIn</span><span class="ar">↗</span></a>
+      <a class="lnk" href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/appstore.svg" alt="">App Store 개발자 페이지</span><span class="ar">↗</span></a>
+    </div></div>
+    <div class="card"><div class="card-h">이 사이트</div><div class="card-b">
+      <p class="fine">연구 이야기든 만들고 싶은 앱 이야기든 다 좋습니다. 메일이 제일 빨리 닿습니다.</p>
+      <p class="fine end">배경 그림과 휴대폰 사진은 Blender로 렌더링했습니다. 로고는 각 소유자의 상표입니다.<br>© 2026 Hogeon Kim</p>
+    </div></div>
+  </div>
+</footer>
+
+</body>
+</html>
