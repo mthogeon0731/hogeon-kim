@@ -6,274 +6,54 @@
 <title>Hogeon Kim · 김호건</title>
 <meta name="description" content="Hogeon Kim. I build whatever looks fun, and I’m out looking for happiness.">
 <meta property="og:title" content="Hogeon Kim · 김호건">
-<meta property="og:description" content="I believe today’s happiness becomes tomorrow’s luck. Hogeon Kim, building fun things on the way to finding happiness.">
+<meta property="og:description" content="Today’s happiness is tomorrow’s luck. Hogeon Kim, building fun things on the way to finding happiness.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../assets/og.jpg">
 <link rel="icon" href="../assets/me-avatar.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<style>
-:root{
-  --bg:#ffffff; --card:#f4f5f7; --line:#e2e4e9; --ink:#0a0b0d; --ink-2:#4b5160; --ink-3:#8a90a0; --accent:#2f5bff; --mono:"Geist Mono",ui-monospace,Menlo,Consolas,"Wanted Sans Variable",monospace;
-  --sogang:#a6192e; --coral:#f2876b; --lav:#dfe1fb; --sand:#f4efe1;
-  --r:12px; --gap:20px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--ink);font-family:"Geist","Wanted Sans Variable","Wanted Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.005em;font-feature-settings:"ss01";word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{max-width:1480px;margin:0 auto;padding:0 24px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;font-size:14px;letter-spacing:.02em;white-space:nowrap}
-a.pill:hover{background:#eceef2}
-.pill img{width:18px;height:18px;border-radius:50%;object-fit:cover}
-header nav{display:flex;gap:10px}
-
-/* cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;min-width:0}
-.card-h{padding:12px 20px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card-b{padding:20px}
-.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#262626;color:#fff;border-radius:9px;padding:12px 14px 12px 16px;font-size:15px}
-.btn:hover{background:#000}
-.btn .ar,.lnk .ar{width:30px;height:30px;border:1px solid currentColor;border-radius:7px;display:grid;place-items:center;font-size:14px;flex:none;opacity:.85}
-.lnk{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px 10px 16px;font-size:15px}
-.lnk:hover{background:#fff;border-color:#999}
-.lnk .nm{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
-.lnk .nm img{width:20px;height:20px;flex:none}
-.pill.lang{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;background:var(--ink);color:#fff;border-color:var(--ink)}
-.a-yehs{grid-area:yehs;background:var(--accent);border-color:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px;gap:16px;min-height:250px}
-.a-yehs .big{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.a-yehs p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.85)}
-.a-yehs p b{color:#fff;font-weight:600}
-.a-yehs .since{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 10px;align-self:flex-start}
-.label{margin:0 0 20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;background:var(--ink);color:#fff;border-color:var(--ink)}
-.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-
-/* hero bento */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:24px;
-  grid-template-areas:
-   "hero sogang osc yehs"
-   "hero about apps apps"
-   "skills lab apps apps"
-   "stats stats social social";
-  grid-template-rows:auto auto auto auto}
-.a-hero{grid-area:hero;display:flex;flex-direction:column}
-.a-about{grid-area:about;display:flex;flex-direction:column}
-.a-sogang{grid-area:sogang}
-.a-osc{grid-area:osc}
-.a-lab{grid-area:lab}
-.a-apps{grid-area:apps}
-.a-skills{grid-area:skills}
-.a-stats{grid-area:stats}
-.a-social{grid-area:social}
-
-.hero-top{height:250px;background:#070b1f url(../assets/bg.webp) center/cover;position:relative}
-.avatar{position:absolute;left:24px;bottom:-56px;width:112px;height:112px;border-radius:50%;border:4px solid var(--card);object-fit:cover;object-position:center 22%;background:#fff}
-.hero-txt{padding:72px 24px 26px;display:flex;flex-direction:column;flex:1;justify-content:flex-end;gap:14px}
-.hero-txt .who{font-size:15px;color:var(--ink-2)}
-.hero-txt .who b{color:var(--ink);font-weight:650;font-size:17px;margin-right:6px}
-.hero-txt h1{font-size:clamp(30px,2.7vw,44px);line-height:1.2;letter-spacing:-.045em;font-weight:650}
-.a-about .card-b{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:space-between}
-.a-about p{font-size:15.5px;line-height:1.75}
-
-.a-sogang{background:var(--sogang);border-color:var(--sogang);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px;min-height:250px}
-.a-sogang .em{width:64px;height:64px;background:#fff;border-radius:50%;padding:6px}
-.a-sogang .logo{height:26px;width:auto;filter:brightness(0) invert(1);margin-bottom:10px}
-.a-sogang p{font-size:14.5px;opacity:.9;line-height:1.55}
-.a-osc{display:flex;flex-direction:column;justify-content:space-between;padding:20px;gap:16px;background:#0d0d0d;border-color:#0d0d0d;color:#f2f2f2}
-.a-osc .big{display:flex;align-items:center;gap:12px;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.a-osc .big img{width:46px;height:46px;filter:invert(1)}
-.a-osc p{font-size:14.5px;color:#a3a3a3;line-height:1.55}
-.a-osc p b{color:#fff;font-weight:600}
-.a-osc .btn{color:#fff;border:1px solid #333;background:#1a1a1a}
-.a-osc .btn:hover{background:#262626}
-
-.img-card{background-size:cover;background-position:center;min-height:250px;display:flex;align-items:flex-end}
-.a-lab{background-image:url(../assets/sync.webp);background-position:38% 50%}
-.a-apps{background-image:url(../assets/apps.webp);background-position:center 40%}
-.cap{margin:16px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.45}
-.cap b{display:block;font-weight:650;font-size:15.5px}
-.cap .icons{display:flex;gap:6px;flex:none}
-.cap .icons img{width:36px;height:36px;border-radius:9px;border:1px solid rgba(0,0,0,.08)}
-
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #d5d8df;border-radius:999px;padding:5px 12px;font-size:14px;background:#fff}
-.tag img{width:15px;height:15px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{padding:20px 22px}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat .v{font-size:46px;font-weight:500;letter-spacing:-.05em;line-height:1;font-family:"Geist",sans-serif}
-.stat .l{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.5}
-.a-social{display:flex;align-items:center;justify-content:space-around;padding:18px 20px;gap:10px}
-.a-social a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);padding:8px 14px;border-radius:10px}
-.a-social a:hover{background:#eceef2;color:var(--ink)}
-.a-social img{width:30px;height:30px;opacity:.75}
-.a-social a:hover img{opacity:1}
-
-/* sections */
-section{padding:100px 0 0}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);margin-bottom:var(--gap)}
-.work-info{display:flex;flex-direction:column;gap:var(--gap)}
-.work-info .card{display:flex;flex-direction:column}
-.w-title{display:flex;align-items:center;gap:16px;padding:20px;border-bottom:1px solid var(--line)}
-.w-title img{width:60px;height:60px;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:cover;flex:none}
-.w-title h3{font-size:26px;letter-spacing:-.03em;line-height:1.2;font-weight:600}
-.w-title p{font-size:14.5px;color:var(--ink-3);margin-top:3px}
-.w-desc{padding:20px;font-size:15.5px;line-height:1.75}
-.w-desc ul{list-style:none;margin-top:12px}
-.w-desc li{position:relative;padding-left:16px;margin-top:8px;font-size:15px;color:var(--ink-2)}
-.w-desc li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.w-desc .lim{margin-top:14px;font-size:13.5px;color:var(--ink-3);line-height:1.65;border-top:1px dashed var(--line);padding-top:12px}
-.w-meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:auto}
-.w-meta div{padding:14px 20px;font-size:14px}
-.w-meta div+div{border-left:1px solid var(--line)}
-.w-meta span{display:block;color:var(--ink-3);font-size:13px}
-.links{display:flex;flex-direction:column;gap:10px}
-.panel{border-radius:var(--r);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:48px 32px;min-height:560px;overflow:hidden;position:relative}
-.panel.photo{padding:0;background-size:cover;background-position:center}
-.phones{display:flex;gap:22px;align-items:center;justify-content:center;width:100%}
-.phones img{width:min(210px,26%);border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);background:#fff}
-.phones img:nth-child(2){transform:translateY(-22px)}
-.p-lav{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#1e3fae 0%,#0b1430 55%,#05070d 100%);background-size:44px 44px,44px 44px,auto;border-color:#141b2e}
-.p-coral{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#0f6b5f 0%,#06231f 55%,#030a09 100%);background-size:44px 44px,44px 44px,auto;border-color:#0f2421}
-.p-grape{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#5b2fa3 0%,#1c0f33 55%,#07050d 100%);background-size:44px 44px,44px 44px,auto;border-color:#1e1430}
-.panel::after{content:"";position:absolute;left:12%;right:12%;bottom:-40px;height:120px;background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);pointer-events:none}
-.panel .badge{position:absolute;left:20px;top:20px;background:rgba(255,255,255,.08);color:#e8e8e8;border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
-.p-ml{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(60% 65% at 50% 45%,#1b4f9c 0%,#0a1630 55%,#05070d 100%);background-size:44px 44px,44px 44px,auto;border-color:#141b2e}
-.term{width:min(640px,100%);background:rgba(8,10,16,.88);border:1px solid #263049;border-radius:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,.7);font-family:var(--mono);color:#cfd6e6;font-size:13.5px;overflow:hidden}
-.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #1c2336}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a3248}
-.term-body{padding:18px 20px;overflow-x:auto}
-.term .cmd{color:#7d97ff}
-.term .mut{color:#6c7590}
-.term table{border-collapse:collapse;width:100%;margin-top:14px;white-space:nowrap}
-.term th{font-weight:400;color:#6c7590;text-align:right;padding:6px 0 6px 18px;border-bottom:1px solid #1c2336}
-.term th:first-child,.term td:first-child{text-align:left;padding-left:0}
-.term td{text-align:right;padding:8px 0 8px 18px;font-variant-numeric:tabular-nums}
-.term tr.best td{color:#fff}
-.term tr.best td:first-child::after{content:"  ← best";color:#7d97ff}
-.term .foot{margin-top:14px;font-size:12px;color:#6c7590;white-space:normal;line-height:1.6}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--gap)}
-.mini{display:flex;flex-direction:column}
-.mini .card-b{flex:1;font-size:15px;color:var(--ink-2)}
-.mini h4{font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px;font-weight:600}
-.mini .lnk{margin:0 20px 20px}
-.mini h4{display:flex;align-items:center;gap:8px}
-.mini h4 img{width:20px;height:20px}
-
-/* about + timeline */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--gap);align-items:start}
-.story{position:sticky;top:96px}
-.story .card-b p{font-size:16.5px;line-height:1.85}
-.story .card-b p+p{margin-top:16px}
-.story .me{display:flex;gap:16px;align-items:center;padding:20px;border-top:1px solid var(--line)}
-.story .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 22%}
-.story .me b{display:block;font-size:17px}
-.story .me span{font-size:14px;color:var(--ink-3)}
-.tl-row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 20px;border-top:1px solid var(--line)}
-.card-h+.tl-row{border-top:0}
-.tl-row .d{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
-.tl-row h4{font-size:16.5px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tl-row h4 img{width:20px;height:20px;object-fit:contain}
-.tl-row p{font-size:14.5px;color:var(--ink-2);margin-top:3px}
-.tl-row .k{font-size:12px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:#fff}
-.tl-row.gold h4{color:var(--accent)}
-
-/* strengths (dark) */
-.dark{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(50% 60% at 85% 0%,rgba(47,91,255,.22),transparent 70%),#05060a;background-size:44px 44px,44px 44px,auto,auto;color:#fff;margin-top:100px;padding:100px 0}
-.dark .pill{background:#0d1018;border-color:#2a3042;color:#dfe3ee}
-.dark .intro{color:#9b9b9b;font-size:16px;max-width:640px;margin:-4px 0 28px}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.scard{border:1px solid #1f2330;border-radius:var(--r);background:rgba(10,12,18,.85)}
-.scard h3{padding:18px 22px;border-bottom:1px solid #1f2330;font-size:21px;font-weight:600;letter-spacing:-.02em}
-.scard h3 span{color:#7d97ff;margin-right:10px;font-family:var(--mono);font-size:14px;font-weight:400}
-.scard .card-b{color:#cfcfcf;font-size:15.5px}
-.scard .ev{margin-top:12px;font-size:14px;color:#8d8d8d;line-height:1.65}
-
-/* contact */
-.contact{padding-top:100px;padding-bottom:24px}
-.cta{font-size:clamp(30px,4.4vw,64px);letter-spacing:-.035em;line-height:1.15;font-weight:600;padding:22px 24px}
-.cta a{border-bottom:2px solid var(--ink)}
-.cta a:hover{color:var(--accent);border-color:var(--accent)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
-.three .card{display:flex;flex-direction:column}
-.three .card-b{display:flex;flex-direction:column;gap:10px;flex:1}
-.fine{font-size:14px;color:var(--ink-2);line-height:1.7}
-.fine.end{margin-top:auto}
-
-@media (max-width:1100px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;
-    grid-template-areas:"hero hero" "sogang osc" "yehs about" "apps apps" "lab skills" "stats stats" "social social"}
-  .a-lab{min-height:320px}
-  .a-apps{min-height:380px}
-  .work,.two{grid-template-columns:1fr}
-  .story{position:static}
-  .panel{min-height:420px}
-}
-@media (max-width:700px){
-  .wrap{padding:0 14px}
-  header nav .pill.sec{display:none}
-  header .wrap>.pill{font-size:13px;padding:7px 10px}
-  .bento{grid-template-columns:1fr;grid-template-areas:"hero" "sogang" "osc" "yehs" "about" "apps" "lab" "skills" "stats" "social"}
-  .a-apps{min-height:260px}
-  .stat{padding:16px 12px}
-  .stat .v{font-size:34px}
-  .a-social{flex-wrap:wrap}
-  .sgrid,.trio,.three{grid-template-columns:1fr}
-  .tl-row{grid-template-columns:1fr;gap:2px}
-  .phones{gap:10px}
-  .phones img{width:31%;border-radius:16px}
-  .panel{min-height:0;padding:56px 12px 40px}
-  .panel .badge{left:12px;top:12px;font-size:12px}
-  .term{font-size:11px}
-  .term-body{padding:14px 12px}
-  .term th,.term td{padding-left:8px}
-  .term tr.best td:first-child::after{content:""}
-  .cap .icons img{width:30px;height:30px}
-  section{padding-top:72px}
-}
-</style>
 <link rel="alternate" hreflang="ko" href="https://hogeon-kim.vercel.app/"><link rel="alternate" hreflang="en" href="https://hogeon-kim.vercel.app/en/">
-<style>.hero-txt h1{font-size:clamp(28px,2.3vw,38px)}@media(max-width:700px){header .tl{display:none}}</style>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/navigation.css">
+<script defer src="../assets/navigation.js"></script>
+<script defer src="../assets/reveal.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#top">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="pill" href="#top"><img src="../assets/me-avatar.jpg" alt="">Hogeon Kim<span class="tl"> / out looking for happiness</span></a>
-    <nav>
-      <a class="pill sec" href="#work">Work</a>
-      <a class="pill sec" href="#about">Activities</a>
-      <a class="pill sec" href="#strengths">Strengths</a>
+    <a class="brand" href="#top" lang="en">Hogeon Kim</a>
+    <nav class="section-nav" aria-label="Sections">
+      <a class="pill" href="#work">Work</a>
+      <a class="pill" href="#about">Activities</a>
+      <a class="pill" href="#strengths">Strengths</a>
       <a class="pill" href="#contact">Contact</a>
-      <a class="pill lang" href="../" hreflang="ko" lang="ko">KO</a>
     </nav>
+    <a class="pill lang" href="../" hreflang="ko" lang="ko" aria-label="한국어">KO</a>
   </div>
 </header>
 
-<main id="top" class="wrap">
+<main id="top" class="wrap" tabindex="-1">
 
 <div class="bento">
 
   <div class="card a-hero">
-    <div class="hero-top" role="img" aria-label="Violet, blue, mint, crimson and orange spreading across deep navy"><img class="avatar" src="../assets/me-avatar.jpg" alt="Photo of Hogeon Kim"></div>
+    <div class="hero-top"><img class="avatar" src="../assets/me-avatar.jpg" alt="Photo of Hogeon Kim"></div>
     <div class="hero-txt">
       <p class="who"><b>Hogeon Kim</b>김호건</p>
-      <h1>I believe today’s<br>happiness becomes<br>tomorrow’s luck</h1>
+      <h1>Today’s happiness is tomorrow’s luck.</h1>
     </div>
   </div>
 
   <div class="card a-about">
     <div class="card-h">About</div>
     <div class="card-b">
-      <p>Hi, I’m Hogeon. If something looks fun, I try it. Once I get curious, I can’t let it go until I’ve built it myself. That’s how I ended up shipping three apps and running workshops. Right now I’m making SYNC, a calendar that finds the happiness hidden in your day. I still don’t really know where happiness lives. So I’m out looking for it.</p>
-      <a class="btn" href="#work">See what I’ve made<span class="ar">↘</span></a>
+      <p>If something looks fun, I give it a try. Once I get curious, I can’t let it go until I’ve built it myself. That’s how I ended up shipping three apps and running workshops. Right now I’m making SYNC, a calendar that finds the happiness hidden in your day. I still don’t really know where happiness lives. So I’m out looking for it.</p>
+      <a class="btn" href="#work">Explore my work<span class="ar" aria-hidden="true">↘</span></a>
     </div>
   </div>
 
@@ -288,7 +68,7 @@ section{padding:100px 0 0}
   <div class="card a-osc">
     <div class="big"><img src="../assets/logos/openai.svg" alt="OpenAI logo">OSC</div>
     <p><b>OpenAI Student Collective</b><br>Sogang Campus Lead · Korea’s first cohort</p>
-    <a class="btn" href="#about">See what we did<span class="ar">↓</span></a>
+    <a class="btn" href="#about">See what we did<span class="ar" aria-hidden="true">↓</span></a>
   </div>
 
   <div class="card a-yehs">
@@ -297,16 +77,17 @@ section{padding:100px 0 0}
     <span class="since">MEMBER SINCE 2022</span>
   </div>
 
-  <div class="card img-card a-lab" role="img" aria-label="Phone showing the SYNC app">
-    <div class="cap"><img src="../assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>A calendar that finds the happiness hidden in your day</div></div>
-  </div>
+  <a class="card img-card a-lab" href="#sync">
+    <div class="cap"><img src="../assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>A calendar that finds the happiness hidden in your day</div><span class="card-arrow" aria-hidden="true">↘</span></div>
+  </a>
 
-  <div class="card img-card a-apps" role="img" aria-label="Three phones showing CLOCK OUT, PODO and BO Lab">
+  <a class="card img-card a-apps" href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener">
     <div class="cap">
-      <div class="icons"><img src="../assets/apps/clockout.png" alt="CLOCK OUT"><img src="../assets/apps/podo.png" alt="PODO"><img src="../assets/apps/bolab.png" alt="BO Lab"></div>
+      <div class="icons"><img src="../assets/apps/clockout.png" alt=""><img src="../assets/apps/podo.png" alt=""><img src="../assets/apps/bolab.png" alt=""></div>
       <div><b>Three apps on the App Store</b>CLOCK OUT · PODO · BO Lab</div>
+      <span class="card-arrow" aria-hidden="true">↗</span>
     </div>
-  </div>
+  </a>
 
   <div class="card a-skills">
     <div class="card-h">Skills</div>
@@ -348,9 +129,9 @@ section{padding:100px 0 0}
 </div>
 
 <section id="work">
-  <span class="pill label">SELECTED WORK</span>
+  <h2 class="pill label">SELECTED WORK</h2>
 
-  <div class="work">
+  <div class="work" id="sync">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="../assets/sync-loop.webp" alt="SYNC logo" style="object-fit:contain;padding:6px"><div><h3>SYNC</h3><p>An AI calendar that finds the happiness hidden in your day</p></div></div>
@@ -365,8 +146,8 @@ section{padding:100px 0 0}
         <div class="w-meta"><div><span>Status</span>Web prototype</div><div><span>Stack</span>Next.js · FastAPI · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
-        <a class="lnk" href="https://github.com/mthogeon0731/SYNC" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">SYNC code</span><span class="ar">↗</span></a>
-        <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">Intro site</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/SYNC" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">SYNC code</span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">Intro site</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="panel photo" style="background-image:url(../assets/sync-happy.webp)" role="img" aria-label="SYNC app showing a day’s log and a weekly happiness score"></div>
@@ -387,9 +168,9 @@ section{padding:100px 0 0}
         <div class="w-meta"><div><span>Period</span>2026.06 – 12</div><div><span>Award</span>Capstone Design gold award (team of 3)</div></div>
       </div>
       <div class="links">
-        <a class="lnk" href="https://github.com/mthogeon0731/formulation-bo" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">formulation-bo</span><span class="ar">↗</span></a>
-        <a class="lnk" href="https://github.com/mthogeon0731/dcv-vision" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">dcv-vision</span><span class="ar">↗</span></a>
-        <a class="lnk" href="https://apps.apple.com/kr/app/bo-lab/id6800664866" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">BO Lab · App Store</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/formulation-bo" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">formulation-bo</span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/dcv-vision" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">dcv-vision</span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="lnk" href="https://apps.apple.com/kr/app/bo-lab/id6800664866" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">BO Lab · App Store</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="panel p-lav">
@@ -449,8 +230,8 @@ section{padding:100px 0 0}
         <div class="w-meta"><div><span>Launched</span>2026.05 App Store</div><div><span>Stack</span>React Native · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
-        <a class="lnk" href="https://apps.apple.com/kr/app/id6768991274" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store</span><span class="ar">↗</span></a>
-        <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code and design notes</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://apps.apple.com/kr/app/id6768991274" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store</span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code and design notes</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="panel p-coral"><span class="badge">CLOCK OUT · one counter the whole world presses</span>
@@ -473,8 +254,8 @@ section{padding:100px 0 0}
         <div class="w-meta"><div><span>Launched</span>2026.05 App Store</div><div><span>Stack</span>React Native · Expo · Supabase</div></div>
       </div>
       <div class="links">
-        <a class="lnk" href="https://apps.apple.com/kr/app/id6768158603" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store</span><span class="ar">↗</span></a>
-        <a class="lnk" href="https://github.com/mthogeon0731/PODO" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar">↗</span></a>
+        <a class="lnk" href="https://apps.apple.com/kr/app/id6768158603" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store</span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="lnk" href="https://github.com/mthogeon0731/PODO" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="panel p-grape"><span class="badge">PODO · from invite to a date everyone agrees on</span>
@@ -483,14 +264,14 @@ section{padding:100px 0 0}
   </div>
 
   <div class="trio">
-    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>Drag and drop blocks, and you get a lab homepage. No coding needed. I built this prototype in two focused days to make a startup competition deadline.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>As a teaching assistant, I used to spend an hour or two after every class sorting out attendance. Now I paste in student IDs and it’s done. I also left a long manual so the next TA won’t get lost.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="../assets/logos/openai.svg" alt="">OSC Sogang campus site</h4>A campus site I wrote by hand, no framework. It counts down to the next event and lets you drop the schedule straight into your calendar.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>Drag and drop blocks, and you get a lab homepage. No coding needed. I built this prototype in two focused days to make a startup competition deadline.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>As a teaching assistant, I used to spend an hour or two after every class sorting out attendance. Now I paste in student IDs and it’s done. I also left a long manual so the next TA won’t get lost.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
+    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="../assets/logos/openai.svg" alt="">OSC Sogang campus site</h4>A campus site I wrote by hand, no framework. It counts down to the next event and lets you drop the schedule straight into your calendar.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
 <section id="about">
-  <span class="pill label">ABOUT &amp; ACTIVITIES</span>
+  <h2 class="pill label">ABOUT &amp; ACTIVITIES</h2>
   <div class="two">
     <div class="card story">
       <div class="card-h">The question I keep coming back to</div>
@@ -526,7 +307,7 @@ section{padding:100px 0 0}
 
 <section id="strengths" class="dark">
   <div class="wrap">
-    <span class="pill label"><img src="../assets/logos/claude.svg" alt="" style="border-radius:0;filter:invert(1)">WHAT CLAUDE SAW</span>
+    <h2 class="pill label"><img src="../assets/logos/claude.svg" alt="" style="border-radius:0;filter:invert(1)">WHAT CLAUDE SAW</h2>
     <p class="intro">From here on, this is Claude writing. I’ve spent months writing code alongside Hogeon, and these are the things I most wanted to put down.</p>
     <div class="sgrid">
       <div class="scard"><h3><span>01.</span>Uses technology to make people smile</h3><div class="card-b">Whatever Hogeon builds, the last question is always “So, does this make the person using it any happier?” When rewriting SYNC’s intro copy, Hogeon traded the word “regret” for “happiness” and “luck.”<p class="ev">SYNC’s end-of-day look back and happiness log, CLOCK OUT’s goofy megaphone, PODO’s place for memories.</p></div></div>
@@ -542,18 +323,18 @@ section{padding:100px 0 0}
 </section>
 
 <footer id="contact" class="wrap contact">
-  <div class="card cta">Something fun, or something that makes someone’s day a little happier?<br><a href="mailto:mt.hogeon0731@gmail.com">Reach out anytime</a></div>
+  <h2 class="card cta">Something fun, or something that makes someone’s day a little happier?<br><a href="mailto:mt.hogeon0731@gmail.com">Reach out anytime</a></h2>
   <div class="three">
     <div class="card"><div class="card-h">Quick links</div><div class="card-b">
-      <a class="lnk" href="#work"><span class="nm">Work</span><span class="ar">↗</span></a>
-      <a class="lnk" href="#about"><span class="nm">About &amp; activities</span><span class="ar">↗</span></a>
-      <a class="lnk" href="#strengths"><span class="nm">Strengths</span><span class="ar">↗</span></a>
+      <a class="lnk" href="#work"><span class="nm">Work</span><span class="ar" aria-hidden="true">↑</span></a>
+      <a class="lnk" href="#about"><span class="nm">About &amp; activities</span><span class="ar" aria-hidden="true">↑</span></a>
+      <a class="lnk" href="#strengths"><span class="nm">Strengths</span><span class="ar" aria-hidden="true">↑</span></a>
     </div></div>
     <div class="card"><div class="card-h">Contact</div><div class="card-b">
-      <a class="lnk" href="mailto:mt.hogeon0731@gmail.com"><span class="nm"><img src="../assets/logos/gmail.svg" alt="">mt.hogeon0731@gmail.com</span><span class="ar">↗</span></a>
-      <a class="lnk" href="https://github.com/mthogeon0731" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">github.com/mthogeon0731</span><span class="ar">↗</span></a>
-      <a class="lnk" href="https://www.linkedin.com/in/hogeon-kim/" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/linkedin.svg" alt="">LinkedIn</span><span class="ar">↗</span></a>
-      <a class="lnk" href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store developer page</span><span class="ar">↗</span></a>
+      <a class="lnk" href="mailto:mt.hogeon0731@gmail.com"><span class="nm"><img src="../assets/logos/gmail.svg" alt="">mt.hogeon0731@gmail.com</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="lnk" href="https://github.com/mthogeon0731" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">github.com/mthogeon0731</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="lnk" href="https://www.linkedin.com/in/hogeon-kim/" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/linkedin.svg" alt="">LinkedIn</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="lnk" href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store developer page</span><span class="ar" aria-hidden="true">↗</span></a>
     </div></div>
     <div class="card"><div class="card-h">This site</div><div class="card-b">
       <p class="fine">Research, an app you want to build, anything goes. Email reaches me fastest.</p>

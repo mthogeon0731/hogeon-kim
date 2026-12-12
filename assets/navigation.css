@@ -1,0 +1,195 @@
+header {
+  --bar-height: 72px;
+  --ease: cubic-bezier(.2,.75,.25,1);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgb(20 43 64 / 10%);
+  transition: box-shadow .25s ease;
+}
+
+header[data-at-top] {
+  box-shadow: none;
+}
+
+header .wrap {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 18px;
+  height: var(--bar-height);
+}
+
+header .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+header .lang {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 50%;
+  transition: background-color .2s ease;
+}
+
+header .lang:hover {
+  background: var(--accent);
+}
+
+.section-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  width: 348px;
+  padding: 3px;
+  background: #f0f3f5;
+  border-radius: 28px;
+}
+
+.section-nav::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: inherit;
+  background: var(--ink);
+  opacity: 0;
+  transform: translateX(calc(var(--active-tab, 0) * 100%));
+  transition: transform .32s var(--ease), opacity .18s ease;
+}
+
+.section-nav:has([aria-current])::before {
+  opacity: 1;
+}
+
+header .section-nav a {
+  position: relative;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  color: var(--ink-2);
+  font-weight: 550;
+  letter-spacing: -.01em;
+  transition: color .18s ease, background-color .18s ease, opacity .24s ease, transform .32s var(--ease);
+}
+
+header .section-nav [aria-current] {
+  color: white;
+}
+
+@supports not selector(:has(*)) {
+  header .section-nav [aria-current] { background: var(--ink); }
+}
+
+header .section-nav a:not([aria-current]):hover {
+  background: rgb(25 64 88 / 6%);
+  color: var(--ink);
+}
+
+/* Wait for the initial scroll position before animating the tabs. */
+header[data-ready] .section-nav {
+  transition: opacity .24s ease, transform .34s var(--ease);
+}
+
+header[data-at-top] .section-nav:not(:focus-within) {
+  transform: translateY(-9px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+header[data-at-top] .section-nav:not(:focus-within) a {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+header[data-ready][data-at-top] .section-nav:not(:focus-within) {
+  transition-duration: .16s, .22s;
+}
+
+header:not([data-at-top]) .section-nav a:nth-child(2) { transition-delay: 0s, 0s, 30ms, 30ms; }
+header:not([data-at-top]) .section-nav a:nth-child(3) { transition-delay: 0s, 0s, 60ms, 60ms; }
+header:not([data-at-top]) .section-nav a:nth-child(4) { transition-delay: 0s, 0s, 90ms, 90ms; }
+
+header[data-ready] .section-nav:focus-within,
+header .section-nav a:focus-visible {
+  transition: none;
+}
+
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 128px;
+  }
+
+  header {
+    --bar-height: 60px;
+    box-shadow: none;
+  }
+
+  header .wrap::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 60px;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 1px 0 rgb(20 43 64 / 9%);
+    transition: opacity .2s ease, transform .28s var(--ease);
+  }
+
+  header[data-at-top] .wrap:not(:focus-within)::before {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  @supports selector(:has(*)) {
+    header[data-at-top] .wrap:not(:has(.section-nav:focus-within))::before {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  .section-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin: 0 14px;
+    border-radius: 25px;
+  }
+
+  header .section-nav a {
+    font-size: 13px;
+  }
+
+  @media (max-width: 355px) {
+    header .section-nav a { font-size: 12px; }
+  }
+
+  @media (scripting: none) {
+    header { padding-bottom: 60px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header, header .wrap::before, header .lang, header[data-ready] .section-nav,
+  .section-nav::before, header .section-nav a {
+    transition: none;
+  }
+}
