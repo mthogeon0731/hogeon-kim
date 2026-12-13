@@ -219,8 +219,14 @@ section{padding:100px 0 0}
 /* contact */
 .contact{padding-top:100px;padding-bottom:24px}
 .cta{font-size:clamp(30px,4.4vw,64px);letter-spacing:-.035em;line-height:1.15;font-weight:600;padding:22px 24px}
-.cta a{border-bottom:2px solid var(--ink)}
-.cta a:hover{color:var(--accent);border-color:var(--accent)}
+.contact-action{display:flex;align-items:center;gap:8px 18px}
+.copy-email{font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;background:none;border:0;border-bottom:2px solid var(--ink)}
+.copy-email:hover{color:var(--accent);border-color:var(--accent)}
+.copy-status{color:var(--accent);font-size:13px;font-weight:500;letter-spacing:normal;line-height:1.5;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+@media(max-width:520px){
+  .contact-action{flex-direction:column;align-items:flex-start}
+  .copy-status{min-height:1.5em}
+}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
 .three .card{display:flex;flex-direction:column}
 .three .card-b{display:flex;flex-direction:column;gap:10px;flex:1}

@@ -279,9 +279,10 @@ html[lang="en"] .hero-txt h1 {
   background: #edf3f5;
   border-color: var(--line);
   line-height: 1.27;
+  text-wrap: balance;
 }
 
-.cta a {
+.copy-email {
   color: var(--accent);
   border-bottom-color: #99b3b6;
 }
