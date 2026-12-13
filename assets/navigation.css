@@ -49,10 +49,11 @@ header .lang:hover {
 }
 
 .section-nav {
+  --tab-count: 5;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  width: 348px;
+  grid-template-columns: repeat(var(--tab-count),minmax(0,1fr));
+  width: 434px;
   padding: 3px;
   background: #f0f3f5;
   border-radius: 28px;
@@ -62,7 +63,7 @@ header .lang:hover {
   content: "";
   position: absolute;
   inset: 3px auto 3px 3px;
-  width: calc((100% - 6px) / 4);
+  width: calc((100% - 6px) / var(--tab-count));
   border-radius: inherit;
   background: var(--ink);
   opacity: 0;
@@ -165,10 +166,16 @@ header .section-nav a:focus-visible {
   }
 
   header .section-nav a {
+    padding-inline: 0;
     font-size: 13px;
   }
 
+  header .section-nav:lang(en) a {
+    font-size: clamp(11.5px, 3.35vw, 13px);
+  }
+
   @media (max-width: 355px) {
+    .section-nav { margin-inline: 8px; }
     header .section-nav a { font-size: 12px; }
   }
 

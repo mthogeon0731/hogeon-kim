@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="../assets/motion.css">
 <link rel="stylesheet" href="../assets/effects.css">
 <link rel="stylesheet" href="../assets/sequence.css">
+<link rel="stylesheet" href="../assets/gallery.css">
+<script type="module" src="../assets/gallery.js"></script>
 <script defer src="../assets/navigation.js"></script>
 <script type="module" src="../assets/effects.js"></script>
 <script type="module" src="../assets/sequence.js"></script>
@@ -34,6 +36,7 @@
     <nav class="section-nav" aria-label="Sections">
       <a class="pill" href="#work">Work</a>
       <a class="pill" href="#about">Activities</a>
+      <a class="pill" href="#gallery">Gallery</a>
       <a class="pill" href="#strengths">Strengths</a>
       <a class="pill" href="#contact">Contact</a>
     </nav>
@@ -315,6 +318,85 @@
   </div>
 </section>
 
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="gallery-head">
+    <h2 class="pill label" id="gallery-title">GALLERY</h2>
+    <div class="gallery-filters" role="group" aria-label="Filter photos" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="campus" aria-pressed="false">Campus</button>
+      <button type="button" data-filter="lab" aria-pressed="false">Lab &amp; awards</button>
+      <button type="button" data-filter="field" aria-pressed="false">Events</button>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <a class="gallery-photo" href="../assets/gallery/showcase.webp" data-group="campus" data-order="1">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/showcase.webp" width="1280" height="720" alt="Two hosts standing on either side of the Campus Showcase screen at Sogang University">
+      <span class="gallery-caption"><small>OpenAI Student Collective · 2026</small><strong>Campus Showcase</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/ces-stage.webp" data-group="field" data-order="2">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/ces-stage.webp" width="630" height="840" alt="Holding a microphone on the red stage at the CES Seoul Pavilion">
+      <span class="gallery-caption"><small>Las Vegas · 2024</small><strong>Seoul Pavilion at CES</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/micrograph.webp" data-group="lab" data-order="1">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/micrograph.webp" width="1280" height="960" alt="An orange and black pattern in a microscope image">
+      <span class="gallery-caption"><small>Lab · 100 μm scale bar</small><strong>Under the microscope</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/shining-star.webp" data-group="field" data-order="3">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/shining-star.webp" width="840" height="630" alt="The team holding certificates below the Samsung sign">
+      <span class="gallery-caption"><small>Samsung DS, cohort 3 · 2023</small><strong>Samsung Shining Star</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/chatgpt.webp" data-group="campus" data-order="3">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/chatgpt.webp" width="1280" height="960" alt="Students following a ChatGPT demonstration on their laptops">
+      <span class="gallery-caption"><small>Sogang University</small><strong>ChatGPT workshop</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/capstone.webp" data-group="lab" data-order="2">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/capstone.webp" width="630" height="840" alt="The capstone design team with the Gold Prize placard on stage">
+      <span class="gallery-caption"><small>Sogang University · 2026</small><strong>Capstone Design Gold</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/roadshow.webp" data-group="field" data-order="4">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/roadshow.webp" width="840" height="560" alt="Participants in the Sogang Global Technology Roadshow">
+      <span class="gallery-caption"><small>Sogang University · 2024</small><strong>Global Technology Roadshow</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/sites.webp" data-group="campus" data-order="4">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/sites.webp" width="840" height="630" alt="A class working from an example of a personal website">
+      <span class="gallery-caption"><small>Sogang University · OpenAI Student Collective</small><strong>Personal site workshop</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/ambassadors.webp" data-group="field" data-order="1">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/ambassadors.webp" width="1280" height="854" alt="Sogang ambassadors holding a banner at the CES Seoul Pavilion">
+      <span class="gallery-caption"><small>CES · Las Vegas · 2024</small><strong>Sogang Global LINC Ambassadors</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/sample.webp" data-group="lab" data-order="3">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/sample.webp" width="630" height="840" alt="A gloved hand holding a square sample of thermal interface material">
+      <span class="gallery-caption"><small>Thermal materials research</small><strong>Optimized TIM</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/lecture.webp" data-group="campus" data-order="2">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/lecture.webp" width="630" height="840" alt="Students working on laptops at a joint workshop for Sogang University and Ewha Womans University">
+      <span class="gallery-caption"><small>Campus collaboration</small><strong>Sogang &amp; Ewha Workshop</strong></span>
+    </a>
+    <a class="gallery-photo" href="../assets/gallery/invention.webp" data-group="lab" data-order="4">
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/invention.webp" width="672" height="840" alt="A gold medal resting on the Seoul International Invention Fair certificate">
+      <span class="gallery-caption"><small>Seoul International Invention Fair · 2023</small><strong>Gold at SIIF</strong></span>
+    </a>
+  </div>
+  <div class="gallery-pager" hidden>
+    <span class="gallery-count" role="status"></span>
+    <button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous set of photos"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <button type="button" class="gallery-arrow" data-step="1" aria-label="Next set of photos"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <dialog class="gallery-viewer" aria-label="Photo viewer">
+    <button type="button" class="gallery-close" autofocus aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <figure>
+      <img alt="">
+      <figcaption aria-live="polite">
+        <span class="gallery-caption"><small></small><strong></strong></span>
+        <span class="gallery-count"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous photo"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <button type="button" class="gallery-arrow" data-step="1" aria-label="Next photo"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </dialog>
+</section>
+
 </main>
 
 <section id="strengths" class="dark">
@@ -340,6 +422,7 @@
     <div class="card"><div class="card-h">Quick links</div><div class="card-b">
       <a class="lnk" href="#work"><span class="nm">Work</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#about"><span class="nm">About &amp; activities</span><span class="ar" aria-hidden="true">↑</span></a>
+      <a class="lnk" href="#gallery"><span class="nm">Gallery</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#strengths"><span class="nm">Strengths</span><span class="ar" aria-hidden="true">↑</span></a>
     </div></div>
     <div class="card"><div class="card-h">Contact</div><div class="card-b">
