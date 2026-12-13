@@ -26,12 +26,11 @@ header .brand {
   align-items: center;
   min-height: 44px;
   margin-right: auto;
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  font-size: clamp(27px, 3.5vw, 32px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.035em;
-  white-space: nowrap;
+}
+
+header .brand img {
+  width: clamp(132px, 17vw, 172px);
+  height: auto;
 }
 
 header .lang {
@@ -131,6 +130,8 @@ header .section-nav a:focus-visible {
     --bar-height: 60px;
     box-shadow: none;
   }
+
+  header .brand img { width: 144px; }
 
   header .wrap::before {
     content: "";
