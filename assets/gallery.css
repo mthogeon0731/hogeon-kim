@@ -282,3 +282,76 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .gallery-viewer figcaption { font-size: 15px; }
   .gallery-viewer small { display: none; }
 }
+
+/* SYNC film: the same dark full-screen viewer as the photos. */
+html:has(.film-viewer[open]) { overflow: hidden; }
+.film-viewer {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+.film-viewer::backdrop { background: rgb(8 20 32 / 96%); }
+.film-viewer[open] {
+  display: grid;
+  place-items: center;
+  padding: max(60px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+.film-viewer video {
+  width: min(100%, 1280px, calc((100vh - 96px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #000;
+  border-radius: 12px;
+}
+.film-close {
+  position: absolute;
+  right: max(20px,env(safe-area-inset-right));
+  top: max(10px,env(safe-area-inset-top));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 30%);
+  background: transparent;
+  color: #fff;
+  outline-color: #fff;
+  cursor: pointer;
+}
+.a-lab .film-play {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgb(7 21 38 / 80%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+  display: grid;
+  place-items: center;
+  transition: scale .2s ease;
+}
+.a-lab .film-play::before {
+  content: "";
+  margin-left: 5px;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+.links .lnk-film { grid-column: 1 / -1; background: #071526; border-color: #071526; color: #fff; }
+@media (hover: hover) {
+  .film-close:hover { background: #ffffff20; }
+  .a-lab:hover .film-play { scale: 1.08; }
+  .links .lnk-film:hover { background: #0d2440; border-color: #0d2440; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-lab .film-play { transition: none; }
+}

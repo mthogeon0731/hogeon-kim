@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/sequence.css">
 <link rel="stylesheet" href="assets/gallery.css">
 <script type="module" src="assets/gallery.js"></script>
+<script type="module" src="assets/film.js"></script>
 <script defer src="assets/navigation.js"></script>
 <script type="module" src="assets/effects.js"></script>
 <script type="module" src="assets/sequence.js"></script>
@@ -83,9 +84,10 @@
     </span>
   </a>
 
-  <a class="card img-card a-lab" href="#sync">
+  <a class="card img-card a-lab" href="assets/sync-intro.mp4" data-film>
+    <span class="film-play" aria-hidden="true"></span>
     <img class="sync-graph" src="assets/sync-graph.png" width="1206" height="2622" alt="시간대와 활동을 연결한 그래프">
-    <div class="cap"><img src="assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC</b>하루에 숨은 행복을 찾아 주는 캘린더</div><span class="card-arrow" aria-hidden="true">↘</span></div>
+    <div class="cap"><img src="assets/sync-loop.webp" alt="" style="width:36px;height:36px;border-radius:9px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.08)"><div><b>SYNC · 40초 소개 영상</b>하루에 숨은 행복을 찾아 주는 캘린더</div><span class="card-arrow" aria-hidden="true">▶</span></div>
   </a>
 
   <a class="card img-card a-apps" href="https://apps.apple.com/kr/developer/hogeon-kim/id1896545464" target="_blank" rel="noopener">
@@ -165,6 +167,7 @@
         <div class="w-meta"><div><span>상태</span>웹 프로토타입</div><div><span>스택</span>Next.js · FastAPI · Supabase · OpenAI</div></div>
       </div>
       <div class="links">
+        <a class="lnk lnk-film" href="assets/sync-intro.mp4" data-film><span class="nm">40초 소개 영상 보기</span><span class="ar" aria-hidden="true">▶</span></a>
         <a class="lnk" href="https://github.com/mthogeon0731/SYNC" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">SYNC 코드</span><span class="ar" aria-hidden="true">↗</span></a>
         <a class="lnk" href="https://mthogeon0731.github.io/sync-site/" target="_blank" rel="noopener"><span class="nm">소개 사이트</span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
@@ -448,5 +451,9 @@
   </div>
 </footer>
 
+<dialog class="film-viewer" aria-label="SYNC 소개 영상">
+  <button type="button" class="film-close" autofocus aria-label="닫기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <video controls playsinline preload="none" poster="assets/sync-intro-poster.jpg" width="1280" height="720"></video>
+</dialog>
 </body>
 </html>
