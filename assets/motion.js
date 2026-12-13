@@ -22,10 +22,22 @@ export function startMotion(Reveal) {
     const elapsed = Math.min(80, Math.max(8, timeStamp - lastTime));
     if (Math.abs(y - lastY) > 1.65 * elapsed) {
       skipUntil = timeStamp + 140;
+      dropPassed();
       finishReveals();
+      stopWhenDone();
     }
     lastTime = timeStamp;
     lastY = y;
+  }
+
+  // A jump (tab click, deep link) moves rows from below the screen to above it without
+  // any intersection change, so no observer reports them. Forget those rows here.
+  function dropPassed() {
+    for (const item of pending) {
+      if (item.getBoundingClientRect().bottom > 0) continue;
+      observer.unobserve(item);
+      pending.delete(item);
+    }
   }
 
   function finishReveals() {
@@ -37,6 +49,8 @@ export function startMotion(Reveal) {
 
   function enter(entry, index = 0) {
     const { target, isIntersecting, boundingClientRect, rootBounds } = entry;
+    // A dropped row can still be watched by the shared observer; never replay it.
+    if (!pending.has(target)) return observer.unobserve(target);
     if (!isIntersecting && boundingClientRect.bottom > 0) return;
     observer.unobserve(target);
     pending.delete(target);
@@ -50,6 +64,7 @@ export function startMotion(Reveal) {
   const observer = new IntersectionObserver(entries => {
     if (!motion.matches) return;
     for (const entry of entries) enter(entry);
+    if (initial) dropPassed(); // a deep link starts below rows the shared observer skips
     initial = false;
     stopWhenDone();
   }, {rootMargin:'0px 0px 12px'});

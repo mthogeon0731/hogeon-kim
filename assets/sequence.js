@@ -3,12 +3,34 @@
 // Nine angles per sheet, interleaved so the first two cover the entire rotation.
 const sheetOrder = [0, 9, 5, 2, 7, 4, 1, 8, 3, 6];
 const columns = 3;
+// Each decoded 1440px sheet holds ~8 MB. Phones and low-memory devices keep the
+// first five (every other angle); draw() falls back to the nearest one.
+const sheetLimit = matchMedia('(max-width: 700px)').matches || (navigator.deviceMemory || 8) <= 4
+  ? 5 : sheetOrder.length;
 
 function loadImage(src) {
   const image = new Image();
   image.decoding = 'async';
   image.src = src;
   return image.decode().then(() => image);
+}
+
+// The scroll track adds ~1.5 screens above every later section, so a deep link
+// such as /#gallery would land too high. Re-land until the reader takes over.
+function keepFragment(track) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target || !(track.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  let taken = false;
+  const take = () => { taken = true; };
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    addEventListener(type, take, { once: true, passive: true });
+  }
+  const land = () => { if (!taken && location.hash === '#' + id) target.scrollIntoView({ behavior: 'instant' }); };
+  land();
+  document.fonts?.ready.then(land);
+  if (document.readyState === 'complete') requestAnimationFrame(land);
+  else addEventListener('load', () => requestAnimationFrame(land), { once: true });
 }
 
 export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt }) {
@@ -113,13 +135,18 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       if (!still) {
         start = track.getBoundingClientRect().top + scrollY;
         distance = Math.max(1, track.offsetHeight - stage.offsetHeight);
+        // Pin the project card beside the animation only if all of it, links included, fits.
+        const info = track.previousElementSibling;
+        if (info?.classList.contains('work-info')) {
+          info.toggleAttribute('data-pin', info.offsetHeight + 104 <= innerHeight);
+        }
         onScroll();
       }
       schedule();
     }
 
     function preload() {
-      if (!active || fetching || nextSheet === sheetOrder.length) return;
+      if (!active || fetching || nextSheet === sheetLimit) return;
       const sheet = sheetOrder[nextSheet++];
       fetching = true;
       loadImage(framesPath + '/preview-' + sheet + '.webp').then(image => {
@@ -175,12 +202,16 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       near.disconnect();
       pause();
       clearTimeout(releaseTimer);
+      track.previousElementSibling?.removeAttribute('data-pin');
       if (track.isConnected) track.replaceWith(panel);
       canvas.remove();
       panel.classList.remove('sequence-live', 'sequence-still');
     }
 
-    if (!still && panel.dataset.frames === url(0)) reserve();
+    if (!still && panel.dataset.frames === url(0)) {
+      reserve();
+      keepFragment(track);
+    }
     const near = new IntersectionObserver(entries => {
       const visible = entries[entries.length - 1].isIntersecting;
       if (visible === active || disposed) return;
