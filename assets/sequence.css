@@ -1,20 +1,52 @@
-/* Only the enhanced panel gets scroll space. The original grid stays intact. */
+/* One sticky box and one scroll interval for both halves of the project. */
 .sequence-track {
-  height: 250vh;
-  height: 250svh;
+  --inset: 84px;
+  --room: calc(100vh - var(--inset) - var(--gap));
+  --travel: 150vh;
+  grid-column: 1 / -1;
   min-width: 0;
+  height: calc(var(--room) + var(--travel));
+}
+@supports (height: 100svh) {
+  .sequence-track {
+    --room: calc(100svh - var(--inset) - var(--gap));
+    --travel: 150svh;
+  }
 }
 .sequence-stage {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: var(--inset);
+  height: var(--room);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: center;
-  padding-block: 88px 16px;
+  gap: var(--gap);
+  grid-template-columns: minmax(0,clamp(440px,39%,560px)) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  align-items: start;
 }
+.sequence-stage .work-info {
+  min-width: 0;
+  min-height: 100%;
+}
+.sequence-stage .work-info .card { flex: 1 0 auto; }
+.sequence-stage .links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.sequence-stage .w-meta { grid-template-columns: 1fr 1.55fr; }
+.sequence-stage .w-desc { line-height: 1.68; }
+.sequence-stage.compact .work-info { gap: 10px; }
+.compact .w-title { padding: 12px 16px; gap: 12px; }
+.compact .w-title img { width: 48px; height: 48px; }
+.compact .w-title h3 { font-size: 22px; }
+.compact .w-title p { line-height: 1.35; font-size: 14px; }
+.compact .w-desc { padding: 13px 16px; font-size: 14.5px; line-height: 1.54; }
+.compact .w-desc ul { margin-top: 8px; }
+.compact .w-desc li { margin-top: 5px; font-size: 14px; }
+.compact .w-meta div { padding: 9px 16px; line-height: 1.45; }
+.compact .lnk { min-height: 44px; padding: 6px 12px; font-size: 14px; }
+.sequence-more { grid-column: 1 / -1; }
+.sequence-bullets ul, .sequence-bullets li:first-child { margin-top: 0; }
+.sequence-more .w-meta { grid-template-columns: 1fr 1.55fr; }
 .sequence-stage .panel[data-sequence] {
   min-width: 0;
   min-height: 0;
@@ -23,6 +55,7 @@
   padding: 0;
   aspect-ratio: auto;
 }
+.sequence-stage .panel:only-child { grid-column: 1 / -1; grid-row: 1 / -1; }
 .panel[data-sequence] {
   background: radial-gradient(ellipse at 50% 42%, #446a70, #142b38 82%);
   border-color: #142b38;
@@ -43,21 +76,26 @@
   visibility: hidden;
   animation: none;
 }
-@media (min-width: 1101px) {
-  /* Natural height, so sequence.js can tell whether the whole card fits on screen. */
-  .work-info:has(+ .sequence-track) { align-self: start; }
-  .work-info[data-pin]:has(+ .sequence-track) {
-    position: sticky;
-    top: 88px;
-  }
+@media (max-width: 960px) {
+  .sequence-stage { grid-template-columns: minmax(0,49fr) minmax(0,51fr); }
 }
 @media (max-width: 700px) {
-  .sequence-stage { padding-block: 132px 12px; }
-  .sequence-stage .panel[data-sequence] { height: min(100%, 100vw); }
+  .sequence-track { --inset: 128px; }
+  .sequence-stage .lnk { padding-inline: 10px; gap: 4px; }
+  .sequence-stage .lnk .ar { width: 20px; }
+  .sequence-stage .lnk .nm { gap: 6px; }
+}
+@media (max-width: 760px) and (min-height: 501px), (max-width: 580px) {
+  .sequence-stage {
+    --stacked: 1;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr);
+    gap: 12px;
+  }
+  .sequence-stage .work-info { min-height: 0; }
 }
 @media (max-height: 480px) {
-  .sequence-stage { padding-block: 78px 6px; }
-}
-@media (max-height: 480px) and (max-width: 700px) {
-  .sequence-stage { padding-block-start: 126px; }
+  .sequence-stage .w-title { padding: 8px 10px; gap: 8px; }
+  .sequence-stage .w-title img { width: 38px; height: 38px; }
+  .sequence-stage .lnk { padding: 5px 8px; gap: 4px; font-size: 13px; }
 }

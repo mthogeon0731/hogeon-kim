@@ -12,7 +12,8 @@ let activeIndex;
 // Browsers without CSS scroll timelines still get the progress line and phone spread.
 const nativeTimelines = CSS.supports('animation-timeline: view()') &&
   CSS.supports('animation-range: cover 5% cover 45%');
-const phoneGroups = nativeTimelines ? [] : Array.from(document.querySelectorAll('.phones'));
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const scrollVisuals = nativeTimelines ? [] : Array.from(document.querySelectorAll('.phones, .a-lab'));
 let ranges = [];
 
 // Measure only when the layout changes. The sliding tabs aren't a stable reference.
@@ -23,22 +24,29 @@ function measureSections() {
   const y = window.scrollY;
   sectionStarts = sections.map(section => y + section.getBoundingClientRect().top - marker);
   pageEnd = root.scrollHeight - innerHeight - 2;
-  ranges = phoneGroups.map(group => {
+  ranges = scrollVisuals.map(group => {
     const box = group.getBoundingClientRect();
-    return { group, start: box.top + y - innerHeight, distance: (box.height + innerHeight) * .45 };
+    const graph = group.classList.contains('a-lab');
+    const length = box.height + innerHeight;
+    const start = box.top + y - innerHeight + (graph ? 0 : length * .07);
+    return { group, graph, start, distance: length * (graph ? .58 : .43) };
   });
   updateHeader();
 }
 
 function updateHeader() {
   const y = Math.max(0, window.scrollY);
-  if (!nativeTimelines) {
+  if (!nativeTimelines && motion.matches) {
     header.style.setProperty('--read', Math.min(1, y / Math.max(1, pageEnd + 2)));
     for (const range of ranges) {
       const progress = Math.max(0, Math.min(1, (y - range.start) / range.distance));
       if (progress === range.last) continue;
       range.last = progress;
-      range.group.style.setProperty('--fold', (1 - progress) ** 2);
+      if (range.graph) {
+        range.group.style.setProperty('--zoom', 1.1 - .1 * progress);
+      } else {
+        range.group.style.setProperty('--fold', 1 - progress * progress * (3 - 2 * progress));
+      }
     }
   }
   // A short dead zone keeps trackpad bounce from toggling the tabs.
@@ -64,6 +72,7 @@ function updateHeader() {
 }
 
 measureSections();
+if (!nativeTimelines) motion.addEventListener('change', measureSections);
 window.addEventListener('scroll', updateHeader, {passive:true});
 window.addEventListener('resize', measureSections);
 window.addEventListener('pageshow', measureSections);

@@ -1,97 +1,82 @@
-// Content stays visible by default, including when a jump skips entire sections.
-export function startMotion(Reveal) {
+// Keep observing after the first reveal. A card can leave and return at either edge.
+export function startMotion() {
   if (!('IntersectionObserver' in window)) return;
-
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  if (motion.matches) document.documentElement.classList.add('motion-ready');
-  // Photo and phone panels already have their own scroll-linked transforms.
-  const pending = new Set(document.querySelectorAll([
-    '.bento > .card:not(.a-stats)', '.pill.label', '.work-info > .card', '.work-info > .links',
-    '.term', '.mini', '.story', '#about .tl-row', '.dark .intro', '.scard',
+  const cards = document.querySelectorAll([
+    '.bento > .card', '.work:not(#sync) .work-info > *', '.work:not(#sync) > .panel',
+    '.mini', '.story', '#about .tl-row', '.gallery-grid', '.dark .intro', '.scard',
     '.contact .cta', '.three > .card'
-  ].join(',')));
-  const active = new Set();
-  let lastY = window.scrollY;
-  let lastTime = performance.now();
-  let skipUntil = 0;
-  let initial = true;
+  ].join(','));
+  let observer;
+  let lastY, lastTime, margin;
+  let first = true;
 
-  // Ignore tiny deltas and bound the idle interval so a single page jump counts.
-  function trackSpeed({timeStamp}) {
+  function reveal(entries, source) {
+    if (source !== observer || !motion.matches) return;
     const y = window.scrollY;
-    const elapsed = Math.min(80, Math.max(8, timeStamp - lastTime));
-    if (Math.abs(y - lastY) > 1.65 * elapsed) {
-      skipUntil = timeStamp + 140;
-      dropPassed();
-      finishReveals();
-      stopWhenDone();
+    const now = entries[0].time;
+    const distance = y - lastY;
+    const fast = !first && Math.abs(distance) > 160 &&
+      (Math.abs(distance) > innerHeight || Math.abs(distance) > 3.5 * (now - lastTime));
+    const incoming = [];
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        incoming.push(entry);
+      } else {
+        const {target, boundingClientRect, rootBounds} = entry;
+        target.dataset.enter = boundingClientRect.top < (rootBounds?.top ?? innerHeight / 2) ? 'above' : 'below';
+      }
     }
-    lastTime = timeStamp;
+
+    // Use layout order, including the asymmetric first grid. Reverse row order on the way up.
+    incoming.sort((a,b) => {
+      const row = a.boundingClientRect.top - b.boundingClientRect.top;
+      return Math.abs(row) < 2 ? a.boundingClientRect.left - b.boundingClientRect.left :
+        (distance < 0 ? -row : row);
+    });
+    const budget = fast ? 100 : first ? 600 : 360;
+    const step = Math.min(fast ? 34 : 105, budget / Math.max(1, incoming.length - 1));
+    incoming.forEach(({target}, index) => {
+      target.style.setProperty('--lag', Math.round(index * step) + 'ms');
+      target.dataset.enter = fast ? 'quick' : 'show';
+    });
+    first = false;
+    lastTime = now;
     lastY = y;
   }
 
-  // A jump (tab click, deep link) moves rows from below the screen to above it without
-  // any intersection change, so no observer reports them. Forget those rows here.
-  function dropPassed() {
-    for (const item of pending) {
-      if (item.getBoundingClientRect().bottom > 0) continue;
-      observer.unobserve(item);
-      pending.delete(item);
+  function observe() {
+    const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const inset = innerHeight < 500 ? 32 : innerHeight < 720 ? 60 : 78;
+    const next = '-' + (header + Math.min(inset, 48)) + 'px 0px -' + inset + 'px';
+    if (observer && next === margin) return;
+    margin = next;
+    observer?.disconnect();
+    lastY = window.scrollY;
+    lastTime = performance.now();
+    observer = new IntersectionObserver(reveal, {rootMargin: margin});
+    for (const card of cards) {
+      // Start without an exit transition. Otherwise the initial reveal just
+      // reverses a one-frame fade and all the cards look visible at once.
+      if (first) card.dataset.enter = 'start';
+      observer.observe(card);
     }
   }
 
-  function finishReveals() {
-    if (!active.size) return;
-    for (const item of active) item.dataset.enter = 'done';
-    active.clear();
-    stopWhenDone();
-  }
-
-  function enter(entry, index = 0) {
-    const { target, isIntersecting, boundingClientRect, rootBounds } = entry;
-    // A dropped row can still be watched by the shared observer; never replay it.
-    if (!pending.has(target)) return observer.unobserve(target);
-    if (!isIntersecting && boundingClientRect.bottom > 0) return;
-    observer.unobserve(target);
-    pending.delete(target);
-    if (initial || !isIntersecting || !rootBounds || entry.time < skipUntil ||
-        boundingClientRect.top < rootBounds.height * .7 || target.matches(':focus-within')) return;
-    if (index) target.style.setProperty('--lag', Math.min(index * 30, 60) + 'ms');
-    target.dataset.enter = 'show';
-    active.add(target);
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    if (!motion.matches) return;
-    for (const entry of entries) enter(entry);
-    if (initial) dropPassed(); // a deep link starts below rows the shared observer skips
-    initial = false;
-    stopWhenDone();
-  }, {rootMargin:'0px 0px 12px'});
-
-  function stopWhenDone() {
-    if (!pending.size && !active.size) window.removeEventListener('scroll', trackSpeed);
-  }
-
-  document.addEventListener('animationend', event => {
-    if (event.animationName !== 'enter') return;
-    active.delete(event.target);
-    event.target.dataset.enter = 'done';
-    stopWhenDone();
-  });
-
   function syncMotion() {
-    if (!motion.matches) document.documentElement.classList.remove('motion-ready');
-    observer.disconnect();
-    window.removeEventListener('scroll', trackSpeed);
-    finishReveals();
-    if (!motion.matches || !pending.size) return;
-    initial = true;
-    lastY = window.scrollY;
-    window.addEventListener('scroll', trackSpeed, {passive:true});
-    for (const item of pending) {
-      if (item.matches('.tl-row')) Reveal(item, enter);
-      else observer.observe(item);
+    document.documentElement.classList.toggle('motion-ready', motion.matches);
+    if (motion.matches) {
+      first = true;
+      observe();
+      window.addEventListener('resize', observe);
+    } else {
+      window.removeEventListener('resize', observe);
+      observer?.disconnect();
+      observer = null;
+      for (const card of cards) {
+        delete card.dataset.enter;
+        card.style.removeProperty('--lag');
+      }
     }
   }
   motion.addEventListener('change', syncMotion);

@@ -49,18 +49,65 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
     const stage = document.createElement('div');
     track.className = 'sequence-track';
     stage.className = 'sequence-stage';
+    const info = panel.parentElement.querySelector(':scope > .work-info');
+    const card = info?.querySelector('.card');
+    const desc = card?.querySelector('.w-desc');
+    const list = desc?.querySelector('ul');
+    const meta = card?.querySelector('.w-meta');
+    const more = document.createElement('div');
+    more.className = 'sequence-more card';
+    const bullets = document.createElement('div');
+    bullets.className = 'w-desc sequence-bullets';
     const previews = [];
     const initial = still ? Math.floor(frameCount / 2) : 0;
     let active = false, disposed = false, loading = false;
     let start = 0, distance = 1, target = initial, drawn = -1, raf = 0;
     let original, detail, detailIndex = -1, detailTimer, releaseTimer;
     let nextSheet = 0, fetching = false, nativeSize = 0;
+    let progress = 0, zoomedAt = -1;
 
     function reserve() {
       if (track.isConnected) return;
-      panel.before(track);
+      (info || panel).before(track);
       track.append(stage);
+      if (info) stage.append(info);
       stage.append(panel);
+      fitPair();
+      layout?.observe(stage);
+      document.fonts?.ready.then(() => { if (!disposed) fitPair(); });
+    }
+
+    function restoreText() {
+      if (!more.isConnected) return;
+      if (list) desc.append(list);
+      card.append(desc, meta);
+      more.remove();
+    }
+
+    // A single sticky grid keeps the explanation and phones together. Fit the
+    // text on layout changes only. Extra details flow below it on small screens,
+    // so neither column needs its own scrollbar or a truncated paragraph.
+    function fitPair() {
+      if (!desc || !meta) return;
+      restoreText();
+      stage.classList.remove('compact');
+      const height = stage.clientHeight;
+      const stacked = getComputedStyle(stage).getPropertyValue('--stacked').trim() === '1';
+      const gap = parseFloat(getComputedStyle(stage).rowGap);
+      const space = stacked ? height - Math.min(stage.clientWidth, height * .46) - gap : height;
+      if (info.offsetHeight <= space) return;
+      stage.classList.add('compact');
+      if (info.offsetHeight <= space) return;
+      if (list) {
+        bullets.append(list);
+        more.append(bullets);
+      }
+      more.append(meta);
+      track.after(more);
+      if (info.offsetHeight > space) {
+        if (list) desc.append(list);
+        more.replaceChildren(desc, meta);
+      }
     }
 
     function schedule() {
@@ -70,6 +117,13 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
     function draw() {
       raf = 0;
       if (!nativeSize || !canvas.isConnected) return;
+      // Zoom the live pair independently of frame decoding. Never scale outside
+      // the fitted square, even on small screens or while reversing direction.
+      if (!still && zoomedAt !== progress) {
+        const ease = progress * progress * (3 - 2 * progress);
+        canvas.style.transform = 'scale(' + (1 - .1 * ease) + ')';
+        zoomedAt = progress;
+      }
       let i = target;
       // Use the closest decoded angle while the remaining sheets arrive.
       if (i !== initial && i !== detailIndex && !previews[i]) {
@@ -114,10 +168,13 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
 
     function onScroll() {
       const p = Math.max(0, Math.min(1, (scrollY - start) / distance));
+      if (p !== progress) {
+        progress = p;
+        schedule();
+      }
       const next = Math.min(frameCount - 1, Math.floor(p * frameCount));
       if (next === target) return;
       target = next;
-      schedule();
       clearTimeout(detailTimer);
       detailTimer = setTimeout(settle, 150);
     }
@@ -133,13 +190,8 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
         drawn = -1;
       }
       if (!still) {
-        start = track.getBoundingClientRect().top + scrollY;
+        start = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
         distance = Math.max(1, track.offsetHeight - stage.offsetHeight);
-        // Pin the project card beside the animation only if all of it, links included, fits.
-        const info = track.previousElementSibling;
-        if (info?.classList.contains('work-info')) {
-          info.toggleAttribute('data-pin', info.offsetHeight + 104 <= innerHeight);
-        }
         onScroll();
       }
       schedule();
@@ -165,6 +217,7 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       });
     }
 
+    const layout = 'ResizeObserver' in window ? new ResizeObserver(fitPair) : null;
     const resize = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
     function activate() {
       if (still) panel.classList.add('sequence-still');
@@ -202,8 +255,9 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
       near.disconnect();
       pause();
       clearTimeout(releaseTimer);
-      track.previousElementSibling?.removeAttribute('data-pin');
-      if (track.isConnected) track.replaceWith(panel);
+      layout?.disconnect();
+      restoreText();
+      if (track.isConnected) track.replaceWith(...stage.children);
       canvas.remove();
       panel.classList.remove('sequence-live', 'sequence-still');
     }

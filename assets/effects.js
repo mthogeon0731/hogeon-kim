@@ -65,11 +65,7 @@ function CountUp(stats) {
   }, {once: true});
 }
 
-function Reveal(item, enter) {
-  useInView(item, {threshold: 0, once: true}, (index, entry) => enter(entry, index));
-}
-
-startMotion(Reveal);
+startMotion();
 if (!reduced.matches && 'IntersectionObserver' in window) {
   document.querySelectorAll('.hero-txt .highlight').forEach(Highlight);
   document.querySelectorAll('.a-stats .stats').forEach(CountUp);

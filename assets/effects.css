@@ -28,11 +28,4 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .highlight.is-waiting { background-size: 0% 40%; }
   .highlight.is-drawing { transition: background-size 1s ease-out .3s; }
-
-  /* Never hide a row to wait for an observer or a long stagger. */
-  .tl-row[data-enter="show"] {
-    --lift: 8px;
-    --enter-opacity: .62;
-    animation-duration: .26s;
-  }
 }
