@@ -1,6 +1,6 @@
 /* One sticky box and one scroll interval for both halves of the project. */
 .sequence-track {
-  --inset: 84px;
+  --inset: var(--header-inset);
   --room: calc(100vh - var(--inset) - var(--gap));
   --travel: 150vh;
   grid-column: 1 / -1;
@@ -33,6 +33,8 @@
   grid-template-columns: repeat(2,minmax(0,1fr));
 }
 .sequence-stage .w-meta { grid-template-columns: 1fr 1.55fr; }
+.sequence-stage .w-title:only-child { flex: 1 0 auto; border-bottom: 0; }
+.sequence-stage .w-title p, .sequence-stage .lnk-film .nm { text-wrap: balance; }
 .sequence-stage .w-desc { line-height: 1.68; }
 .sequence-stage.compact .work-info { gap: 10px; }
 .compact .w-title { padding: 12px 16px; gap: 12px; }
@@ -45,6 +47,7 @@
 .compact .w-meta div { padding: 9px 16px; line-height: 1.45; }
 .compact .lnk { min-height: 44px; padding: 6px 12px; font-size: 14px; }
 .sequence-more { grid-column: 1 / -1; }
+.sequence-more > .links { padding: 12px; border-bottom: 1px solid var(--line); }
 .sequence-bullets ul, .sequence-bullets li:first-child { margin-top: 0; }
 .sequence-more .w-meta { grid-template-columns: 1fr 1.55fr; }
 .sequence-stage .panel[data-sequence] {
@@ -80,12 +83,11 @@
   .sequence-stage { grid-template-columns: minmax(0,49fr) minmax(0,51fr); }
 }
 @media (max-width: 700px) {
-  .sequence-track { --inset: 128px; }
   .sequence-stage .lnk { padding-inline: 10px; gap: 4px; }
   .sequence-stage .lnk .ar { width: 20px; }
   .sequence-stage .lnk .nm { gap: 6px; }
 }
-@media (max-width: 760px) and (min-height: 501px), (max-width: 580px) {
+@media (max-width: 760px) and (min-height: 501px), (max-width: 479px) {
   .sequence-stage {
     --stacked: 1;
     grid-template-columns: minmax(0,1fr);
@@ -94,8 +96,10 @@
   }
   .sequence-stage .work-info { min-height: 0; }
 }
-@media (max-height: 480px) {
+@media (max-height: 500px) {
+  .sequence-stage .links { gap: 6px; }
+  .sequence-stage .links:lang(en) { grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); }
   .sequence-stage .w-title { padding: 8px 10px; gap: 8px; }
   .sequence-stage .w-title img { width: 38px; height: 38px; }
-  .sequence-stage .lnk { padding: 5px 8px; gap: 4px; font-size: 13px; }
+  .sequence-stage .lnk { padding: 5px 8px; gap: 4px; font-size: 13px; line-height: 1.3; }
 }

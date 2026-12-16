@@ -54,6 +54,7 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
     const desc = card?.querySelector('.w-desc');
     const list = desc?.querySelector('ul');
     const meta = card?.querySelector('.w-meta');
+    const links = info?.querySelector('.links');
     const more = document.createElement('div');
     more.className = 'sequence-more card';
     const bullets = document.createElement('div');
@@ -79,6 +80,7 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
 
     function restoreText() {
       if (!more.isConnected) return;
+      if (links?.parentElement === more) info.append(links);
       if (list) desc.append(list);
       card.append(desc, meta);
       more.remove();
@@ -108,6 +110,9 @@ export function ScrollSequence(panel, { framesPath, frameCount, ext, pad, alt })
         if (list) desc.append(list);
         more.replaceChildren(desc, meta);
       }
+      // In a very short window, keep the title and phones together and let
+      // the actions flow before the remaining copy, outside the sticky area.
+      if (links && info.offsetHeight > space) more.prepend(links);
     }
 
     function schedule() {

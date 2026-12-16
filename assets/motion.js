@@ -34,10 +34,10 @@ export function startMotion() {
       return Math.abs(row) < 2 ? a.boundingClientRect.left - b.boundingClientRect.left :
         (distance < 0 ? -row : row);
     });
-    const budget = fast ? 100 : first ? 600 : 360;
-    const step = Math.min(fast ? 34 : 105, budget / Math.max(1, incoming.length - 1));
+    const budget = first ? 380 : 210;
+    const step = Math.min(65, budget / Math.max(1, incoming.length - 1));
     incoming.forEach(({target}, index) => {
-      target.style.setProperty('--lag', Math.round(index * step) + 'ms');
+      if (!fast) target.style.setProperty('--lag', Math.round(index * step) + 'ms');
       target.dataset.enter = fast ? 'quick' : 'show';
     });
     first = false;

@@ -121,13 +121,24 @@ header .section-nav a:focus-visible {
   transition: none;
 }
 
-@media (max-width: 700px) {
+/* Keep a single row on short landscape screens so the project stays in view. */
+@media (min-width: 540px) and (max-width: 700px) and (max-height: 500px) {
+  html { --header-inset: 68px; }
+  header { --bar-height: 60px; }
+  header .wrap { gap: 10px; }
+  header .brand img { width: clamp(100px,19vw,128px); }
+  .section-nav { width: min(100%,420px); min-width: 0; }
+  header .section-nav a { font-size: clamp(11.5px,2.1vw,13px); padding-inline: 1px; }
+}
+
+@media (max-width: 700px) and (min-height: 501px), (max-width: 539px) {
   html {
-    scroll-padding-top: 128px;
+    --header-inset: 128px;
   }
 
   header {
     --bar-height: 60px;
+    --tabs-height: 60px;
     box-shadow: none;
   }
 

@@ -15,10 +15,10 @@
   /* Move out towards the nearest edge. Reversing a scroll reverses the
      current transition, without starting a new animation from zero. */
   [data-enter] {
-    --lift: 38px;
-    --rest-scale: .976;
+    --lift: 26px;
+    --rest-scale: .985;
     transform-origin: top center;
-    transition: opacity .26s ease-in, transform .34s ease-in;
+    transition: opacity .18s ease-in, transform .24s ease-in;
   }
   [data-enter="start"] { transition: none; }
   [data-enter="start"], [data-enter="above"], [data-enter="below"] {
@@ -30,12 +30,14 @@
     transform: translateY(calc(-1 * var(--lift))) scale(var(--rest-scale));
   }
   [data-enter="show"] {
-    transition: opacity .46s ease-out var(--lag), transform .67s var(--settle) var(--lag);
+    transition: opacity .34s ease-out var(--lag), transform .54s var(--settle) var(--lag);
   }
+  /* A quick pass should expose the text immediately, without a queue of lifts. */
   [data-enter="quick"] {
-    transition: opacity .16s ease-out var(--lag), transform .22s var(--settle) var(--lag);
+    transition: opacity .14s ease-out;
   }
-  :is(.tl-row,.links,.intro)[data-enter] { --lift: 20px; --rest-scale: 1; }
+  :is(.tl-row,.links,.intro)[data-enter] { --lift: 14px; --rest-scale: 1; }
+  .tl-row[data-enter="show"] { transition-duration: .22s, .32s; }
   /* Keep the final reveal from extending the document while the cards are low. */
   .contact .three { overflow: clip; overflow-clip-margin: 6px; }
   [data-enter]:focus-within {
@@ -54,17 +56,14 @@
   header::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
+    inset: auto 0 calc(-1 * var(--tabs-height, 0px));
     height: 2px;
     background: linear-gradient(90deg, var(--accent), var(--brass));
     transform-origin: left;
     transform: scaleX(var(--read, 0));
     pointer-events: none;
   }
-  @media (max-width: 700px) {
-    header::after { bottom: -60px; }
-    header[data-at-top]::after { opacity: 0; }
-  }
+  header[data-at-top]::after { opacity: 0; }
   @supports not ((animation-timeline: view()) and (animation-range: cover 5% cover 45%)) {
     .sync-graph { scale: var(--zoom, 1); }
     .phones img:first-child { --shift: 78%; --turn: 7deg; }

@@ -142,7 +142,8 @@ html[lang="en"] .hero-txt h1 {
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .btn .ar,.lnk .ar { transition: transform .22s ease; }
   .btn:hover .ar { transform: translateY(3px); }
-  .lnk:hover .ar { transform: translate(2px,-2px); }
+  .lnk[target="_blank"]:hover .ar { transform: translate(2px,-2px); }
+  .lnk[href^="#"]:hover .ar { transform: translateY(-2px); }
 }
 
 .lnk,.tag,.tl-row .k {
