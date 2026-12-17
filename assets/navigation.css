@@ -55,7 +55,7 @@ header .lang:hover {
   width: 434px;
   padding: 3px;
   background: #f0f3f5;
-  border-radius: 28px;
+  border-radius: var(--r);
 }
 
 .section-nav::before {
@@ -63,7 +63,7 @@ header .lang:hover {
   position: absolute;
   inset: 3px auto 3px 3px;
   width: calc((100% - 6px) / var(--tab-count));
-  border-radius: inherit;
+  border-radius: var(--r-control);
   background: var(--ink);
   opacity: 0;
   transform: translateX(calc(var(--active-tab, 0) * 100%));
@@ -81,7 +81,7 @@ header .section-nav a {
   padding: 0 4px;
   background: transparent;
   border: none;
-  border-radius: inherit;
+  border-radius: var(--r-control);
   color: var(--ink-2);
   font-weight: 550;
   letter-spacing: -.01em;
@@ -174,7 +174,6 @@ header .section-nav a:focus-visible {
     right: 0;
     width: auto;
     margin: 0 14px;
-    border-radius: 25px;
   }
 
   header .section-nav a {
