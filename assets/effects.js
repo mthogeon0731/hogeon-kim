@@ -65,8 +65,9 @@ function CountUp(stats) {
   }, {once: true});
 }
 
-startMotion();
-if (!reduced.matches && 'IntersectionObserver' in window) {
+function startEffects() {
+  startMotion();
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
   document.querySelectorAll('.hero-txt .highlight').forEach(Highlight);
   document.querySelectorAll('.a-stats .stats').forEach(CountUp);
 
@@ -77,3 +78,8 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
     }
   }, {once: true});
 }
+
+// Let the first cards arrive as the terminal clears, including on an early skip.
+const opening = document.querySelector('.cli-intro:not(.is-leaving)');
+if (opening) opening.addEventListener('introend', startEffects, {once: true});
+else startEffects();

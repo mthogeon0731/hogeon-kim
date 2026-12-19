@@ -72,7 +72,11 @@ function updateHeader() {
 }
 
 measureSections();
-if (!nativeTimelines) motion.addEventListener('change', measureSections);
+if (!nativeTimelines) {
+  motion.addEventListener('change', measureSections);
+  // Recheck the graph if a font or image loaded while the grid was scaled.
+  window.addEventListener('introsettled', measureSections, {once:true});
+}
 window.addEventListener('scroll', updateHeader, {passive:true});
 window.addEventListener('resize', measureSections);
 window.addEventListener('pageshow', measureSections);
