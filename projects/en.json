@@ -1,0 +1,434 @@
+{
+  "sync": {
+    "summary": "An AI calendar that places your next plans using the ratings and notes you left on past ones",
+    "facts": [
+      {
+        "label": "Status",
+        "value": "Web prototype"
+      },
+      {
+        "label": "Web version since",
+        "value": "2026.04"
+      },
+      {
+        "label": "Stack",
+        "value": "Next.js · FastAPI · Supabase · OpenAI"
+      },
+      {
+        "label": "Tests",
+        "value": "239 automated tests (226 backend · 13 frontend)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A calendar that only keeps the time",
+        "paragraphs": [
+          "Open a calendar and it tells you when you did what. It doesn't tell you how that time went, and that was the part I was more curious about. I need to know which days were good before I can move the next one in that direction. I first tried writing the code on Colab during my military service; what's in the repository now is the web prototype I've been building since April 2026."
+        ]
+      },
+      {
+        "heading": "Why the rating stays manual",
+        "paragraphs": [
+          "When an event ends, I leave a star rating in half-point steps and a one-line reflection. I chose not to fill these in automatically, because I believe those few seconds of looking back are something a person should do themselves. For the day as a whole, I look back by dragging the order I actually lived into the order I wish I had.",
+          "As records pile up, code counts which kinds of events got high ratings at which times of day. Events from yesterday that have no rating are treated as unfinished and suggested again today, in the time slot where that kind of event has rated well. The AI picks the hour from those counts, and I decide whether to accept it or change it."
+        ]
+      },
+      {
+        "heading": "Keeping other people's days out of sight",
+        "paragraphs": [
+          "This service holds a person's entire day, so it reads who a record belongs to only from the login token, never from a value written in the request. Queries that read or change events carry that ID as a condition. The 239 automated tests are the total, covering memory, suggestions, and event flows as well; access checks are one part of them. I haven't yet measured whether these records actually make a day better."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "40-second intro film",
+        "href": "/assets/sync-intro.mp4"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/mthogeon0731/SYNC"
+      },
+      {
+        "label": "SYNC intro site",
+        "href": "https://mthogeon0731.github.io/sync-site/"
+      }
+    ]
+  },
+  "tim": {
+    "summary": "In round 8, Bayesian optimization led us to a mix with nearly the same thermal conductivity as our reference sample and 48% lower viscosity.",
+    "facts": [
+      {
+        "label": "Period",
+        "value": "2026.06 – 12"
+      },
+      {
+        "label": "Award",
+        "value": "Gold Award, Sogang University Capstone Design Competition (team of 3)"
+      },
+      {
+        "label": "My part",
+        "value": "All code (formulation recommendation · image analysis)"
+      },
+      {
+        "label": "Material",
+        "value": "Alumina / PDMS"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What happened when we added more alumina",
+        "paragraphs": [
+          "A thermal interface material (TIM) fills the gap between a chip and its heat sink so heat can cross it. Our team made ours by mixing alumina powder into PDMS, a silicone-based polymer. The more alumina we added, the better it conducted heat, but it turned stiff like dough and couldn't be spread. We also had only so many experiments we could run."
+        ]
+      },
+      {
+        "heading": "What the model learns from the physics equations",
+        "paragraphs": [
+          "Bayesian optimization is a way to choose the next formulation to try from the results so far. We built the measurement jig, mixed the samples and took the micrographs as a team. I wrote all of the code, starting in June. Existing physics equations for thermal conductivity and viscosity make the first guess, and a statistical model learns only how far that guess is off. With so few experiments, I limited what the model had to learn to the part the equations get wrong."
+        ]
+      },
+      {
+        "heading": "A number that doesn't exist before mixing",
+        "paragraphs": [
+          "From microscope images I read how evenly the particles were spread, as a single number. The image is divided into an 8×8 grid, and the number describes how much the particle-covered area varies from cell to cell. At first the code decided on its own whether the particles were bright or dark, but it got 9 of 13 real images wrong, so I changed it to take that as an explicit setting.",
+          "But an image can only be taken after a batch is made, so when the next formulation is being recommended, that batch's dispersion is unknown. The recommendation therefore uses a dispersion value predicted from past records, uncertainty included, and once the batch exists the model is retrained on the value read from its image."
+        ]
+      },
+      {
+        "heading": "The question still open",
+        "paragraphs": [
+          "The comparison between recommending with and without dispersion was run only once. So I don't claim that dispersion information reduces the number of experiments."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Formulation code",
+        "href": "https://github.com/mthogeon0731/formulation-bo"
+      },
+      {
+        "label": "Image analysis code",
+        "href": "https://github.com/mthogeon0731/dcv-vision"
+      },
+      {
+        "label": "BO Lab · App Store",
+        "href": "https://apps.apple.com/kr/app/bo-lab/id6800664866"
+      }
+    ]
+  },
+  "eecl": {
+    "summary": "A bilingual lab homepage the lab can update itself, with a publication list filled in from pasted DOIs",
+    "facts": [
+      {
+        "label": "Lab",
+        "value": "EECL, Chemical and Biomolecular Engineering, Sogang University"
+      },
+      {
+        "label": "Status",
+        "value": "Open as a review draft"
+      },
+      {
+        "label": "Period",
+        "value": "2026.11 – 12"
+      },
+      {
+        "label": "Stack",
+        "value": "Next.js · Supabase · Crossref"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The lab had to be able to edit it themselves",
+        "paragraphs": [
+          "This is the homepage of the Electrochemical Energy Conversion Laboratory (EECL, Prof. Heejong Shin) in the Department of Chemical and Biomolecular Engineering at Sogang University. The lab needed to post and edit its own content without going through the person who built the site, and to list every publication by year. I built the English and Korean pages with the same structure."
+        ]
+      },
+      {
+        "heading": "One DOI per line, one paper per DOI",
+        "paragraphs": [
+          "To add papers, you paste DOIs, one per line. The site looks each one up in Crossref, a public bibliographic database, pulls in the title, authors, journal, year, volume, and pages, and shows a preview; you save after checking it. For a DOI that is already registered, it fills in only the empty fields, so anything corrected by hand is not overwritten."
+        ]
+      },
+      {
+        "heading": "Members and news",
+        "paragraphs": [
+          "When a member graduates, the record is switched to alumni and moves to the Alumni page instead of being deleted. News posts are written separately in Korean and English, and if one side is empty the other language is shown. Editing requires an admin account. The site is currently open as a review draft, and I left a written admin guide along with a password-reset procedure."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Lab site (Korean)",
+        "href": "https://shin-lab-sites.vercel.app/ko"
+      }
+    ]
+  },
+  "clockout": {
+    "summary": "A button app where people who want to go home push the same number up, all over the world",
+    "facts": [
+      {
+        "label": "Launched",
+        "value": "2026.05 App Store"
+      },
+      {
+        "label": "Stack",
+        "value": "React Native · Supabase · OpenAI"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "One number the whole world pushes up",
+        "paragraphs": [
+          "We've all silently screamed “I want to go home” at least once. Press the button when that happens, and a single number shared by the whole world goes up. There's a country ranking too, so you can see which country has pressed the most."
+        ]
+      },
+      {
+        "heading": "It doesn't save every press",
+        "paragraphs": [
+          "Even when one person taps over and over, the app doesn't write to the server on every tap. The phone sends the count it has collected over two seconds in one go, and the server adds that amount to the counter. The number on screen travels separately over a realtime channel so it doesn't have to wait for the save. I haven't run a load test, though, so I can't put a number on how it holds up when a crowd arrives."
+        ]
+      },
+      {
+        "heading": "The order of checks before a line goes up",
+        "paragraphs": [
+          "I also built a megaphone that puts one person's line on everyone's screen for up to five minutes. A message goes through the cheap checks first, in the order of length, blocked devices, and banned words, and only at the end is the AI asked. The standard is to let grumbling about a boss through and reject real names and hate speech, but I have no records to confirm how well it actually filters."
+        ]
+      },
+      {
+        "heading": "The admin permission I got wrong",
+        "paragraphs": [
+          "Rereading the code, I found that I had shipped the app with a flawed admin permission check. I moved the check to the server side and rebuilt it, then wrote up in the repository what had been wrong and which limits remain."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "App Store",
+        "href": "https://apps.apple.com/kr/app/id6768991274"
+      },
+      {
+        "label": "Code and design notes (GitHub)",
+        "href": "https://github.com/mthogeon0731/CLOCK-OUT"
+      }
+    ]
+  },
+  "podo": {
+    "summary": "An app that takes a plan stuck at “When's everyone free?” from an invite code to a confirmed date",
+    "facts": [
+      {
+        "label": "Launched",
+        "value": "2026.05 App Store"
+      },
+      {
+        "label": "Stack",
+        "value": "React Native · Expo · Supabase"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The screen that comes after “When's everyone free?”",
+        "paragraphs": [
+          "Ask the group chat “When's everyone free?” and all you get back is “Any time on the weekend,” until the plan quietly fizzles out. PODO moves that conversation into screens that run from the invite to the confirmation. Create a group and you get a six-character invite code; whoever receives it only has to type it in to join."
+        ]
+      },
+      {
+        "heading": "Paint the hours you can make, and three windows remain",
+        "paragraphs": [
+          "When you create a meetup, you first choose how to decide. In free coordination, each person taps the days they can make on a calendar, then paints one-hour cells from 8 a.m. to midnight for each day. The app counts how many people are free at each date and hour, merges consecutive cells with the same headcount into one window, and shows the three windows with the most overlap on a podium.",
+          "There is a second way. In candidate voting, the creator proposes two or three dates and everyone else answers O or X for each one. There can be at most three candidates, and one person can't cast two votes on the same candidate. Both rules are enforced in the database, not only on the screen."
+        ]
+      },
+      {
+        "heading": "Until the confirmation is visible",
+        "paragraphs": [
+          "Nicknames show who hasn't answered yet, and the confirm area opens only after everyone has. Accept the top-ranked date, write in the place, and a card with the date, place, and attendees appears on the others' screens right away. The first update after launch added blocking and reporting; the next one added a calendar of confirmed meetups and push notifications."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "App Store",
+        "href": "https://apps.apple.com/kr/app/id6768158603"
+      },
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/mthogeon0731/PODO"
+      }
+    ]
+  },
+  "blocksite": {
+    "summary": "A prototype where lab members who don't code build a homepage by dragging blocks into place",
+    "facts": [
+      {
+        "label": "Period",
+        "value": "2026.11"
+      },
+      {
+        "label": "Status",
+        "value": "Prototype"
+      },
+      {
+        "label": "Stack",
+        "value": "Next.js · Supabase"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What got finished in two days",
+        "paragraphs": [
+          "This is a prototype I built in two days to make a startup competition deadline. I worked out the plan the evening before and committed the code over the following day. You drag six kinds of blocks (navigation, profile, text, publications, notices, photos) onto a 48-column grid and resize them, and the live preview and the public page show the same layout.",
+          "I implemented the drag-and-drop myself, without an external library. Payment is a mock screen, and deploy, domain connection, and export exist only as buttons. There are no real users or operating records."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/mthogeon0731/blocksite"
+      }
+    ]
+  },
+  "bolab": {
+    "summary": "A lab notebook app where a formulation team checks past runs, logs measurements, and gets the next condition",
+    "facts": [
+      {
+        "label": "Released",
+        "value": "2026.08 App Store"
+      },
+      {
+        "label": "Stack",
+        "value": "Expo (React Native) · FastAPI · Supabase"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Three things we kept repeating in the lab",
+        "paragraphs": [
+          "Formulation experiments repeat the same sequence. You look up how the last batch went, write down what you just measured, and decide what to make next. I built this app so my teammates and I could do all three in one place. Join a team with a six-character invite code and you see the same experiment session together."
+        ]
+      },
+      {
+        "heading": "The save button is the next experiment",
+        "paragraphs": [
+          "You start by filling in the results of 15 initial batches. After that, each round you enter the filler fraction, thickness, viscosity, and thermal conductivity, tap “Save result and get next recommendation,” and a card shows the fraction to make next along with predicted values. A batch that failed while being made is kept and recorded as a failure, not deleted.",
+          "The app handles the records and the screens; the calculation that chooses the next condition runs on a server. If you upload a microscope image, the server returns a dispersion number and does not store the image. The research itself and its limits are written up separately on the TIM formulation page."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "App Store",
+        "href": "https://apps.apple.com/kr/app/bo-lab/id6800664866"
+      },
+      {
+        "label": "Read the TIM formulation study",
+        "href": "/en/portfolio/tim/"
+      }
+    ]
+  },
+  "molecule": {
+    "summary": "A study-group project comparing models that predict melting points from structure, and examining where they fail",
+    "facts": [
+      {
+        "label": "Period",
+        "value": "2026.11"
+      },
+      {
+        "label": "Data",
+        "value": "19,945 molecules (68–790 K)"
+      },
+      {
+        "label": "Tools",
+        "value": "RDKit · XGBoost · PyTorch(GIN) · SHAP"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Two exams for the same models",
+        "paragraphs": [
+          "The problem my team was given in a machine learning study group was to predict a molecule's melting point from its structure alone. On a 5,000-molecule sample, I first ran every combination of two ways to turn a molecule into numbers and six models, then added a graph neural network (GIN) and wrote up all seven models in a 34-page set of notes.",
+          "I set two kinds of exam. A random split asks how well a model does when it has already seen molecules with similar skeletons; a split with no shared skeletons asks whether it still works on kinds of molecules it has never seen. In all twelve combinations, the error was larger on the second exam."
+        ]
+      },
+      {
+        "heading": "Asking AI for rules, not answers",
+        "paragraphs": [
+          "After widening the data to all 19,945 molecules, I tried to bring the error down. Asking an AI model for the melting point directly showed no evidence of beating the existing model, and it also risked answering well-known molecules from memory, so I dropped it.",
+          "So I had the AI propose only structural rules, such as symmetry and flexibility, which were computed in RDKit code and added to the model's inputs. The error fell by about 1 K, which is small, but on both splits the bootstrap 95% interval for the difference stayed clear of zero."
+        ]
+      },
+      {
+        "heading": "The distance left to 10 K",
+        "paragraphs": [
+          "The target was 10 K, and even the weighted ensemble fell well short. On the random split, molecules above 550 K were predicted about 50 K too low on average and those below 250 K too high, so both ends get pulled toward the middle. The code stays private because the study group's materials are bundled with it."
+        ]
+      }
+    ],
+    "links": []
+  },
+  "osc": {
+    "summary": "A guide site where students check a workshop's time and place and add it to their calendar",
+    "facts": [
+      {
+        "label": "Period",
+        "value": "2026.11"
+      },
+      {
+        "label": "My part",
+        "value": "Building the site"
+      },
+      {
+        "label": "Stack",
+        "value": "HTML · CSS · JS"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A page made on the day of the event",
+        "paragraphs": [
+          "I built this site as a campus lead to give students the workshop schedule of OpenAI Student Collective at Sogang. It is not a service made by OpenAI. I made it on the afternoon of November 2, 2026, the day the second workshop started at 6 p.m. The home screen recalculates the time left until the start every second, and one button adds the event to Google Calendar or downloads an .ics file.",
+          "The event time is written in one place, and the date display, countdown, and calendar file are all generated from it. I wrote it with no framework or external packages, starting from a design draft and some code from the workshop repository."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang"
+      }
+    ]
+  },
+  "attendance": {
+    "summary": "A tool for a writing-center TA: paste absent students' IDs and get attendance files and a notice",
+    "facts": [
+      {
+        "label": "TA since",
+        "value": "2026.09"
+      },
+      {
+        "label": "Program written",
+        "value": "2026.12"
+      },
+      {
+        "label": "Stack",
+        "value": "Python · Excel · Google Sheets"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The hour or two after class",
+        "paragraphs": [
+          "After every class, the writing-center attendance TA made a new Excel file for the date, pasted in the survey responses, marked absent students one by one, and wrote an absence notice. That took an hour or two each time. At the end of the semester I moved those steps into a program. Paste in the absent students' IDs, press a button, and it produces the attendance workbook, the survey workbook, and the notice text.",
+          "If even one ID doesn't match the roster, it stops without creating any file. For the next TA, I wrote a manual that runs from the first day after handover through preparing a new semester and troubleshooting. I haven't yet measured how much time it actually saves."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "href": "https://github.com/mthogeon0731/attendance-helper"
+      }
+    ]
+  }
+}

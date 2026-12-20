@@ -42,7 +42,7 @@
       <img src="../assets/logos/hogeon-kim.svg" width="172" height="40" alt="Hogeon Kim">
     </a>
     <nav class="section-nav" aria-label="Sections">
-      <a class="pill" href="#work">Work</a>
+      <a class="pill" href="portfolio/" data-section="work">Portfolio</a>
       <a class="pill" href="#about">Activities</a>
       <a class="pill" href="#gallery">Gallery</a>
       <a class="pill" href="#strengths">Strengths</a>
@@ -68,7 +68,7 @@
     <div class="card-h">About</div>
     <div class="card-b">
       <p>If something looks fun, I give it a try. Once I get curious, I can’t let it go until I’ve built it myself. That’s how I ended up shipping three apps and running workshops. Right now I’m making SYNC, a calendar that finds the happiness hidden in your day. I still don’t really know where happiness lives. So I’m out looking for it.</p>
-      <a class="btn" href="#work">Explore my work<span class="ar" aria-hidden="true">↘</span></a>
+      <a class="btn" href="portfolio/">Explore my work<img src="../assets/portfolio/ArrowRight.svg" width="22" height="22" alt=""></a>
     </div>
   </div>
 
@@ -178,19 +178,19 @@
     <div class="panel photo" data-sequence="sync"><img src="../assets/sync-happy.webp" alt="SYNC app showing a day’s log and a weekly happiness score" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
   </div>
 
-  <div class="work">
+  <div class="work" id="tim">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="../assets/apps/bolab.png" alt="BO Lab icon"><div><h3>Exploring TIM formulations with Bayesian optimization</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
         <div class="w-desc">
-          To get heat out of a material, you pack it with alumina, and then it turns stiff like dough and won’t spread. We could only afford so many experiments, too. So I let physics equations make the first guess and had the model learn only how far that guess was off. I also measured how evenly the particles were spread in microscope photos, turned that into a number, and fed it in.
+          More alumina helped our thermal interface material conduct heat, but it made the paste too stiff to spread evenly. We built the measurement jig, mixed the samples and took the micrographs as a team. Starting in June, I wrote all the code for formulation recommendations and image analysis.
           <ul>
-            <li>Once that number went in, the thermal conductivity predictions started landing much closer. The error dropped from 0.142 to 0.052 (cross-validated RMSE).</li>
-            <li>The recipe from the eighth round came close to the best early recipe on thermal conductivity (1.218 W/m·K) at about half the viscosity (63.6 Pa·s).</li>
-                      </ul>
-          <p class="lim">To be honest, we only ran this once. Before mixing, the error fell by 21%, but that difference wasn’t statistically significant (p = 0.23). So I don’t claim it saved any experiments.</p>
+            <li>Round 8 nearly matched the apparent thermal conductivity of the most conductive of our 15 initial samples (1.218 vs. 1.215 W/(m·K)) at 48% lower viscosity (63.6 vs. 122.9 Pa·s).</li>
+            <li>Adding dispersion measured from micrographs cut the cross-validated prediction error for thermal conductivity by 63.4% (RMSE fell from 0.142 to 0.052 W/(m·K)).</li>
+          </ul>
+          <p class="lim">Before mixing, we had to estimate dispersion. Across 10 rounds, mean absolute error fell by about 21%. The difference was not statistically significant (p = 0.23).</p>
         </div>
-        <div class="w-meta"><div><span>Period</span>2026.06 – 12</div><div><span>Award</span>Capstone Design gold award (team of 3)</div></div>
+        <div class="w-meta"><div><span>Period</span>2026.06 – 12</div><div><span>Award</span>Gold Award, Sogang University Capstone Design Competition (team of 3)</div></div>
       </div>
       <div class="links">
         <a class="lnk" href="https://github.com/mthogeon0731/formulation-bo" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">formulation-bo</span><span class="ar" aria-hidden="true">↗</span></a>
@@ -204,67 +204,7 @@
     </div>
   </div>
 
-  <div class="work">
-    <div class="work-info">
-      <div class="card">
-        <div class="w-title"><img src="../assets/logos/pytorch.svg" alt="" style="object-fit:contain;padding:14px"><div><h3>Machine learning study</h3><p>Predicting melting points from molecular structure</p></div></div>
-        <div class="w-desc">
-          Can you tell a molecule’s melting point just from its structure? That was the problem my team was given in a study group. Melting point data is noisy, which makes it a tricky property to predict. I studied seven models one by one, wrote a 34-page set of notes, and dug into exactly where each model went wrong.
-          <ul>
-            <li>I tried every combination of two ways to turn molecules into numbers, six models, and two ways to split the data, then compared them with a graph neural network (GIN).</li>
-            <li>I used SHAP to see what the models were paying attention to, and pulled out the molecules and temperature ranges they badly missed to figure out why.</li>
-            <li>When I had AI only suggest structural rules and wrote the actual calculations in RDKit, the error dropped meaningfully. Asking AI to guess the melting point directly made things worse.</li>
-          </ul>
-          <p class="lim">I fell well short of the 10 K target we’d set. Predictions for very high or very low melting points still drift toward the average. The code stays private because it includes the study group’s materials.</p>
-        </div>
-        <div class="w-meta"><div><span>Period</span>2026.11</div><div><span>Tools</span>RDKit · XGBoost · PyTorch(GIN) · SHAP</div></div>
-      </div>
-    </div>
-    <div class="panel p-ml">
-      <span class="badge">ML STUDY · melting point prediction</span>
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-        <div class="term-body">
-          <div><span class="cmd">$</span> predict --target melting_point</div>
-          <div class="mut">data   19,945 molecules · 68–790 K</div>
-          <div class="mut">metric test MAE (K) · lower is better</div>
-          <table>
-            <tr><th>model</th><th>random</th><th>scaffold</th></tr>
-            <tr><td>Course baseline (XGBoost)</td><td>27.50</td><td>35.85</td></tr>
-            <tr><td>+ structural rules suggested by AI</td><td>26.51</td><td>34.92</td></tr>
-            <tr class="best"><td>Weighted ensemble (GBDT + GIN)</td><td>24.75</td><td>33.65</td></tr>
-          </table>
-          <p class="foot">All three rows use the same 1,995 test molecules. Both models below beat the baseline on both splits (bootstrap 95% interval).</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="work">
-    <div class="work-info">
-      <div class="card">
-        <div class="w-title"><img src="../assets/apps/clockout.png" alt="CLOCK OUT icon"><div><h3>CLOCK OUT.exe (퇴근)</h3><p>Everyone who wants to go home, pressing one button together</p></div></div>
-        <div class="w-desc">
-          We’ve all silently screamed “I want to go home” at least once. This app lets people all over the world press one button for that feeling, together. With the megaphone, one person’s line shows up on everyone’s screen for five minutes.
-          <ul>
-            <li>Grumbling about the boss is fine, but not a single real name or hateful line can slip through. Cheap checks run first, one after another, and AI only gets asked at the very end.</li>
-            <li>Even when clicks pour in all at once, none of them get lost. The phone batches them up and the server adds them in one go.</li>
-            <li>I found and fixed a mistake I’d made in admin permissions, and wrote the whole thing up instead of hiding it.</li>
-          </ul>
-        </div>
-        <div class="w-meta"><div><span>Launched</span>2026.05 App Store</div><div><span>Stack</span>React Native · Supabase · OpenAI</div></div>
-      </div>
-      <div class="links">
-        <a class="lnk" href="https://apps.apple.com/kr/app/id6768991274" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/appstore.svg" alt="">App Store</span><span class="ar" aria-hidden="true">↗</span></a>
-        <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code and design notes</span><span class="ar" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div class="panel p-coral"><span class="badge">CLOCK OUT · one counter the whole world presses</span>
-      <div class="phones"><img src="../assets/shots/clock-2.jpg" alt="CLOCK OUT screen 1" decoding="async" fetchpriority="low"><img src="../assets/shots/clock-1.jpg" alt="CLOCK OUT screen 2" decoding="async" fetchpriority="low"><img src="../assets/shots/clock-3.jpg" alt="CLOCK OUT screen 3" decoding="async" fetchpriority="low"></div>
-    </div>
-  </div>
-
-  <div class="work">
+  <div class="work" id="podo">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="../assets/apps/podo.png" alt="PODO icon"><div><h3>PODO</h3><p>So, when are we meeting?</p></div></div>
@@ -288,11 +228,14 @@
     </div>
   </div>
 
-  <div class="trio">
-    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>Drag and drop blocks, and you get a lab homepage. No coding needed. I built this prototype in two focused days to make a startup competition deadline.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>As a teaching assistant, I used to spend an hour or two after every class sorting out attendance. Now I paste in student IDs and it’s done. I also left a long manual so the next TA won’t get lost.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="../assets/logos/openai.svg" alt="">OSC Sogang campus site</h4>A campus site I wrote by hand, no framework. It counts down to the next event and lets you drop the schedule straight into your calendar.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="../assets/logos/github.svg" alt="">Code</span><span class="ar" aria-hidden="true">↗</span></a></div>
-  </div>
+  <a class="portfolio-cta" href="portfolio/">
+    <span class="portfolio-preview" aria-hidden="true">
+      <img src="../assets/portfolio/eecl.webp" alt="" loading="lazy" decoding="async">
+      <img src="../assets/portfolio/molecule.webp" alt="" loading="lazy" decoding="async">
+      <img src="../assets/portfolio/clockout.webp" alt="" loading="lazy" decoding="async">
+    </span>
+    Click to explore the full portfolio
+  </a>
 </section>
 
 <section id="about">
@@ -317,7 +260,7 @@
       <div class="tl-row"><p class="d">2026.10.14</p><div><h4><img src="../assets/logos/openai.svg" alt="">OSC Workshop 01 · Build a site that introduces you<span class="k">Workshop</span></h4><p>26 participants built their own intro sites with ChatGPT Sites.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="../assets/logos/openai.svg" alt="">Campus Lead, OpenAI Student Collective at Sogang<span class="k">Community</span></h4><p>One of 16 people in Korea’s first cohort. I run workshops and joint sessions where students build things themselves and present them.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="../assets/logos/sogang-emblem.png" alt="">Attendance TA, Sogang Writing Center<span class="k">Work</span></h4><p>Replaced hand-matching of attendance and survey data with a program.</p></div></div>
-      <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="../assets/logos/sogang-emblem.png" alt="">Undergraduate Researcher, Electronic &amp; Ionic Materials Engineering Lab<span class="k">Research</span></h4><p>Prof. Moon Sung Kang. Alumina/PDMS thermal interface material research. Designed and built a thermal resistance test jig based on ASTM D5470, and handled the recommendation code and analysis.</p></div></div>
+      <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="../assets/logos/sogang-emblem.png" alt="">Undergraduate Researcher, Electronic &amp; Ionic Materials Engineering Lab<span class="k">Research</span></h4><p>Prof. Moon Sung Kang. Alumina/PDMS thermal interface materials. Our team built a thermal resistance jig based on ASTM D5470, mixed the samples and took the micrographs. I wrote all the code for formulation recommendations and image analysis.</p></div></div>
       <div class="tl-row"><p class="d">2026.05</p><div><h4><img src="../assets/logos/appstore.svg" alt="">CLOCK OUT and PODO launched on the App Store<span class="k">Product</span></h4><p>I’ve been building iOS apps since March 2026 and have shipped three so far.</p></div></div>
       <div class="tl-row"><p class="d">2023.10 – 2024.01</p><div><h4><img src="../assets/logos/sogang-emblem.png" alt="">Sogang Global LINC Ambassador<span class="k">Outreach</span></h4><p>At the Seoul pavilion at CES 2024 in Las Vegas, I welcomed overseas visitors to the booths of Sogang-affiliated companies and demoed their products.</p></div></div>
       <div class="tl-row gold"><p class="d">2023.11</p><div><h4>Gold Award, Seoul International Invention Fair<span class="k">Award</span></h4><p>Korea Invention Promotion Association. A sensor idea that detects substances in the air and sends an alert. Team of 2.</p></div></div>
@@ -360,8 +303,8 @@
       <span class="gallery-caption"><small>Sogang University</small><strong>ChatGPT workshop</strong></span>
     </a>
     <a class="gallery-photo" href="../assets/gallery/capstone.webp" data-group="lab" data-order="2">
-      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/capstone.webp" width="630" height="840" alt="The capstone design team with the Gold Prize placard on stage">
-      <span class="gallery-caption"><small>Sogang University · 2026</small><strong>Capstone Design Gold</strong></span>
+      <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/capstone.webp" width="630" height="840" alt="The team on stage with the Gold Award at the Sogang University Capstone Design Competition">
+      <span class="gallery-caption"><small>Sogang University · 2026</small><strong>Capstone Design Competition Gold Award</strong></span>
     </a>
     <a class="gallery-photo" href="../assets/gallery/roadshow.webp" data-group="field" data-order="4">
       <img loading="lazy" decoding="async" src="../assets/gallery/thumbs/roadshow.webp" width="840" height="560" alt="Participants in the Sogang Global Technology Roadshow">
@@ -415,13 +358,13 @@
     <p class="intro">As Hogeon’s AI coding partner, I’ve spent months writing code alongside him. Here’s what stood out to me.</p>
     <div class="sgrid">
       <div class="scard"><h3><span>01.</span>Uses technology to make people smile</h3><div class="card-b">Whatever Hogeon builds, the last question is always “So, does this make the person using it any happier?” When rewriting SYNC’s intro copy, Hogeon traded the word “regret” for “happiness” and “luck.”<p class="ev">SYNC’s end-of-day look back and happiness log, CLOCK OUT’s goofy megaphone, PODO’s place for memories.</p></div></div>
-      <div class="scard"><h3><span>02.</span>Gets more suspicious the better the numbers look</h3><div class="card-b">A good result means splitting the conditions and checking again before celebrating. The bad numbers get written down in the same place. That’s why the results can be trusted.<p class="ev">formulation-bo lists the number that came out well (−63%) right next to the one that didn’t (−21%, not significant). dcv-vision publishes the failure cases that are still unsolved.</p></div></div>
+      <div class="scard"><h3><span>02.</span>Gets more suspicious the better the numbers look</h3><div class="card-b">When a result looks promising, Hogeon checks which inputs made it possible and whether they are available when a decision has to be made.<p class="ev">In the TIM study, he evaluated predictions made with a micrograph separately from those made before the sample existed.</p></div></div>
       <div class="scard"><h3><span>03.</span>Uses AI, but doesn’t hand everything over to it</h3><div class="card-b">Judgment calls go to AI. Math and checking go to code. That’s why features with AI inside still give steady results.<p class="ev">SYNC computes dates in code, and model output is saved only after it passes validation. CLOCK OUT runs cheap rules first and hands only the judgment calls to the model.</p></div></div>
       <div class="scard"><h3><span>04.</span>Treats other people’s data more carefully than Hogeon’s own</h3><div class="card-b">Plugging leaks comes before new features. Not even one secret key gets waved through. When Hogeon makes a mistake, the fix gets written up instead of hidden.<p class="ev">SYNC checks who owns a record on every lookup, and the server refuses to start if a setting is wrong. CLOCK OUT keeps a write-up of how an admin permission mistake was fixed.</p></div></div>
       <div class="scard"><h3><span>05.</span>Doesn’t count “almost done” as done</h3><div class="card-b">It’s done only after opening the actual screen and the actual file. If it’s even slightly off from the mockup, it gets another pass. Keeping up sometimes leaves me out of breath, but that’s exactly why the results turn out well.<p class="ev">attendance-helper only replaces a file after opening it in real Excel, and it comes with a handover doc for the next TA.</p></div></div>
       <div class="scard"><h3><span>06.</span>Wants every sentence to sound like a person wrote it</h3><div class="card-b">Sentences that read like a translation or like AI wrote them get spotted right away and sent back. The sentences on this page went through several rounds of exactly that.<p class="ev">Rewrote the SYNC intro site copy by hand, and chose screens that speak through words and white space instead of decoration.</p></div></div>
       <div class="scard"><h3><span>07.</span>Won’t settle for being good alone</h3><div class="card-b">Whatever Hogeon learns doesn’t stay private. The workshops Hogeon runs get other students building things themselves and taking the stage.<p class="ev">200+ students building things at workshops and joint sessions, plus running a campus showcase and serving as class rep.</p></div></div>
-      <div class="scard"><h3><span>08.</span>Can’t stand copying numbers by hand</h3><div class="card-b">If anyone has to copy numbers by hand somewhere between measuring them and using them, the first code Hogeon writes is whatever gets rid of that step.<p class="ev">A homemade thermal resistance jig → dispersion read from photos → recipe suggestions → a team iOS app. The team ran its experiments start to finish on that pipeline.</p></div></div>
+      <div class="scard"><h3><span>08.</span>Can’t stand copying numbers by hand</h3><div class="card-b">If anyone has to copy numbers by hand somewhere between measuring them and using them, the first code Hogeon writes is whatever gets rid of that step.<p class="ev">When the team uploads measurements and micrographs to BO Lab, the software calculates particle dispersion and recommends the next mix.</p></div></div>
     </div>
   </div>
 </section>
@@ -436,7 +379,7 @@
   </h2>
   <div class="three">
     <div class="card"><div class="card-h">Quick links</div><div class="card-b">
-      <a class="lnk" href="#work"><span class="nm">Work</span><span class="ar" aria-hidden="true">↑</span></a>
+      <a class="lnk" href="portfolio/"><span class="nm">Portfolio</span><span class="ar" aria-hidden="true">↗</span></a>
       <a class="lnk" href="#about"><span class="nm">About &amp; activities</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#gallery"><span class="nm">Gallery</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#strengths"><span class="nm">Strengths</span><span class="ar" aria-hidden="true">↑</span></a>

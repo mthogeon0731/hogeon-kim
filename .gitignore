@@ -3,6 +3,7 @@
 /assets/Hogeon-Kim-CV.pdf
 /dist/
 /tmp/
+*검토표*.md
 *.blend
 *.blend[0-9]*
 __pycache__/

@@ -1,7 +1,7 @@
 const header = document.querySelector('header');
 const navigation = header.querySelector('.section-nav');
 const tabs = [...navigation.querySelectorAll('a')];
-const sections = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+const sections = tabs.map(tab => document.getElementById(tab.dataset.section || tab.hash.slice(1)));
 const language = header.querySelector('.lang');
 const translatedPage = language.getAttribute('href');
 let sectionStarts;
@@ -66,7 +66,7 @@ function updateHeader() {
       if (index === active) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
     });
-    language.setAttribute('href', translatedPage + (active >= 0 ? tabs[active].hash : ''));
+    language.setAttribute('href', translatedPage + (active >= 0 ? '#' + sections[active].id : ''));
     activeIndex = active;
   }
 }

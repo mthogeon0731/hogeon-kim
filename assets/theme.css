@@ -17,6 +17,62 @@
   color: var(--ink);
 }
 
+.a-about .btn img { height: 30px; object-fit: contain; filter: brightness(0) invert(1); }
+
+/* Fade only the next covers, leaving the last project's links fully visible. */
+.portfolio-cta {
+  --preview-height: clamp(250px, 24vw, 360px);
+  display: grid;
+  align-items: end;
+  position: relative;
+  isolation: isolate;
+  min-height: var(--preview-height);
+  padding: 0 8px calc(var(--preview-height) * .16);
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 550;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: .32em;
+}
+.portfolio-cta:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.portfolio-preview {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 100%;
+  gap: var(--gap);
+  pointer-events: none;
+  --fade: linear-gradient(to bottom, #000, #000e 20%, #0009 50%, #0002 80%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.portfolio-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  border-radius: var(--r);
+}
+.portfolio-preview img:first-child { object-position: left 36%; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .portfolio-cta { transition: color .2s ease, text-decoration-color .2s ease; }
+  .a-about .btn img { transition: transform .22s ease; }
+  .a-about .btn:hover img { transform: translateX(3px); }
+}
+@media (max-width: 700px) {
+  .portfolio-cta { --preview-height: min(60vw, 250px); }
+  .portfolio-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-preview img:nth-child(2) { display: none; }
+}
+
 .bento { margin-top: 8px; }
 
 .card-h {
@@ -213,6 +269,12 @@ html[lang="en"] .hero-txt h1 {
 
 .w-title h3,.mini h4,.scard h3 {
   letter-spacing: -.035em;
+}
+
+#tim .w-meta { grid-template-columns:auto 1fr; }
+#tim .w-meta div:first-child { white-space:nowrap; }
+@media (max-width:390px) {
+  #tim .w-meta div { padding-inline:12px; }
 }
 
 .w-desc li::before {

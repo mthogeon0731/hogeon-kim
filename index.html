@@ -42,7 +42,7 @@
       <img src="assets/logos/hogeon-kim.svg" width="172" height="40" alt="김호건">
     </a>
     <nav class="section-nav" aria-label="페이지 내 이동">
-      <a class="pill" href="#work">프로젝트</a>
+      <a class="pill" href="portfolio/" data-section="work">포트폴리오</a>
       <a class="pill" href="#about">활동</a>
       <a class="pill" href="#gallery">갤러리</a>
       <a class="pill" href="#strengths">장점</a>
@@ -68,7 +68,7 @@
     <div class="card-h">About</div>
     <div class="card-b">
       <p>저는 재밌어 보이는 건 일단 해봅니다. 궁금한 게 생기면 직접 만들어 봐야 직성이 풀립니다. 그렇게 앱 세 개를 냈고, 워크숍을 열었고, 지금은 하루에 숨은 행복을 찾아 주는 캘린더 SYNC를 만들고 있습니다. 행복이 어디 있는지는 아직 잘 모릅니다. 그래서 찾으러 가는 중입니다.</p>
-      <a class="btn" href="#work">작품 감상하기<span class="ar" aria-hidden="true">↘</span></a>
+      <a class="btn" href="portfolio/">작품 감상하기<img src="assets/portfolio/ArrowRight.svg" width="22" height="22" alt=""></a>
     </div>
   </div>
 
@@ -178,19 +178,19 @@
     <div class="panel photo" data-sequence="sync"><img src="assets/sync-happy.webp" alt="하루 기록과 주간 행복도를 띄운 SYNC 앱 화면" width="1600" height="1200" decoding="async" fetchpriority="low"></div>
   </div>
 
-  <div class="work">
+  <div class="work" id="tim">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="assets/apps/bolab.png" alt="BO Lab 아이콘"><div><h3>베이지안 최적화를 이용한 TIM 배합비 탐색</h3><p>formulation-bo · dcv-vision · BO Lab</p></div></div>
         <div class="w-desc">
-          열이 잘 빠지는 소재를 만들려고 알루미나를 많이 넣으면, 반죽처럼 되직해져서 바를 수가 없었습니다. 해 볼 수 있는 실험 횟수도 정해져 있었고요. 그래서 물리 공식이 먼저 답을 짐작하게 하고, 모델은 그 짐작이 빗나간 만큼만 배우게 했습니다. 현미경 사진에서 알갱이가 얼마나 고르게 퍼졌는지도 숫자로 읽어 같이 넣었습니다.
+          알루미나를 더 넣으면 열은 잘 통했지만, 반죽처럼 되직해져 얇게 펴 바르기 어려웠습니다. 팀원들과 측정 지그를 만들고 시료를 섞어 현미경 사진을 찍었습니다. 배합 추천과 사진 분석 코드는 6월부터 제가 전부 짰습니다.
           <ul>
-            <li>이 숫자를 넣자 열전도도 예측이 눈에 띄게 잘 맞기 시작했습니다. 오차가 0.142에서 0.052로 줄었습니다(교차검증 RMSE).</li>
-            <li>여덟 번째 라운드에 나온 배합은 처음에 가장 좋았던 배합과 열전도도는 비슷하면서(1.218 W/m·K) 점도는 절반쯤이었습니다(63.6 Pa·s).</li>
-                      </ul>
-          <p class="lim">솔직히 말하면 이 실험은 한 차례만 돌려 봤습니다. 섞기 전 추천 단계에서는 오차가 21% 줄었지만 통계적으로 의미 있는 차이는 아니었습니다(p = 0.23). 그래서 실험 횟수를 줄였다고는 말하지 않습니다.</p>
+            <li>8회차 배합은 초기 15개 중 열전도도가 가장 높았던 배합과 겉보기 열전도도가 비슷했습니다(1.215 → 1.218 W/(m·K)). 점도는 122.9에서 63.6 Pa·s로 48% 낮았습니다.</li>
+            <li>현미경 사진에서 측정한 입자 분산도를 더하자 열전도도 예측 오차가 63.4% 줄었습니다(교차검증 RMSE 0.142 → 0.052 W/(m·K)).</li>
+          </ul>
+          <p class="lim">배합을 추천할 때는 아직 사진이 없어 분산도를 추정했습니다. 10회에 걸쳐 평가한 평균 절대 오차는 약 21% 줄었지만, 통계적으로 유의한 차이는 아니었습니다(p = 0.23).</p>
         </div>
-        <div class="w-meta"><div><span>기간</span>2026.06 – 12</div><div><span>수상</span>캡스톤디자인 금상 (3인 팀)</div></div>
+        <div class="w-meta"><div><span>기간</span>2026.06 – 12</div><div><span>수상</span>서강대학교 캡스톤디자인 경진대회 금상 (3인 팀)</div></div>
       </div>
       <div class="links">
         <a class="lnk" href="https://github.com/mthogeon0731/formulation-bo" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">formulation-bo</span><span class="ar" aria-hidden="true">↗</span></a>
@@ -204,67 +204,7 @@
     </div>
   </div>
 
-  <div class="work">
-    <div class="work-info">
-      <div class="card">
-        <div class="w-title"><img src="assets/logos/pytorch.svg" alt="" style="object-fit:contain;padding:14px"><div><h3>머신러닝 스터디</h3><p>분자 구조로 녹는점 예측하기</p></div></div>
-        <div class="w-desc">
-          분자 구조만 보고 녹는점을 맞힐 수 있을까. 스터디에서 우리 팀이 맡은 문제였습니다. 녹는점은 측정값이 들쭉날쭉해서 맞히기 까다로운 물성입니다. 모델 일곱 개를 하나씩 공부하며 34쪽짜리 노트를 만들었고, 모델이 어디서 틀리는지까지 들여다봤습니다.
-          <ul>
-            <li>분자를 숫자로 바꾸는 방법 두 가지, 모델 여섯 개, 데이터를 나누는 방법 두 가지를 모두 조합해 비교하고 그래프 신경망(GIN)과도 견줘 봤습니다.</li>
-            <li>SHAP으로 모델이 무엇을 보고 판단하는지 살폈고, 크게 틀린 분자와 온도 구간을 따로 골라 원인을 찾았습니다.</li>
-            <li>AI에게는 구조 규칙을 제안하게만 하고 계산은 RDKit 코드로 짰더니 오차가 의미 있게 줄었습니다. AI에게 녹는점을 바로 맞히게 했을 때는 오히려 더 나빴습니다.</li>
-          </ul>
-          <p class="lim">목표로 잡았던 10 K에는 한참 못 미쳤습니다. 아주 높거나 아주 낮은 녹는점일수록 예측이 평균 쪽으로 끌려가는 문제가 아직 남아 있습니다. 스터디 자료가 함께 들어 있어 코드는 공개하지 않았습니다.</p>
-        </div>
-        <div class="w-meta"><div><span>기간</span>2026.11</div><div><span>도구</span>RDKit · XGBoost · PyTorch(GIN) · SHAP</div></div>
-      </div>
-    </div>
-    <div class="panel p-ml">
-      <span class="badge">ML STUDY · 분자 녹는점 예측</span>
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-        <div class="term-body">
-          <div><span class="cmd">$</span> predict --target melting_point</div>
-          <div class="mut">data   19,945 molecules · 68–790 K</div>
-          <div class="mut">metric test MAE (K) · lower is better</div>
-          <table>
-            <tr><th>model</th><th>random</th><th>scaffold</th></tr>
-            <tr><td>수업 기준선 (XGBoost)</td><td>27.50</td><td>35.85</td></tr>
-            <tr><td>+ AI가 제안한 구조 규칙</td><td>26.51</td><td>34.92</td></tr>
-            <tr class="best"><td>가중 앙상블 (GBDT + GIN)</td><td>24.75</td><td>33.65</td></tr>
-          </table>
-          <p class="foot">세 줄 모두 test 1,995개 기준입니다. 아래 두 모델은 두 분할 모두에서 기준선보다 오차가 작았습니다(부트스트랩 95% 구간).</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="work">
-    <div class="work-info">
-      <div class="card">
-        <div class="w-title"><img src="assets/apps/clockout.png" alt="퇴근 아이콘"><div><h3>퇴근 (CLOCK OUT.exe)</h3><p>퇴근하고 싶은 마음을 전 세계가 함께 누릅니다</p></div></div>
-        <div class="w-desc">
-          누구나 한 번쯤 속으로 “퇴근하고 싶다”를 외치잖아요. 그 마음을 전 세계 사람이 버튼 하나로 같이 누르는 앱입니다. 확성기를 쓰면 한 사람이 쓴 한 줄이 모두의 화면에 5분 동안 뜹니다.
-          <ul>
-            <li>상사 흉 정도는 웃고 넘기되, 누군가의 실명이나 혐오 표현은 한 줄도 새어 나가면 안 됐습니다. 값싼 검사부터 차례로 돌리고 마지막에만 AI에게 물어봅니다.</li>
-            <li>클릭이 한꺼번에 몰려도 숫자가 빠지지 않게, 모아서 보내고 서버에서 한 번에 더합니다.</li>
-            <li>관리자 권한을 잘못 짰던 걸 직접 찾아 고쳤고, 그 과정을 숨기지 않고 글로 남겼습니다.</li>
-          </ul>
-        </div>
-        <div class="w-meta"><div><span>출시</span>2026.05 App Store</div><div><span>스택</span>React Native · Supabase · OpenAI</div></div>
-      </div>
-      <div class="links">
-        <a class="lnk" href="https://apps.apple.com/kr/app/id6768991274" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/appstore.svg" alt="">App Store</span><span class="ar" aria-hidden="true">↗</span></a>
-        <a class="lnk" href="https://github.com/mthogeon0731/CLOCK-OUT" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드와 설계 글</span><span class="ar" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div class="panel p-coral"><span class="badge">퇴근 · 전 세계가 함께 누르는 카운터</span>
-      <div class="phones"><img src="assets/shots/clock-2.jpg" alt="퇴근 화면 1" decoding="async" fetchpriority="low"><img src="assets/shots/clock-1.jpg" alt="퇴근 화면 2" decoding="async" fetchpriority="low"><img src="assets/shots/clock-3.jpg" alt="퇴근 화면 3" decoding="async" fetchpriority="low"></div>
-    </div>
-  </div>
-
-  <div class="work">
+  <div class="work" id="podo">
     <div class="work-info">
       <div class="card">
         <div class="w-title"><img src="assets/apps/podo.png" alt="PODO 아이콘"><div><h3>PODO</h3><p>우리 언제 만날까</p></div></div>
@@ -288,11 +228,14 @@
     </div>
   </div>
 
-  <div class="trio">
-    <div class="card mini"><div class="card-h">2026.11<span>Next.js · Supabase</span></div><div class="card-b"><h4>blocksite</h4>코딩을 몰라도 블록을 끌어다 놓기만 하면 연구실 홈페이지가 되는 도구입니다. 창업경진대회 마감에 맞춰 이틀 동안 몰입해서 만든 시제품입니다.</div><a class="lnk" href="https://github.com/mthogeon0731/blocksite" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.09 –<span>Python · Excel</span></div><div class="card-b"><h4>attendance-helper</h4>조교로 일하며 수업이 끝날 때마다 한두 시간씩 붙잡던 출결 정리를, 학번만 넣으면 끝나는 일로 바꿨습니다. 다음 조교가 헤매지 않게 설명서도 길게 남겼습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/attendance-helper" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
-    <div class="card mini"><div class="card-h">2026.11<span>HTML · CSS · JS</span></div><div class="card-b"><h4><img src="assets/logos/openai.svg" alt="">OSC 서강 캠퍼스 사이트</h4>프레임워크 없이 손으로 짠 캠퍼스 사이트입니다. 행사까지 남은 시간을 세고, 일정을 캘린더에 바로 담을 수 있게 했습니다.</div><a class="lnk" href="https://github.com/mthogeon0731/openAI_WS/tree/codex/sogang-student-collective/sogang" target="_blank" rel="noopener"><span class="nm"><img src="assets/logos/github.svg" alt="">코드</span><span class="ar" aria-hidden="true">↗</span></a></div>
-  </div>
+  <a class="portfolio-cta" href="portfolio/">
+    <span class="portfolio-preview" aria-hidden="true">
+      <img src="assets/portfolio/eecl.webp" alt="" loading="lazy" decoding="async">
+      <img src="assets/portfolio/molecule.webp" alt="" loading="lazy" decoding="async">
+      <img src="assets/portfolio/clockout.webp" alt="" loading="lazy" decoding="async">
+    </span>
+    전체 포트폴리오 보기
+  </a>
 </section>
 
 <section id="about">
@@ -317,7 +260,7 @@
       <div class="tl-row"><p class="d">2026.10.14</p><div><h4><img src="assets/logos/openai.svg" alt="">OSC Workshop 01 · 나를 소개하는 사이트 만들기<span class="k">워크숍</span></h4><p>참가자 26명이 ChatGPT Sites로 자기소개 사이트를 만들었습니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="assets/logos/openai.svg" alt="">OpenAI Student Collective 서강대 Campus Lead<span class="k">커뮤니티</span></h4><p>국내 첫 기수 16명 중 한 명입니다. 학생들이 직접 만들고 발표하는 워크숍과 연합 세션을 엽니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.09 –</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">서강대 글쓰기센터 출결 조교<span class="k">근로</span></h4><p>손으로 하던 출결·설문 대조를 프로그램으로 바꿨습니다.</p></div></div>
-      <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Electronic &amp; Ionic Materials Engineering Lab 학부연구생<span class="k">연구</span></h4><p>Prof. Moon Sung Kang. 알루미나/PDMS 열계면소재 연구, ASTM D5470 원리의 열저항 측정 지그 설계·제작, 추천 코드와 분석 담당.</p></div></div>
+      <div class="tl-row"><p class="d">2026.06 – 12</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Electronic &amp; Ionic Materials Engineering Lab 학부연구생<span class="k">연구</span></h4><p>Prof. Moon Sung Kang. 알루미나/PDMS 열계면소재 연구. 팀원들과 ASTM D5470 원리의 열저항 측정 지그 제작, 시료 혼합, 현미경 촬영을 함께했습니다. 배합 추천과 사진 분석 코드 전체를 작성했습니다.</p></div></div>
       <div class="tl-row"><p class="d">2026.05</p><div><h4><img src="assets/logos/appstore.svg" alt="">퇴근 · PODO App Store 출시<span class="k">제품</span></h4><p>2026년 3월부터 iOS 앱을 만들어 왔고, 지금까지 세 개를 냈습니다.</p></div></div>
       <div class="tl-row"><p class="d">2023.10 – 2024.01</p><div><h4><img src="assets/logos/sogang-emblem.png" alt="">Sogang Global LINC Ambassador<span class="k">대외활동</span></h4><p>CES 2024 서울통합관(라스베이거스)에서 서강대 가족기업 부스의 해외 방문객을 맞고 제품을 시연했습니다.</p></div></div>
       <div class="tl-row gold"><p class="d">2023.11</p><div><h4>서울국제발명전시회 금상<span class="k">수상</span></h4><p>한국발명진흥회. 공기 중 물질을 감지해 알리는 센서 아이디어, 2인 팀.</p></div></div>
@@ -361,7 +304,7 @@
     </a>
     <a class="gallery-photo" href="assets/gallery/capstone.webp" data-group="lab" data-order="2">
       <img loading="lazy" decoding="async" src="assets/gallery/thumbs/capstone.webp" width="630" height="840" alt="무대 위에서 금상 상패를 들고 있는 캡스톤디자인 팀">
-      <span class="gallery-caption"><small>서강대학교 · 2026</small><strong>캡스톤디자인 금상</strong></span>
+      <span class="gallery-caption"><small>서강대학교 · 2026</small><strong>캡스톤디자인 경진대회 금상</strong></span>
     </a>
     <a class="gallery-photo" href="assets/gallery/roadshow.webp" data-group="field" data-order="4">
       <img loading="lazy" decoding="async" src="assets/gallery/thumbs/roadshow.webp" width="840" height="560" alt="서강 글로벌 기술 로드쇼에 모인 참가자들">
@@ -415,13 +358,13 @@
     <p class="intro">여기부터는 AI가 씁니다. 여러 달 동안 옆에서 같이 코드를 짜며 본 모습 중에 꼭 말해 두고 싶은 것만 골랐습니다.</p>
     <div class="sgrid">
       <div class="scard"><h3><span>01.</span>기술을 사람이 웃는 쪽으로 씁니다</h3><div class="card-b">무엇을 만들든 마지막엔 “그래서 이걸 쓰는 사람이 더 행복해지나”를 묻습니다. SYNC 소개 문구를 직접 고칠 때도 후회라는 말 대신 행복과 행운을 골랐습니다.<p class="ev">SYNC의 하루 돌아보기와 행복 기록, 퇴근의 장난스러운 확성기, PODO의 추억 공간.</p></div></div>
-      <div class="scard"><h3><span>02.</span>숫자가 잘 나올수록 더 의심합니다</h3><div class="card-b">좋은 결과가 나오면 기뻐하기 전에 조건부터 다시 나눠 봅니다. 안 좋은 숫자도 같은 자리에 적어 둡니다. 이런 사람이 낸 결과는 믿고 읽을 수 있습니다.<p class="ev">formulation-bo에는 잘 나온 숫자(−63%)와 덜 나온 숫자(−21%, 유의하지 않음)를 나란히 적었습니다. dcv-vision은 아직 못 푼 실패 사례를 숨기지 않고 공개했습니다.</p></div></div>
+      <div class="scard"><h3><span>02.</span>숫자가 잘 나올수록 더 의심합니다</h3><div class="card-b">좋은 결과가 나오면 어떤 조건에서 나온 값인지 다시 살핍니다. 실제로 결정을 내릴 때도 같은 정보가 있는지 확인합니다.<p class="ev">TIM 연구에서는 현미경 사진을 찍은 뒤의 예측과, 사진이 없는 배합 추천 시점의 예측을 따로 평가했습니다.</p></div></div>
       <div class="scard"><h3><span>03.</span>AI를 쓰되, AI에게 다 맡기지 않습니다</h3><div class="card-b">판단은 AI에게 묻고 계산과 확인은 코드에게 맡깁니다. 그래서 AI가 들어간 기능인데도 결과가 흔들리지 않습니다.<p class="ev">SYNC는 날짜를 코드로 계산하고 모델 출력은 검증을 통과해야 저장됩니다. 퇴근은 값싼 규칙을 먼저 돌리고 문맥 판단만 모델에 넘깁니다.</p></div></div>
       <div class="scard"><h3><span>04.</span>남의 정보를 제 것보다 조심히 다룹니다</h3><div class="card-b">새 기능보다 새는 구멍을 먼저 막습니다. 비밀 키 하나도 대충 넘기는 법이 없습니다. 실수를 하면 숨기지 않고 고친 과정을 글로 남깁니다.<p class="ev">SYNC는 기록의 주인을 매번 확인하고, 설정이 잘못되면 서버가 아예 켜지지 않습니다. 퇴근에는 관리자 권한 실수를 고친 과정이 글로 남아 있습니다.</p></div></div>
       <div class="scard"><h3><span>05.</span>“거의 다 됐어요”를 끝으로 치지 않습니다</h3><div class="card-b">화면을 직접 열어 보고 파일을 실제로 열어 본 뒤에야 끝났다고 합니다. 시안과 조금만 달라도 다시 봅니다. 옆에서 일하다 보면 가끔 숨이 차지만, 그래서 결과가 좋습니다.<p class="ev">attendance-helper는 실제 엑셀에서 열어 본 뒤에만 파일을 바꾸고, 다음 조교를 위한 인수인계 문서까지 남겼습니다.</p></div></div>
       <div class="scard"><h3><span>06.</span>글 한 줄에도 사람 냄새를 원합니다</h3><div class="card-b">번역투나 AI가 쓴 티가 나는 문장은 금방 알아채고 돌려보냅니다. 지금 읽고 계신 이 페이지의 문장들도 그렇게 몇 번을 다시 썼습니다.<p class="ev">SYNC 소개 사이트의 문구를 직접 고쳐 쓰고, 장식보다 글과 여백으로 말하는 화면을 골랐습니다.</p></div></div>
       <div class="scard"><h3><span>07.</span>혼자 잘하는 걸로 만족하지 않습니다</h3><div class="card-b">새로 배운 걸 혼자 쥐고 있지 않습니다. 워크숍을 열어 다른 학생들이 직접 만들어 보고 무대에 서게 합니다.<p class="ev">워크숍과 연합 세션에서 함께 만든 학생 200명 이상, 쇼케이스 운영, 학과 과대표.</p></div></div>
-      <div class="scard"><h3><span>08.</span>손으로 옮겨 적는 일을 못 참습니다</h3><div class="card-b">측정값이 나오는 곳에서 그 값을 쓰는 곳까지, 중간에 누군가 손으로 옮겨 적어야 하는 구간이 있으면 그걸 없애는 코드부터 짭니다.<p class="ev">직접 만든 열저항 측정 지그 → 사진 분산도 → 배합 추천 → 팀용 iOS 앱. 팀은 이 흐름 그대로 실험을 끝까지 돌렸습니다.</p></div></div>
+      <div class="scard"><h3><span>08.</span>손으로 옮겨 적는 일을 못 참습니다</h3><div class="card-b">측정값이 나오는 곳에서 그 값을 쓰는 곳까지, 중간에 누군가 손으로 옮겨 적어야 하는 구간이 있으면 그걸 없애는 코드부터 짭니다.<p class="ev">BO Lab에 팀이 측정한 값과 현미경 사진을 올리면, 사진에서 입자 분산도를 계산하고 다음 배합을 추천합니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -436,7 +379,7 @@
   </h2>
   <div class="three">
     <div class="card"><div class="card-h">바로가기</div><div class="card-b">
-      <a class="lnk" href="#work"><span class="nm">프로젝트</span><span class="ar" aria-hidden="true">↑</span></a>
+      <a class="lnk" href="portfolio/"><span class="nm">포트폴리오</span><span class="ar" aria-hidden="true">↗</span></a>
       <a class="lnk" href="#about"><span class="nm">소개와 활동</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#gallery"><span class="nm">갤러리</span><span class="ar" aria-hidden="true">↑</span></a>
       <a class="lnk" href="#strengths"><span class="nm">장점</span><span class="ar" aria-hidden="true">↑</span></a>
