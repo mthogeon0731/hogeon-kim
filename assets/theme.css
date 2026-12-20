@@ -19,9 +19,29 @@
 
 .a-about .btn img { height: 30px; object-fit: contain; filter: brightness(0) invert(1); }
 
+.portfolio-track {
+  --preview-height: clamp(250px, 24vw, 360px);
+}
+.portfolio-track > .work { margin-bottom: 0; }
+
+/* The leading space lets the whole group stick at its bottom edge
+   without separating the covers from the preceding project. */
+@media screen and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-track::before {
+    content: "";
+    display: block;
+    height: 210svh;
+  }
+  .portfolio-track > .work {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: clamp(0px, (90svh - var(--header-inset) - var(--preview-height)) / 2, 30svh);
+  }
+}
+
 /* Fade only the next covers, leaving the last project's links fully visible. */
 .portfolio-cta {
-  --preview-height: clamp(250px, 24vw, 360px);
+  grid-column: 1 / -1;
   display: grid;
   align-items: end;
   position: relative;
@@ -68,7 +88,7 @@
   .a-about .btn:hover img { transform: translateX(3px); }
 }
 @media (max-width: 700px) {
-  .portfolio-cta { --preview-height: min(60vw, 250px); }
+  .portfolio-track { --preview-height: min(60vw, 250px); }
   .portfolio-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-preview img:nth-child(2) { display: none; }
 }
