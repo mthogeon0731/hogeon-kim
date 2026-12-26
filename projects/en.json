@@ -419,7 +419,7 @@
       {
         "heading": "The hour or two after class",
         "paragraphs": [
-          "After every class, the writing-center attendance TA made a new Excel file for the date, pasted in the survey responses, marked absent students one by one, and wrote an absence notice. That took an hour or two each time. At the end of the semester I moved those steps into a program. Paste in the absent students' IDs, press a button, and it produces the attendance workbook, the survey workbook, and the notice text.",
+          "After every class, the writing-center attendance TA made a new Excel file for the date, pasted in the survey responses, marked absent students one by one, and wrote an absence notice. That took an hour or two each time. I moved those steps into a tool and have used it for every class since September. Paste in the absent students' IDs, press a button, and it produces the attendance workbook, the survey workbook, and the notice text.",
           "If even one ID doesn't match the roster, it stops without creating any file. For the next TA, I wrote a manual that runs from the first day after handover through preparing a new semester and troubleshooting. I haven't yet measured how much time it actually saves."
         ]
       }
