@@ -1,42 +1,52 @@
 {
   "sync": {
-    "summary": "An AI calendar that places your next plans using the ratings and notes you left on past ones",
+    "summary": "An AI calendar that finds a spot for your next plans using the ratings and notes you left on past ones",
     "facts": [
       {
         "label": "Status",
-        "value": "Web prototype"
+        "value": "Web and iPhone app prototypes"
       },
       {
-        "label": "Web version since",
-        "value": "2026.04"
+        "label": "Timeline",
+        "value": "Web since 2026.04 · iPhone app since 2026.11"
+      },
+      {
+        "label": "Last overhaul",
+        "value": "2026.12"
       },
       {
         "label": "Stack",
-        "value": "Next.js · FastAPI · Supabase · OpenAI"
+        "value": "Next.js · React Native · FastAPI · Supabase · OpenAI"
       },
       {
         "label": "Tests",
-        "value": "239 automated tests (226 backend · 13 frontend)"
+        "value": "314 automated tests (276 backend · 19 web · 19 iPhone app)"
       }
     ],
     "sections": [
       {
         "heading": "A calendar that only keeps the time",
         "paragraphs": [
-          "Open a calendar and it tells you when you did what. It doesn't tell you how that time went, and that was the part I was more curious about. I need to know which days were good before I can move the next one in that direction. I first tried writing the code on Colab during my military service; what's in the repository now is the web prototype I've been building since April 2026."
+          "Open a calendar and it tells you when you did what. It doesn't tell you how that time went, and that was the part I was more curious about. I need to know which days were good before I can move the next one in that direction. I first tried writing the code on Colab during my military service, and I've been building it as a web prototype since April 2026. In November I started an iPhone app as well, and it now runs on my own phone. The events, names, and ratings shown on this page are made up."
         ]
       },
       {
         "heading": "Why the rating stays manual",
         "paragraphs": [
-          "When an event ends, I leave a star rating in half-point steps and a one-line reflection. I chose not to fill these in automatically, because I believe those few seconds of looking back are something a person should do themselves. For the day as a whole, I look back by dragging the order I actually lived into the order I wish I had.",
-          "As records pile up, code counts which kinds of events got high ratings at which times of day. Events from yesterday that have no rating are treated as unfinished and suggested again today, in the time slot where that kind of event has rated well. The AI picks the hour from those counts, and I decide whether to accept it or change it."
+          "When an event ends, I leave a star rating in half-point steps and a one-line reflection. I chose not to fill these in automatically, because I believe those few seconds of looking back are something a person should do themselves. Each rating becomes a color: blue from 4.5 up, gold from 3 to 4, red below that. When I open a week in the iPhone app, the first thing I see is when I was happy. A day's average is rounded to the nearest half point and colored the same way. For the day as a whole, I look back by dragging the order I actually lived into the order I wish I had.",
+          "As records pile up, code counts which kinds of events got high ratings at which times of day. Events from yesterday that have no rating are treated as unfinished and suggested again today, in the time slot where that kind of event has rated well. The AI picks the hour from those counts, and code throws it out if it clashes with today's plans or has already passed. I decide whether to accept it or change it."
+        ]
+      },
+      {
+        "heading": "The same day on the web and the iPhone",
+        "paragraphs": [
+          "The iPhone app uses the same server and the same login as the web version, so I see the same day wherever I write it down. In December I tightened up the server they share. If I change a rating several times within a few seconds, it learns only from the last one, and if the connection drops and the same event is sent twice, it keeps only one. The app isn't released yet; I'm running it on my own phone and fixing what I find."
         ]
       },
       {
         "heading": "Keeping other people's days out of sight",
         "paragraphs": [
-          "This service holds a person's entire day, so it reads who a record belongs to only from the login token, never from a value written in the request. Queries that read or change events carry that ID as a condition. The 239 automated tests are the total, covering memory, suggestions, and event flows as well; access checks are one part of them. I haven't yet measured whether these records actually make a day better."
+          "This service holds a person's entire day, so it reads who a record belongs to only from the login token, never from a value written in the request. Queries that read or change events carry that ID as a condition. The 314 automated tests are the total, covering memory, suggestions, and event flows as well; access checks are one part of them. I haven't yet measured whether these records actually make a day better."
         ]
       }
     ],
@@ -46,7 +56,7 @@
         "href": "/assets/sync-intro.mp4"
       },
       {
-        "label": "Code on GitHub",
+        "label": "Code on GitHub (web version, November)",
         "href": "https://github.com/mthogeon0731/SYNC"
       },
       {
@@ -168,8 +178,12 @@
     "summary": "A button app where people who want to go home push the same number up, all over the world",
     "facts": [
       {
-        "label": "Launched",
+        "label": "Launch",
         "value": "2026.05 App Store"
+      },
+      {
+        "label": "Rebuild",
+        "value": "2026.12 · new version getting ready for release"
       },
       {
         "label": "Stack",
@@ -180,25 +194,33 @@
       {
         "heading": "One number the whole world pushes up",
         "paragraphs": [
-          "We've all silently screamed “I want to go home” at least once. Press the button when that happens, and a single number shared by the whole world goes up. There's a country ranking too, so you can see which country has pressed the most."
+          "We've all silently screamed “I want to go home” at least once. Press the button when that happens, and a single number shared by the whole world goes up. When it reaches 100 million, everyone gets to go home. There's a country ranking too, so you can see which country has pressed the most.",
+          "In December 2026 I redrew every screen and rewrote most of the server code. The screens and descriptions below are from the new version, which is getting ready for release. The numbers and the billboard line on the screens are made up. From left to right: the country ranking, the button, and the RESET screen that now and then appears for just one person."
+        ]
+      },
+      {
+        "heading": "Windows 95, redrawn dot by dot",
+        "paragraphs": [
+          "The app is dressed up as Windows 95, gray windows, blue title bars and all. I rebuilt the windows, buttons, and input boxes as reusable components, and the icons inside the app aren't image files but lines of text in which each character is one dot. Every so often, someone's screen suddenly changes and shows a RESET button. If that person presses it, the number the whole world built up goes back to zero."
         ]
       },
       {
         "heading": "It doesn't save every press",
         "paragraphs": [
-          "Even when one person taps over and over, the app doesn't write to the server on every tap. The phone sends the count it has collected over two seconds in one go, and the server adds that amount to the counter. The number on screen travels separately over a realtime channel so it doesn't have to wait for the save. I haven't run a load test, though, so I can't put a number on how it holds up when a crowd arrives."
+          "Even when one person taps over and over, the app doesn't write to the server on every tap. Every so often the phone sends its running total, and the server adds only what it hasn't counted yet. Because it's a total, nothing is counted twice even if the same request arrives twice or a reply gets lost on the way. The server looks at how many people are online and decides how long the phone should wait before sending again: two seconds when it's quiet, up to a minute when it's crowded. In between, other people's taps are let in a little at a time, so the number keeps climbing without jumps.",
+          "In a test that simulated five phones and the server while the connection kept dropping, no tap was lost or counted twice. I haven't yet measured how it holds up when a real crowd arrives, though."
         ]
       },
       {
         "heading": "The order of checks before a line goes up",
         "paragraphs": [
-          "I also built a megaphone that puts one person's line on everyone's screen for up to five minutes. A message goes through the cheap checks first, in the order of length, blocked devices, and banned words, and only at the end is the AI asked. The standard is to let grumbling about a boss through and reject real names and hate speech, but I have no records to confirm how well it actually filters."
+          "I also built a billboard that puts one person's line on everyone's screen for five minutes. A message goes through the cheap checks first: its length, whether the sender is blocked, and whether the sender has just posted the same line. Only then is the AI asked. Posting a line costs money, and the payment window opens only after the line has passed the AI too. The standard is to let grumbling about a boss through and reject real names and hate speech. The billboard isn't open yet, and I have no records to confirm how well it actually filters."
         ]
       },
       {
         "heading": "The admin permission I got wrong",
         "paragraphs": [
-          "Rereading the code, I found that I had shipped the app with a flawed admin permission check. I moved the check to the server side and rebuilt it, then wrote up in the repository what had been wrong and which limits remain."
+          "Rereading the code, I found that I had shipped the app with a flawed admin permission check. I moved the check to the server side and rebuilt it, then wrote up in the repository what had been wrong and which limits remain. When I rewrote the server code in December 2026, I kept to the same rule: the server decides who can do what."
         ]
       }
     ],
@@ -208,7 +230,7 @@
         "href": "https://apps.apple.com/kr/app/id6768991274"
       },
       {
-        "label": "Code and design notes (GitHub)",
+        "label": "Design notes and some code from before the rebuild (GitHub)",
         "href": "https://github.com/mthogeon0731/CLOCK-OUT"
       }
     ]
@@ -217,8 +239,12 @@
     "summary": "An app that takes a plan stuck at “When's everyone free?” from an invite code to a confirmed date",
     "facts": [
       {
-        "label": "Launched",
+        "label": "Launch",
         "value": "2026.05 App Store"
+      },
+      {
+        "label": "Redesign",
+        "value": "2026.12 · new version getting ready for release"
       },
       {
         "label": "Stack",
@@ -229,20 +255,22 @@
       {
         "heading": "The screen that comes after “When's everyone free?”",
         "paragraphs": [
-          "Ask the group chat “When's everyone free?” and all you get back is “Any time on the weekend,” until the plan quietly fizzles out. PODO moves that conversation into screens that run from the invite to the confirmation. Create a group and you get a six-character invite code; whoever receives it only has to type it in to join."
+          "Ask the group chat “When's everyone free?” and all you get back is “Any time on the weekend,” until the plan quietly fizzles out. PODO moves that conversation into screens that run from the invite to the confirmation. Create a group and you get a six-character invite code; whoever receives it only has to type it in to join.",
+          "In December 2026 I redrew every screen. The screens and descriptions below are from the new version, which is getting ready for release. The groups and names on them are made up. From left to right: painting the hours you can make, the result, and a private pegboard for photos and notes."
         ]
       },
       {
         "heading": "Paint the hours you can make, and three windows remain",
         "paragraphs": [
-          "When you create a meetup, you first choose how to decide. In free coordination, each person taps the days they can make on a calendar, then paints one-hour cells from 8 a.m. to midnight for each day. The app counts how many people are free at each date and hour, merges consecutive cells with the same headcount into one window, and shows the three windows with the most overlap on a podium.",
-          "There is a second way. In candidate voting, the creator proposes two or three dates and everyone else answers O or X for each one. There can be at most three candidates, and one person can't cast two votes on the same candidate. Both rules are enforced in the database, not only on the screen."
+          "When you create a meetup, you first choose how to decide. One way is to collect everyone's free hours: each person taps the days they can make on a calendar, then uses a finger to paint the hours they're free on each day, one grape per hour from 8 a.m. to midnight. The app works out who is free at each date and hour, merges back-to-back hours into one window as long as the same people can stay, and puts the three windows with the most overlap on a podium. If that set of people changes partway through, the window splits there.",
+          "On the podium, the people who can come are drawn as a bunch of grapes. One grape is one person, so the bunch alone tells you how many there are.",
+          "There is a second way. In candidate voting, the creator proposes two or three dates and everyone else answers yes or no to each one. There can be at most three candidates, and one person can't cast two votes on the same candidate. Both rules are enforced in the database, not only on the screen."
         ]
       },
       {
         "heading": "Until the confirmation is visible",
         "paragraphs": [
-          "Nicknames show who hasn't answered yet, and the confirm area opens only after everyone has. Accept the top-ranked date, write in the place, and a card with the date, place, and attendees appears on the others' screens right away. The first update after launch added blocking and reporting; the next one added a calendar of confirmed meetups and push notifications."
+          "Nicknames show who hasn't answered yet, but the plan doesn't get stuck waiting for them. Anyone in the group can set the date, and the date and place show up right away for people who have the results screen open. You can also save a meetup certificate, stamped with a bunch of grapes, as a picture. The first update after launch added blocking and reporting; the next one added a calendar of confirmed meetups."
         ]
       }
     ],
@@ -252,7 +280,7 @@
         "href": "https://apps.apple.com/kr/app/id6768158603"
       },
       {
-        "label": "Code on GitHub",
+        "label": "Code on GitHub (before the redesign)",
         "href": "https://github.com/mthogeon0731/PODO"
       }
     ]
