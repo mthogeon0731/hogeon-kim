@@ -1,6 +1,6 @@
 # SYNC 회전 시퀀스 다시 만들기
 
-`SYNC.blend`에는 하루 회고와 주간 행복도 원본 화면이 포함됩니다. `setup_sync.py`가 두 기기의 중심에 회전축을 하나씩 두고 같은 타이밍에 회전시킵니다. `setup_sequence.py`의 `ROT_START_DEG`와 `ROT_END_DEG`가 공통 각도입니다. 기본값은 −40°에서 +40°까지입니다.
+`SYNC.blend`에는 하루 회고와 주간 만족도 원본 화면이 포함됩니다. `setup_sync.py`가 두 기기의 중심에 회전축을 하나씩 두고 같은 타이밍에 회전시킵니다. `setup_sequence.py`의 `ROT_START_DEG`와 `ROT_END_DEG`가 공통 각도입니다. 기본값은 −40°에서 +40°까지입니다.
 
 아래 명령은 저장소 루트에서 실행합니다. `$source`는 원본 위치로 바꿉니다. `--replace-copy`는 같은 폴더에 있는 `SYNC_scrollseq.blend`만 다시 만듭니다.
 
