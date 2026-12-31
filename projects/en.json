@@ -20,7 +20,7 @@
       },
       {
         "label": "Tests",
-        "value": "314 automated tests (276 backend · 19 web · 19 iPhone app)"
+        "value": "440 automated tests (378 backend · 24 web · 38 iPhone app)"
       }
     ],
     "sections": [
@@ -40,13 +40,13 @@
       {
         "heading": "The same day on the web and the iPhone",
         "paragraphs": [
-          "The iPhone app uses the same server and the same login as the web version, so I see the same day wherever I write it down. In December I tightened up the server they share. If I change a rating several times within a few seconds, it learns only from the last one, and if the connection drops and the same event is sent twice, it keeps only one. The app isn't released yet; I'm running it on my own phone and fixing what I find."
+          "The iPhone app uses the same server and the same login as the web version, so I see the same day wherever I write it down. In December I tightened up the server they share. If I change a rating several times within a few seconds, it learns only from the last one, and if the connection drops and the same event is sent twice, it keeps only one. For places I go often, like home or school, I set the location once on the web; after that, just the name is enough, on the web or the iPhone. The app isn't released yet; I'm running it on my own phone and fixing what I find. Since late December I've also been testing notifications that arrive even when the app is closed."
         ]
       },
       {
         "heading": "Keeping other people's days out of sight",
         "paragraphs": [
-          "This service holds a person's entire day, so it reads who a record belongs to only from the login token, never from a value written in the request. Queries that read or change events carry that ID as a condition. The 314 automated tests are the total, covering memory, suggestions, and event flows as well; access checks are one part of them. I haven't yet measured whether these records actually make a day better."
+          "This service holds a person's entire day, so it reads who a record belongs to only from the login token, never from a value written in the request. Queries that read or change events carry that ID as a condition. The 440 automated tests are the total, covering memory, suggestions, and event flows as well; access checks are one part of them. I haven't yet measured whether these records actually make a day better."
         ]
       }
     ],
@@ -183,7 +183,7 @@
       },
       {
         "label": "Rebuild",
-        "value": "2026.12 · new version getting ready for release"
+        "value": "2026.12 · version 1.1.0"
       },
       {
         "label": "Stack",
@@ -195,13 +195,13 @@
         "heading": "One number the whole world pushes up",
         "paragraphs": [
           "We've all silently screamed “I want to go home” at least once. Press the button when that happens, and a single number shared by the whole world goes up. When it reaches 100 million, everyone gets to go home. There's a country ranking too, so you can see which country has pressed the most.",
-          "In December 2026 I redrew every screen and rewrote most of the server code. The screens and descriptions below are from the new version, which is getting ready for release. The numbers and the billboard line on the screens are made up. From left to right: the country ranking, the button, and the RESET screen that now and then appears for just one person."
+          "In December 2026 I shipped a new version with every screen redrawn and most of the server code rewritten. The numbers and names on the screens below are made up. From left to right: the country ranking, the button, and the RESET screen that only one person a day gets to see."
         ]
       },
       {
         "heading": "Windows 95, redrawn dot by dot",
         "paragraphs": [
-          "The app is dressed up as Windows 95, gray windows, blue title bars and all. I rebuilt the windows, buttons, and input boxes as reusable components, and the icons inside the app aren't image files but lines of text in which each character is one dot. Every so often, someone's screen suddenly changes and shows a RESET button. If that person presses it, the number the whole world built up goes back to zero."
+          "The app is dressed up as Windows 95, gray windows, blue title bars and all. I rebuilt the windows, buttons, and input boxes as reusable components, and the icons inside the app aren't image files but lines of text in which each character is one dot. While the number is climbing, four office workers drawn the same way run along the tops of the windows, knocking over desks and chairs. They appear only when “Show stick figures” is turned on in the Account window. Once a day, the server picks one person at random and puts a RESET button on that person's screen only. If they press it, the number the whole world built up goes back to zero."
         ]
       },
       {
@@ -244,7 +244,7 @@
       },
       {
         "label": "Redesign",
-        "value": "2026.12 · new version getting ready for release"
+        "value": "2026.12 · version 1.1.0"
       },
       {
         "label": "Stack",
@@ -256,7 +256,7 @@
         "heading": "The screen that comes after “When's everyone free?”",
         "paragraphs": [
           "Ask the group chat “When's everyone free?” and all you get back is “Any time on the weekend,” until the plan quietly fizzles out. PODO moves that conversation into screens that run from the invite to the confirmation. Create a group and you get a six-character invite code; whoever receives it only has to type it in to join.",
-          "In December 2026 I redrew every screen. The screens and descriptions below are from the new version, which is getting ready for release. The groups and names on them are made up. From left to right: painting the hours you can make, the result, and a private pegboard for photos and notes."
+          "In December 2026 I shipped a new version with every screen redrawn. The groups and names on the screens below are made up. From left to right: painting the hours you can make, the result, and a private pegboard for photos and notes."
         ]
       },
       {
@@ -271,6 +271,12 @@
         "heading": "Until the confirmation is visible",
         "paragraphs": [
           "Nicknames show who hasn't answered yet, but the plan doesn't get stuck waiting for them. Anyone in the group can set the date, and the date and place show up right away for people who have the results screen open. You can also save a meetup certificate, stamped with a bunch of grapes, as a picture. The first update after launch added blocking and reporting; the next one added a calendar of confirmed meetups."
+        ]
+      },
+      {
+        "heading": "Ten meetups make a bunch",
+        "paragraphs": [
+          "In a group's statistics, one grape is one meetup. Every time you meet, another grape ripens, and ten make a bunch. The app can also estimate when your tenth meetup will come at the current pace, and how much sooner it would be if you met once more now."
         ]
       }
     ],
